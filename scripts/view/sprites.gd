@@ -52,6 +52,8 @@ const UNIT_LOOK := {
 	"medic": {"tex": preload("res://assets/gen/u_medic.png"), "size": 54, "tint": Color(1, 1, 1), "rot": PI / 2.0},
 	"tank": {"tex": preload("res://assets/gen/tank_hull.png"), "size": 76, "tint": Color(1, 1, 1), "rot": PI / 2.0,
 			"turret": preload("res://assets/gen/tank_turret.png"), "turret_size": 88},
+	"buggy": {"tex": preload("res://assets/gen/buggy_hull.png"), "size": 64, "tint": Color(1, 1, 1), "rot": PI / 2.0,
+			"turret": preload("res://assets/gen/buggy_turret.png"), "turret_size": 56},
 	"aa_mech": {"tex": preload("res://assets/gen/mech_turret.png"), "size": 70, "tint": Color(1, 1, 1), "rot": PI / 2.0},
 	"commander": {"tex": preload("res://assets/gen/u_soldier.png"), "size": 64, "tint": Color(1.25, 1.1, 0.7), "rot": PI / 2.0},
 	"escort_truck": {"tex": preload("res://assets/gen/tank_hull.png"), "size": 70, "tint": Color(0.7, 1.0, 0.75), "rot": PI / 2.0},

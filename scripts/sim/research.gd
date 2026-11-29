@@ -7,7 +7,7 @@ static var levels := {}
 static var version := 0 # incrémenté à chaque recherche terminée (invalide les caches)
 
 const INFANTRY: Array[String] = ["soldier", "warrior", "grenadier", "sniper", "medic"]
-const MECH: Array[String] = ["tank", "aa_mech", "heavy_tank"]
+const MECH: Array[String] = ["buggy", "tank", "aa_mech", "heavy_tank"]
 
 
 static func level(id: String) -> int:

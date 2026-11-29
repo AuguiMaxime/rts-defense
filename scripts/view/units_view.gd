@@ -509,7 +509,7 @@ func _draw_unit(u: Unit) -> void:
 	var look: Dictionary = Sprites.UNIT_LOOK[u.type]
 	var p := u.pos * TILE
 	var size: float = look.size
-	var ring := 34.0 if u.type == "heavy_tank" else (28.0 if u.type in ["tank", "aa_mech"] else 20.0)
+	var ring := 34.0 if u.type == "heavy_tank" else (28.0 if u.type in ["tank", "aa_mech", "buggy"] else 20.0)
 	if sel_units.has(u):
 		draw_circle(p, ring, Color(COLOR_SELECTED, 0.18))
 		draw_arc(p, ring, 0, TAU, 32, COLOR_SELECTED, 3.0)

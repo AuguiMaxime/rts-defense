@@ -744,7 +744,7 @@ func _build_action(kind: String) -> Dictionary:
 	elif Sprites.PRODUCER_LOOK.has(kind):
 		icon = Sprites.PRODUCER_LOOK[kind][0]
 		tint = Sprites.PRODUCER_LOOK[kind][1]
-	return {"id": kind, "icon": icon, "tint": tint,
+	return {"id": kind, "icon": icon, "tint": tint, "tip": Console.build_tip(kind),
 			"label": str(b.name).to_upper(), "cost": _cost_text(b.metal, b.essence),
 			"enabled": _affordable(b.metal, b.essence), "active": build_kind == kind,
 			"call": func() -> void:
@@ -765,8 +765,9 @@ func _ability_action(ab: String) -> Dictionary:
 		active = us.any(func(x: Unit) -> bool: return x.sieged)
 	else:
 		active = us.any(func(x: Unit) -> bool: return x.buff_time > 0.0)
-	var icon: String = {"stim": "#⚡", "charge": "#»", "bastion": "#⛨", "nanoheal": "#✚", "siege": "#⊕", "salvo": "#≋"}.get(ab, "#★")
+	var icon: String = {"stim": "#⚡", "charge": "#»", "nitro": "#➤", "bastion": "#⛨", "nanoheal": "#✚", "siege": "#⊕", "salvo": "#≋"}.get(ab, "#★")
 	return {"id": ab, "icon": icon, "label": d.short, "active": active,
+			"tip": {"title": str(d.name).to_upper(), "cost": "recharge %d s" % int(d.cd), "desc": str(d.desc) + "."},
 			"cost": "PRÊT" if not ready.is_empty() else "%d s" % ceili(cd),
 			"cost_color": Ui.GREEN if not ready.is_empty() else Ui.MUTED, "enabled": not ready.is_empty(),
 			"call": func() -> void:
@@ -784,6 +785,8 @@ func _research_action(s: BuildSite, rid: String) -> Dictionary:
 	var maxed := lvl > Content.RESEARCH_MAX
 	var reason := world.can_research(s.id, rid)
 	return {"id": "r_" + rid, "icon": d.icon, "label": "%s %d/%d" % [d.short, done, Content.RESEARCH_MAX],
+			"tip": {"title": str(d.name).to_upper(), "stats": "Niveau %d / %d" % [done, Content.RESEARCH_MAX], "desc": str(d.desc) + ".",
+					"why": reason if reason != "" and not maxed else ""},
 			"cost": "MAX" if maxed else _cost_text(Content.RESEARCH_METAL[lvl - 1], Content.RESEARCH_ESSENCE[lvl - 1]),
 			"cost_color": Ui.GOLD if maxed else Ui.METAL, "enabled": reason == "",
 			"call": func() -> void:
@@ -796,7 +799,11 @@ func _research_action(s: BuildSite, rid: String) -> Dictionary:
 
 func _unit_action(producer_id: int, t: String) -> Dictionary:
 	var d: Dictionary = Content.UNITS[t]
-	return {"id": t, "icon": Console.unit_icon(t), "tint": Sprites.UNIT_LOOK[t].tint if Sprites.UNIT_LOOK.has(t) else Color(1, 1, 1),
+	var tip := Console.unit_tip(t)
+	var why := world.can_queue(producer_id, t)
+	if why != "":
+		tip.why = why
+	return {"id": t, "icon": Console.unit_icon(t), "tint": Sprites.UNIT_LOOK[t].tint if Sprites.UNIT_LOOK.has(t) else Color(1, 1, 1), "tip": tip,
 			"label": str(d.name).to_upper(), "cost": _cost_text(d.metal, d.essence),
 			"enabled": world.can_queue(producer_id, t) == "",
 			"call": func() -> void: queue_unit(producer_id, t)}

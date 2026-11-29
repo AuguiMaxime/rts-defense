@@ -70,9 +70,9 @@ const PRODUCTION := {
 		"produces": ["soldier", "warrior", "grenadier", "sniper", "medic"],
 	},
 	"factory": {
-		"name": "Usine", "desc": "Fabrique les unités mécaniques : char, mécha anti-air, mastodonte.",
+		"name": "Usine", "desc": "Fabrique les unités mécaniques : buggy, char, mécha anti-air, mastodonte.",
 		"metal": 200, "essence": 60, "hp": 650, "size": 2, "build": 18.0,
-		"produces": ["tank", "aa_mech", "heavy_tank"],
+		"produces": ["buggy", "tank", "aa_mech", "heavy_tank"],
 	},
 	"hq": {
 		"name": "Base du joueur 2", "desc": "Deuxième base (coop) : forme ouvriers et soldats, reçoit les ressources.",
@@ -147,6 +147,11 @@ const UNITS := {
 		"hp": 55, "speed": 2.2, "damage": 0, "range": 3.0, "delay": 1.0, "armor": 0, "targets": "none", "splash": 0.0,
 		"heal": 10.0, "ability": "nanoheal",
 	},
+	"buggy": {
+		"name": "Buggy", "desc": "Véhicule léger très rapide, mitrailleuse double. Idéal pour intercepter, harceler et renforcer vite. Sol et air.", "metal": 90, "essence": 20, "time": 7.0, "pop": 2,
+		"hp": 120, "speed": 3.6, "damage": 8, "range": 3.5, "delay": 0.4, "armor": 1, "targets": "both", "splash": 0.0,
+		"ability": "nitro",
+	},
 	"tank": {
 		"name": "Char", "desc": "Blindé, canon lourd à dégâts de zone. Mode siège : immobile, portée énorme. Sol uniquement.", "metal": 150, "essence": 75, "time": 12.0, "pop": 3,
 		"hp": 280, "speed": 1.5, "damage": 32, "range": 4.5, "delay": 1.4, "armor": 4, "targets": "ground", "splash": 0.8,
@@ -179,6 +184,7 @@ const ABILITIES := {
 	"bastion": {"name": "Bastion", "short": "BASTION", "desc": "+4 armure et +50 % de PV max pendant 5 s", "cd": 30.0, "dur": 5.0},
 	"nanoheal": {"name": "Nanosoin", "short": "NANOSOIN", "desc": "Soigne 60 PV aux unités dans un rayon de 3 cases", "cd": 25.0, "dur": 0.0, "amount": 60, "radius": 3.0},
 	"siege": {"name": "Mode siège", "short": "SIÈGE", "desc": "Immobile mais portée 9 et +40 % de dégâts", "cd": 2.0, "dur": 0.0, "toggle": true},
+	"nitro": {"name": "Nitro", "short": "NITRO", "desc": "+80 % de vitesse pendant 4 s", "cd": 20.0, "dur": 4.0},
 	"salvo": {"name": "Salve", "short": "SALVE", "desc": "Cadence de tir doublée pendant 5 s", "cd": 30.0, "dur": 5.0},
 }
 const SIEGE_RANGE := 9.0

@@ -74,12 +74,15 @@ func setup(g: Node) -> void:
 		var b := _make_card_button()
 		var idx := i
 		b.pressed.connect(func() -> void: _on_card(idx))
+		b.mouse_entered.connect(func() -> void: _show_tip(idx))
+		b.mouse_exited.connect(_hide_tip)
 		_card_grid.add_child(b)
 		_card_buttons.append(b)
 	card_panel.add_child(_card_grid)
 	card_panel.size_flags_vertical = Control.SIZE_FILL
 	add_child(card_panel)
 	_card_panel = card_panel
+	_build_tip()
 
 
 func blocks() -> Array[Control]:
@@ -261,6 +264,154 @@ func _apply_actions(actions: Array) -> void:
 		name_l.add_theme_color_override("font_color", Ui.BG if active else Ui.TEXT)
 		cost.add_theme_color_override("font_color", Ui.BG if active else a.get("cost_color", Ui.METAL))
 		b.modulate = Color(1, 1, 1) if a.get("enabled", true) else Color(1, 1, 1, 0.5)
+	# L'infobulle suit le contenu de la case survolée (la grille change sous la souris).
+	if _tip_idx >= 0:
+		_show_tip(_tip_idx)
+
+
+# --- Infobulle des actions (survol) ---------------------------------------------------
+
+var _tip: PanelContainer
+var _tip_title: Label
+var _tip_cost: Label
+var _tip_stats: Label
+var _tip_desc: Label
+var _tip_idx := -1
+
+
+func _build_tip() -> void:
+	_tip = PanelContainer.new()
+	_tip.top_level = true
+	_tip.visible = false
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.z_index = 50
+	var sb := Ui.box(Color(0.02, 0.05, 0.10, 0.97), Color(Ui.CYAN, 0.7), 2, 6)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 9
+	sb.content_margin_bottom = 10
+	sb.shadow_color = Color(0, 0, 0, 0.5)
+	sb.shadow_size = 10
+	_tip.add_theme_stylebox_override("panel", sb)
+	var v := Ui.vbox(4)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var top := Ui.hbox(10)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_title = Ui.label("", 16, Ui.CYAN, true)
+	_tip_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_tip_title)
+	_tip_cost = Ui.label("", 14, Ui.METAL, true)
+	top.add_child(_tip_cost)
+	v.add_child(top)
+	_tip_stats = Ui.label("", 12, Ui.GOLD)
+	_tip_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_tip_stats)
+	_tip_desc = Ui.label("", 13, Ui.TEXT)
+	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_tip_desc)
+	for l: Label in [_tip_title, _tip_cost, _tip_stats, _tip_desc]:
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.add_child(v)
+	add_child(_tip)
+
+
+func _show_tip(i: int) -> void:
+	if i >= _actions.size():
+		_hide_tip()
+		return
+	var a: Dictionary = _actions[i]
+	var t: Dictionary = a.get("tip", {})
+	if t.is_empty():
+		_hide_tip()
+		return
+	_tip_idx = i
+	_tip_title.text = str(t.get("title", a.get("label", "")))
+	_tip_cost.text = str(t.get("cost", ""))
+	_tip_cost.visible = _tip_cost.text != ""
+	_tip_stats.text = str(t.get("stats", ""))
+	_tip_stats.visible = _tip_stats.text != ""
+	var desc := str(t.get("desc", ""))
+	if str(t.get("why", "")) != "":
+		desc += ("\n" if desc != "" else "") + "⚠ " + str(t.why)
+	_tip_desc.text = desc
+	_tip.custom_minimum_size = Vector2(340, 0)
+	_tip.size = Vector2(340, 0)
+	_tip.visible = true
+	_place_tip.call_deferred()
+
+
+func _place_tip() -> void:
+	if not _tip.visible:
+		return
+	_tip.reset_size()
+	var cp := _card_panel.get_global_rect()
+	var vp := get_viewport_rect().size
+	var x := clampf(cp.end.x - _tip.size.x, 8.0, vp.x - _tip.size.x - 8.0)
+	_tip.global_position = Vector2(x, cp.position.y - _tip.size.y - 8.0)
+
+
+func _hide_tip() -> void:
+	_tip_idx = -1
+	if _tip != null:
+		_tip.visible = false
+
+
+## Fiche d'une unité pour l'infobulle.
+static func unit_tip(t: String) -> Dictionary:
+	var d: Dictionary = Content.UNITS[t]
+	var parts: Array[String] = []
+	if d.has("hp"):
+		parts.append("PV %d" % int(d.hp))
+		if int(d.get("damage", 0)) > 0:
+			parts.append("Dégâts %d" % int(d.damage))
+			parts.append("Portée %s" % _num(float(d.range)))
+			parts.append("Cadence %s/s" % _num(1.0 / maxf(0.05, float(d.delay))))
+		parts.append("Vitesse %s" % _num(float(d.speed)))
+		if int(d.get("armor", 0)) > 0:
+			parts.append("Armure %d" % int(d.armor))
+	parts.append("Pop %d" % int(d.pop))
+	parts.append("%d s" % int(d.time))
+	var tg: String = {"both": "Cible : sol et air", "ground": "Cible : sol", "air": "Cible : air"}.get(str(d.get("targets", "")), "")
+	var stats := " · ".join(parts) + ("\n" + tg if tg != "" else "")
+	var desc := str(d.desc)
+	var ab := str(d.get("ability", ""))
+	if ab != "" and Content.ABILITIES.has(ab):
+		desc += "\nPouvoir — %s : %s." % [Content.ABILITIES[ab].name, Content.ABILITIES[ab].desc]
+	return {"title": str(d.name).to_upper(), "cost": _cost(int(d.metal), int(d.essence)), "stats": stats, "desc": desc}
+
+
+## Fiche d'une tourelle ou d'un bâtiment pour l'infobulle.
+static func build_tip(kind: String) -> Dictionary:
+	var b: Dictionary = Content.building(kind)
+	var stats := ""
+	if Content.is_tower(kind):
+		var parts: Array[String] = ["Dégâts %d" % int(b.damage), "Portée %s" % _num(float(b.range)),
+				"Cadence %s/s" % _num(1.0 / maxf(0.05, float(b.delay))), "PV %d" % int(b.hp)]
+		if float(b.get("splash", 0.0)) > 0.0:
+			parts.append("Zone %s" % _num(float(b.splash)))
+		var tg: String = {"both": "sol et air", "ground": "sol", "air": "air"}.get(str(b.get("targets", "")), "")
+		stats = " · ".join(parts) + ("\nCible : " + tg if tg != "" else "")
+	else:
+		var parts2: Array[String] = ["PV %d" % int(b.get("hp", 0))]
+		if b.has("size"):
+			parts2.append("%d×%d cases" % [int(b.size), int(b.size)])
+		if b.has("build"):
+			parts2.append("Construction %d s" % int(b.build))
+		stats = " · ".join(parts2)
+	return {"title": str(b.name).to_upper(), "cost": _cost(int(b.metal), int(b.essence)), "stats": stats, "desc": str(b.desc)}
+
+
+static func _cost(m: int, e: int) -> String:
+	var p: Array[String] = []
+	if m > 0:
+		p.append("%d métal" % m)
+	if e > 0:
+		p.append("%d essence" % e)
+	return " · ".join(p) if not p.is_empty() else "gratuit"
+
+
+static func _num(v: float) -> String:
+	return (str(int(v)) if is_equal_approx(v, roundf(v)) else ("%.1f" % v)).replace(".", ",")
 
 
 ## Fait clignoter l'action d'identifiant id (tutoriel). "" = aucune.

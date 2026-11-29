@@ -86,6 +86,8 @@ func eff() -> Dictionary:
 				e.speed = e.speed * 1.25
 			"charge":
 				e.speed = e.speed * 1.6
+			"nitro":
+				e.speed = e.speed * 1.8
 			"bastion":
 				e.armor = int(e.armor) + 4
 			"salvo":
