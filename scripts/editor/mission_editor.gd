@@ -417,6 +417,16 @@ func look_at_cell(c: Vector2i) -> void:
 	_view_dirty = true
 
 
+## Montre un point du monde (et assez large pour l'aperçu mobile).
+func look_at_world(p: Vector2, span := Vector2(1800, 900)) -> void:
+	var vp := get_viewport_rect().size - Vector2(_left_w() + RIGHT_W + 40, 120)
+	var z := clampf(minf(vp.x / span.x, vp.y / span.y), 0.05, 4.0)
+	camera.zoom = Vector2(z, z)
+	camera.position = p + Vector2((_left_w() - RIGHT_W) * -0.5, 0) / z
+	_view_dirty = true
+	canvas.queue_redraw()
+
+
 ## Largeur actuelle du panneau de gauche (plus large dans les onglets sans carte).
 func _left_w() -> float:
 	return 452.0 if tab in WIDE_TABS else PANEL_W
@@ -462,6 +472,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mb.pressed and (mb.button_index in [MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT] or (mb.button_index == MOUSE_BUTTON_LEFT and _space)):
 			_panning = true
 			_rmb_moved = 0.0
+		elif mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and mb.alt_pressed and mobile_preview != "":
+			mobile_center = get_global_mouse_position()
+			canvas.queue_redraw()
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and mb.double_click and tool == "select" and pick.is_empty():
 			var e := doc.entity_at(_cell_at(mb.position), func(x: Dictionary) -> bool: return layers.entity_visible(x))
 			if not e.is_empty() and _fiche_name != null:
@@ -642,6 +655,8 @@ func run_action(id: String) -> bool:
 			set_brush(mini(4, brush + 1))
 		"paths":
 			toggle_paths()
+		"mobile":
+			toggle_mobile()
 		_:
 			return false
 	return true
@@ -1253,6 +1268,46 @@ func _compute_paths() -> void:
 		if not ok:
 			blocked.append(dep)
 	path_info = {"unreachable": unreachable, "routes": routes, "blocked": blocked}
+
+
+# --- Aperçu écran mobile -----------------------------------------------------------------------
+
+## vp = taille de l'écran du jeu en pixels (1280×720 étiré en mode « expand »).
+const MOBILE_DEVICES := {
+	"phone20": {"label": "Téléphone 20:9", "vp": Vector2(1600, 720)},
+	"phone16": {"label": "Téléphone 16:9", "vp": Vector2(1280, 720)},
+	"tablet": {"label": "Tablette 4:3", "vp": Vector2(1280, 960)},
+}
+
+var mobile_preview := ""
+var mobile_zoom := 1.0
+var mobile_center := Vector2.ZERO
+var _mobile_btn: Button
+var _mobile_opts: Control
+
+
+func toggle_mobile() -> void:
+	mobile_preview = "" if mobile_preview != "" else "phone20"
+	_mobile_btn.set_pressed_no_signal(mobile_preview != "")
+	_mobile_opts.visible = mobile_preview != ""
+	if mobile_preview != "":
+		(_mobile_opts.get_child(0) as OptionButton).select(0)
+		mobile_zoom = 1.0
+		mobile_center = _mobile_start()
+		_toast("Aperçu mobile : cadre blanc = écran du joueur au départ. Alt+clic pour le déplacer.")
+		var sz: Vector2 = MOBILE_DEVICES.phone20.vp
+		look_at_world(EditorCanvas.mobile_clamped(mobile_center, sz, doc.width(), doc.height()))
+	canvas.queue_redraw()
+
+
+## La partie démarre caméra centrée sur la base du joueur.
+func _mobile_start() -> Vector2:
+	if grid != null and not grid.base_cells.is_empty():
+		var r := Rect2(Vector2(grid.base_cells[0]), Vector2.ONE)
+		for c in grid.base_cells:
+			r = r.merge(Rect2(Vector2(c), Vector2.ONE))
+		return r.get_center() * MapView.TILE
+	return Vector2(doc.width(), doc.height()) * MapView.TILE * 0.5
 
 
 func toggle_paths() -> void:
@@ -1947,6 +2002,44 @@ func _build_right() -> Control:
 	_paths_btn.pressed.connect(toggle_paths)
 	dh.add_child(_paths_btn)
 	v.add_child(dh)
+	_mobile_btn = EditorUi.button("📱 Aperçu écran mobile", "Montrer ce que le joueur voit sur téléphone ou tablette, et les zones cachées par l'interface (K)", true)
+	_mobile_btn.pressed.connect(toggle_mobile)
+	v.add_child(_mobile_btn)
+	_mobile_opts = EditorUi.vbox(4)
+	_mobile_opts.visible = false
+	var dev := OptionButton.new()
+	var keys := MOBILE_DEVICES.keys()
+	for i in keys.size():
+		dev.add_item(str(MOBILE_DEVICES[keys[i]].label), i)
+	dev.item_selected.connect(func(i: int) -> void:
+		mobile_preview = keys[i]
+		canvas.queue_redraw())
+	_mobile_opts.add_child(dev)
+	var zh := EditorUi.hbox(3)
+	for zz in [[1.0, "Départ ×1"], [0.5, "Dézoom max"], [2.0, "Zoom max"]]:
+		var zb := EditorUi.button(zz[1], "", false)
+		zb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var zv: float = zz[0]
+		zb.pressed.connect(func() -> void:
+			mobile_zoom = zv
+			canvas.queue_redraw())
+		zh.add_child(zb)
+	_mobile_opts.add_child(zh)
+	var ch := EditorUi.hbox(3)
+	var on_base := EditorUi.button("Sur la base", "Position de la caméra au début de la partie")
+	on_base.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	on_base.pressed.connect(func() -> void:
+		mobile_center = _mobile_start()
+		canvas.queue_redraw())
+	ch.add_child(on_base)
+	var on_view := EditorUi.button("Sur la vue", "Centrer l'aperçu sur le milieu de l'écran de l'éditeur (ou Alt+clic sur la carte)")
+	on_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	on_view.pressed.connect(func() -> void:
+		mobile_center = camera.position
+		canvas.queue_redraw())
+	ch.add_child(on_view)
+	_mobile_opts.add_child(ch)
+	v.add_child(_mobile_opts)
 	var fit := EditorUi.button("Cadrer la carte", "Ctrl+0")
 	fit.pressed.connect(fit_camera)
 	v.add_child(fit)

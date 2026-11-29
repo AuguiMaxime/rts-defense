@@ -118,6 +118,43 @@ func _draw() -> void:
 		draw_rect(r, Color(Ui.CYAN, 0.12))
 		draw_rect(r, Ui.CYAN, false, 1.5 * px)
 	_draw_hover(px)
+	if ed.mobile_preview != "":
+		_draw_mobile(px)
+
+
+## Aperçu écran mobile : ce que voit le joueur sur l'appareil choisi, avec les zones
+## couvertes par l'interface (ressources, base et vague, mini-carte).
+func _draw_mobile(px: float) -> void:
+	var dev: Dictionary = MissionEditor.MOBILE_DEVICES[ed.mobile_preview]
+	var vp: Vector2 = dev.vp
+	var z: float = ed.mobile_zoom
+	var sz := vp / z
+	var r := Rect2(mobile_clamped(ed.mobile_center, sz, ed.doc.width(), ed.doc.height()) - sz * 0.5, sz)
+	var map_r := Rect2(Vector2.ZERO, Vector2(ed.doc.width(), ed.doc.height()) * T).grow(T * 20)
+	var dim := Color(0, 0, 0, 0.5)
+	draw_rect(Rect2(map_r.position, Vector2(map_r.size.x, r.position.y - map_r.position.y)), dim)
+	draw_rect(Rect2(Vector2(map_r.position.x, r.end.y), Vector2(map_r.size.x, map_r.end.y - r.end.y)), dim)
+	draw_rect(Rect2(Vector2(map_r.position.x, r.position.y), Vector2(r.position.x - map_r.position.x, r.size.y)), dim)
+	draw_rect(Rect2(Vector2(r.end.x, r.position.y), Vector2(map_r.end.x - r.end.x, r.size.y)), dim)
+	# Zones de l'interface du jeu (coordonnées écran 1280×720 étendues, ancrées aux coins).
+	var w := vp.x
+	var h := vp.y
+	var huds := [
+		[Rect2(12, 12, 376, 54), "Ressources"],
+		[Rect2(w - 445, 12, 437, 188), "Base · vague · vitesse"],
+		[Rect2(12, h - 132, 166, 120), "Mini-carte"],
+		[Rect2(w * 0.5 - 330, h - 96, 660, 84), "Barre d'actions (sélection)"],
+	]
+	for hd: Array in huds:
+		var hr: Rect2 = hd[0]
+		var wr := Rect2(r.position + hr.position / z, hr.size / z)
+		draw_rect(wr, Color(1.0, 0.35, 0.3, 0.22))
+		draw_rect(wr, Color(1.0, 0.45, 0.4, 0.8), false, 1.5 * px)
+		draw_string(ThemeDB.fallback_font, wr.position + Vector2(6, 16) * px, str(hd[1]), HORIZONTAL_ALIGNMENT_LEFT, wr.size.x, int(13 * px), Color(1, 0.8, 0.78))
+	draw_rect(r, Color.WHITE, false, 3.0 * px)
+	draw_rect(r.grow(10 * px), Color(1, 1, 1, 0.5), false, 1.0 * px)
+	var lbl := "%s · zoom ×%s · %d × %d cases visibles" % [dev.label, str(z), int(sz.x / T), int(sz.y / T)]
+	draw_string(ThemeDB.fallback_font, r.position + Vector2(0, -12 * px), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, int(16 * px), Color.WHITE)
 
 
 ## Liens de l'objet sélectionné (patrouille, cible, porte, bouclier) et choix en cours sur la carte.
@@ -426,3 +463,13 @@ func _factions() -> Factions:
 		_fac_key = k
 	return _fac_cache
 
+
+
+## Comme la caméra du jeu : la vue reste dans la carte (agrandie d'une case).
+static func mobile_clamped(c: Vector2, sz: Vector2, w: int, h: int) -> Vector2:
+	var b := Rect2(Vector2.ZERO, Vector2(w, h) * T).grow(T)
+	var half := sz * 0.5
+	var p := c
+	p.x = b.get_center().x if b.size.x <= sz.x else clampf(p.x, b.position.x + half.x, b.end.x - half.x)
+	p.y = b.get_center().y if b.size.y <= sz.y else clampf(p.y, b.position.y + half.y, b.end.y - half.y)
+	return p

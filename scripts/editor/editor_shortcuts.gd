@@ -16,7 +16,7 @@ const ACTIONS := [
 	["tool_pipette", "Pipette", "I"], ["tool_place", "Poser un objet", "P"], ["tool_erase", "Gomme", "E"],
 	["grid", "Grille", "G"], ["rotate", "Pivoter", "R"], ["mirror", "Miroir gauche-droite", "M"], ["mirror_v", "Miroir haut-bas", "Shift+M"],
 	["brush_minus", "Pinceau plus petit", "BracketLeft"], ["brush_plus", "Pinceau plus grand", "BracketRight"],
-	["paths", "Voir les passages", "H"],
+	["paths", "Voir les passages", "H"], ["mobile", "Aperçu écran mobile", "K"],
 ]
 
 
