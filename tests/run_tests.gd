@@ -56,6 +56,7 @@ func _init() -> void:
 	_test_validator_params()
 	_test_library()
 	_test_test_options()
+	_test_wave_curve()
 	print("RESULTAT : %s" % ("OK" if _failures == 0 else "%d echec(s)" % _failures))
 	quit(_failures)
 
@@ -1710,3 +1711,19 @@ func _test_test_options() -> void:
 	# Sans option : partie normale.
 	var w3 := GameWorld.new(MapLoader.from_layout(MISSION_MAP), {"mission": {"type": "waves"}})
 	_check(w3.waves.wave == 0 and not w3.cheat_invincible, "sans option, partie normale")
+
+
+func _test_wave_curve() -> void:
+	print("Courbe de difficulté")
+	var plan := [
+		_wave_def("a", "auto", 10.0, [{"type": "normal", "count": 10}]),
+		_wave_def("b", "auto", 20.0, [{"type": "normal", "count": 30}]),
+		_wave_def("c", "trigger", 0.0, [{"type": "armored", "count": 2}]),
+		_wave_def("d", "auto", 20.0, [{"type": "normal", "count": 5}]),
+	]
+	var p := WaveCurve.analyze(plan)
+	_check(is_equal_approx(float(p[0].threat), 400.0) and float(p[0].t) == 10.0, "menace et heure de la vague 1")
+	_check(p[1].tag == "spike" and float(p[1].t) == 30.0, "saut brusque détecté")
+	_check(float(p[2].t) < 0.0 and p[2].tag == "", "vague par déclencheur hors enchaînement")
+	_check(p[3].tag == "dip", "creux détecté")
+	_check(WaveCurve.analyze(WaveManager.from_auto(10, 1.0, 30.0)).size() == 10, "courbe du mode auto")

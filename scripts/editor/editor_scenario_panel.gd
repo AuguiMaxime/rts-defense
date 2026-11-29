@@ -952,6 +952,31 @@ func _waves_mode_form() -> void:
 	else:
 		_form.add_child(EditorUi.muted("Les vagues « après la précédente » et « éliminée » s'enchaînent dans l'ordre de la liste. Les autres partent par un déclencheur ou un objectif. Actions utiles : Lancer, Arrêter, Suspendre, Accélérer."))
 	_form.add_child(EditorUi.sep())
+	_curve_form(cur == "custom")
+
+
+## Courbe de difficulté : une barre par vague (onglet Vagues).
+func _curve_form(custom: bool) -> void:
+	var plan: Array = _plan().get("list", []) if custom else WaveManager.from_auto(ed.doc.waves, ed.doc.difficulty, ed.doc.interval)
+	var pts := WaveCurve.analyze(plan)
+	_form.add_child(EditorUi.section("Courbe de difficulté"))
+	var c := WaveCurve.new()
+	c.selected = selected if custom else ""
+	c.set_points(pts)
+	c.tooltip_text = ""
+	if custom:
+		c.picked.connect(func(id: String) -> void:
+			selected = id
+			refresh())
+	_form.add_child(c)
+	var sm := EditorUi.muted(WaveCurve.summary(pts), 12)
+	sm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_form.add_child(sm)
+	var leg := EditorUi.muted("Hauteur = PV ennemis de la vague (armure et bonus de PV compris). Orange : saut brusque (×%.1f), bleu clair : creux, rouge : boss, gris : lancée par un déclencheur.%s" % [
+			WaveCurve.SPIKE, " Clic sur une barre pour la modifier." if custom else ""], 11)
+	leg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_form.add_child(leg)
+	_form.add_child(EditorUi.sep())
 
 
 func _set_wave_mode(v: String) -> void:
