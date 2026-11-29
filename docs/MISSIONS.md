@@ -188,6 +188,20 @@ Pendant un test : **Zones** (cercle, nom, rôle, progression de prise, noms des 
 - **Raccourcis modifiables** (F1) : clique sur une touche puis appuie sur la nouvelle ; « Touches par défaut » remet tout.
 - **L'éditeur se souvient** de la dernière mission ouverte, de l'onglet, des outils, des calques masqués ou verrouillés, de la grille, du zoom et de la vue.
 
+## 3k. Améliorations v0.9
+
+- **Tester à partir d'ici** (▾ à côté de « ▶ Tester ») : vague de départ, métal / essence imposés, base invincible, ressources illimitées, vitesse ×1 / ×2 / ×4, un déclencheur exécuté au départ, passer le briefing. Le bouton rappelle les options actives ; « Réinitialiser » revient à une partie normale. La mission enregistrée n'est jamais modifiée.
+- **Rapport après chaque test** : au retour dans l'éditeur, une fenêtre résume la partie : PV de base perdus par vague (la pire en rouge), objectifs réussis / échoués avec l'heure, déclencheurs jamais déclenchés (en jaune). « Aller » ouvre l'élément, « Rejouer » relance.
+- **Courbe de difficulté** (onglet Vagues) : une barre par vague, hauteur = PV ennemis (armure et bonus de PV compris). Orange = saut brusque (×1,8), bleu clair = creux, rouge = boss, gris = vague lancée par un déclencheur. Survol = détail, clic = éditer la vague.
+- **Blocs de scénario** (Événements → + Ajouter ▾) : « Enregistrer des déclencheurs comme bloc » puis « Insérer un bloc » dans n'importe quelle mission. Les variables utilisées suivent ; les objets, zones, objectifs ou vagues absents de la mission sont vidés (à rechoisir). 4 blocs fournis : renforts réguliers, limite de temps, compteur d'éliminations, alerte bâtiment perdu.
+- **Aperçu écran mobile** (K, ou « 📱 Aperçu écran mobile » dans Affichage) : cadre blanc = écran du joueur au départ (centré sur la base, bloqué aux bords comme en jeu), zones cachées par l'interface en rouge. Téléphone 20:9, 16:9 ou tablette ; zoom de départ, dézoom ou zoom max. Alt+clic pour déplacer le cadre.
+- **Outils de terrain** (onglet Carte) :
+  - *Symétrie* (Y pour changer) : ↔, ↕, ✣ 4 coins, ⟲ demi-tour. Pinceau, remplissage et tracé peignent aussi les reflets ; la base J1 se reflète en base J2.
+  - *Tracé* (L) : clique des points, double-clic ou Entrée pour peindre (Retour arrière retire le dernier point, Échap annule). « Courbe » lisse le tracé. Idéal pour rivières, routes et rails, sans trous en diagonale.
+  - *🎲 Générer une carte* : graine, rochers, eau (rivière / lacs), gisements, points d'apparition, symétrie 2 joueurs. Les couloirs apparition → base sont garantis (ponts sur l'eau). Même graine = même carte. Ctrl+Z annule.
+- **Factions qui se battent** (Factions et relations → « Au sein du camp ennemi ») : deux factions du camp ennemi peuvent être « Alliés », « Se battent » ou « S'ignorent ». Celles qui se battent s'attaquent dès qu'elles se croisent. L'action « Changer une relation » accepte aussi « Allié (même camp) » pour les réconcilier.
+- **Armées séparées en coop** (Mission → Paramètres → Armées en coop) : en « Séparées », chaque joueur ne commande que ses unités (sorties de ses bâtiments : la base J1 pour J1, la base J2 et ses constructions pour J2) et ne produit que dans ses bâtiments. Ressources et ouvriers restent partagés.
+
 ## 4. Tester puis m'envoyer la mission
 
 1. **▶ TESTER** lance la mission tout de suite. Le menu de fin ramène dans l'éditeur.
