@@ -53,9 +53,22 @@ func _level_card(l: Dictionary) -> PanelContainer:
 	var top := Ui.hbox(8)
 	top.add_child(Ui.label("SECTEUR %02d" % l.id, 18, Ui.CYAN, true))
 	top.add_child(Ui.spacer())
-	top.add_child(Ui.label("%d VAGUES" % l.waves, 18, Ui.MUTED, true))
+	var mtype := str(map.mission.get("type", "waves"))
+	top.add_child(Ui.label(str(Mission.TYPE_NAMES.get(mtype, "Défense")).to_upper(), 18, Ui.GOLD, true))
 	v.add_child(top)
 	v.add_child(Ui.title(map.NAME.to_upper(), 21))
+	# Objectif principal de la mission (premier objectif principal visible).
+	var goal := ""
+	for o: Dictionary in map.scenario.get("objectives", []):
+		if str(o.get("kind", "main")) == "main" and str(o.get("start", "visible")) == "visible":
+			goal = str(o.get("name", ""))
+			break
+	if goal == "":
+		goal = str(MissionTemplates.SUMMARY.get(mtype, "")).trim_prefix("◆ ")
+	var gl := Ui.label("◆ " + goal, 16, Ui.TEXT)
+	gl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	gl.custom_minimum_size = Vector2(290, 0)
+	v.add_child(gl)
 
 	var preview := MapPreview.new()
 	preview.grid = MapLoader.from_layout(map.LAYOUT)

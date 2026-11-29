@@ -1,0 +1,377 @@
+{
+	"version": 2,
+	"name": "Course aux données",
+	"ground": "dirt",
+	"waves": 30,
+	"difficulty": 0.95,
+	"interval": 32.0,
+	"objectives": [],
+	"mission": {
+		"type": "waves",
+		"briefing": "Une station de recherche abandonnée cache 4 noyaux de données sur la Ruche. Récupères-en 3 avant 9 minutes, puis amène 4 unités à la plateforme d'extraction. Plus tu en prends, plus les vagues s'accélèrent.",
+		"params": {
+			"time_limit": 540.0,
+			"time_out": "defeat"
+		},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "pickup",
+			"cell": [
+				18,
+				6
+			],
+			"label": "Noyau de données",
+			"name": "Noyau 1"
+		},
+		{
+			"id": 2,
+			"kind": "pickup",
+			"cell": [
+				34,
+				5
+			],
+			"label": "Noyau de données",
+			"name": "Noyau 2"
+		},
+		{
+			"id": 3,
+			"kind": "pickup",
+			"cell": [
+				32,
+				25
+			],
+			"label": "Noyau de données",
+			"name": "Noyau 3"
+		},
+		{
+			"id": 4,
+			"kind": "pickup",
+			"cell": [
+				44,
+				15
+			],
+			"label": "Noyau de données",
+			"name": "Noyau 4"
+		},
+		{
+			"id": 5,
+			"kind": "enemy",
+			"cell": [
+				17,
+				5
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 6,
+			"kind": "enemy",
+			"cell": [
+				19,
+				7
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				33,
+				4
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				35,
+				6
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				31,
+				24
+			],
+			"type": "armored",
+			"behavior": "guard"
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				33,
+				26
+			],
+			"type": "armored",
+			"behavior": "guard"
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				43,
+				14
+			],
+			"type": "brute",
+			"behavior": "guard"
+		},
+		{
+			"id": 12,
+			"kind": "enemy",
+			"cell": [
+				45,
+				17
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 13,
+			"kind": "structure",
+			"cell": [
+				38,
+				15
+			],
+			"type": "e_tower_gun"
+		},
+		{
+			"id": 14,
+			"kind": "zone",
+			"cell": [
+				46,
+				27
+			],
+			"role": "extraction",
+			"name": "Plateforme d'extraction",
+			"radius": 2.5
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				25,
+				10
+			],
+			"sprite": "ruine_2",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				37,
+				11
+			],
+			"sprite": "conteneur_essence",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				20,
+				18
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Récupérer 3 noyaux de données",
+				"desc": "Une unité doit passer dessus.",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "collect",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"count": 3
+			},
+			{
+				"id": "o2",
+				"name": "Extraire 4 unités",
+				"desc": "Plateforme au sud-est.",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o1"
+				],
+				"type": "reach",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"zone": 14,
+				"who": "player",
+				"obj": -1,
+				"count": 4,
+				"extract": true
+			},
+			{
+				"id": "o3",
+				"name": "Récupérer les 4 noyaux",
+				"desc": "Bonus : 250 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "collect",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 250,
+					"essence": 0
+				},
+				"count": 4
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Départ",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Les noyaux sont dans les ruines. Le chrono tourne : 9 minutes.",
+						"seconds": 7.0
+					},
+					{
+						"type": "timer_start",
+						"timer": "limite",
+						"seconds": 540.0,
+						"label": "Extraction possible pendant",
+						"show": true
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Noyau pris",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "interaction",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Noyau récupéré : les aliens s'agitent"
+					},
+					{
+						"type": "wave_speed",
+						"factor": 1.3
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Plateforme",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "objective_done",
+					"objective": "o1"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Assez de données ! Tout le monde à la plateforme d'extraction.",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 14,
+						"text": "Extraction",
+						"seconds": 20.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"..................................................",
+		"..................................................",
+		"..............................WWWWWWWWW..........S",
+		"..............WWWWWWWWW.......W.......W...........",
+		"..............W.......W.......W.......W...........",
+		"..............W.......W...............W...........",
+		"..............W.......W.......W.......W...........",
+		"..............W.......W.......W.......W...........",
+		"........MM....W.......W.......WWWWWWWWW...........",
+		"........MM....WWWW.WWWW...........................",
+		"..................................................",
+		"..................................................",
+		"........................................WWWWWWWW..",
+		"........................................W......W..",
+		"...BBB.................###..............W......W..",
+		"...BBB....EE...........###.....................W..",
+		"...BBB....E............###.....................W..",
+		".......................###..............W......W..",
+		".......................###..............W......W..",
+		"........................................WWWWWWWW..",
+		"..................................................",
+		"..................................................",
+		"........MM..####............WWWW.WWWW.............",
+		"........MM..####............W.......W.............",
+		"............####............W.......W.............",
+		"............####............W.......W.............",
+		"............####............W.......W.............",
+		"............................W.......W.............",
+		"............................WWWWWWWWW.............",
+		".................................................S",
+		"..................................................",
+		".........................S........................"
+	]
+}

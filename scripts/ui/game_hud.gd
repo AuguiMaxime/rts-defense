@@ -497,7 +497,7 @@ func show_briefing(title: String, kind: String, text: String, objective: String)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.custom_minimum_size = Vector2(560, 0)
 		v.add_child(t)
-	v.add_child(Ui.label("◆ " + objective, 18, Ui.GOLD, true))
+	v.add_child(Ui.label(objective if objective.begins_with("◆") else "◆ " + objective, 18, Ui.GOLD, true))
 	var go := Ui.button("COMMENCER", true, Vector2(0, 62))
 	go.pressed.connect(func() -> void:
 		layer.queue_free()

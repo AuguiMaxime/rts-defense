@@ -1189,7 +1189,9 @@ func _tick_placed_enemy(e: Enemy, delta: float) -> void:
 			e.spawn_timer = float(def.spawn_every)
 			var spots := pathfinder.free_cells_around(_structure_cells(e))
 			if not spots.is_empty():
-				spawn_enemy(def.spawn, spots[_rng.randi() % spots.size()], waves.hp_scale())
+				var sp := spawn_enemy(def.spawn, spots[_rng.randi() % spots.size()], waves.hp_scale())
+				if sp != null:
+					sp.faction = e.faction # une ruche écarlate produit des écarlates
 	if e.attack_range <= 0.0:
 		return
 	# Repli sous X % de PV : retour au point de départ sans combattre (une seule fois).

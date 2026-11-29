@@ -1566,6 +1566,13 @@ func _test_validator_params() -> void:
 		var d := EditorDoc.from_map(MapData.load_from("res://maps/map_%02d.gd" % i))
 		var res := MissionValidator.run(d, MapLoader.from_layout("\n".join(d.rows)))
 		_check(MissionValidator.errors(res).is_empty(), "campagne carte %d : aucune erreur" % i)
+	# Nouvelle campagne (maps/campaign) : aucune erreur bloquante, chaque mission a son type et ses objectifs.
+	for l in Content.LEVELS:
+		var cm := MapData.load_from(l.map)
+		var cd := EditorDoc.from_map(cm)
+		var cr := MissionValidator.run(cd, MapLoader.from_layout("\n".join(cd.rows)))
+		_check(MissionValidator.errors(cr).is_empty() and not cm.scenario.get("objectives", []).is_empty(),
+				"campagne %02d « %s » : aucune erreur" % [l.id, cm.NAME])
 	# Erreurs avec « aller à »
 	var d := EditorDoc.from_map(MapData.load_from("res://maps/map_01.gd"))
 	var g := MapLoader.from_layout("\n".join(d.rows))

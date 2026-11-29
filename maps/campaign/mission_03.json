@@ -1,0 +1,410 @@
+{
+	"version": 2,
+	"name": "Têtes de pont",
+	"ground": "grass",
+	"waves": 12,
+	"difficulty": 1.0,
+	"interval": 36.0,
+	"objectives": [],
+	"mission": {
+		"type": "capture",
+		"briefing": "Pour avancer vers l'est, il faut tenir les trois positions clés de la vallée. Chasse les gardes, puis reste sur chaque zone le temps de l'occuper. Chaque position prise te rapporte des renforts.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "zone",
+			"cell": [
+				25,
+				6
+			],
+			"role": "capture",
+			"name": "Pont nord",
+			"radius": 2.5,
+			"time": 20.0
+		},
+		{
+			"id": 2,
+			"kind": "zone",
+			"cell": [
+				36,
+				15
+			],
+			"role": "capture",
+			"name": "Colline",
+			"radius": 3.0,
+			"time": 25.0
+		},
+		{
+			"id": 3,
+			"kind": "zone",
+			"cell": [
+				25,
+				23
+			],
+			"role": "capture",
+			"name": "Pont sud",
+			"radius": 2.5,
+			"time": 20.0
+		},
+		{
+			"id": 4,
+			"kind": "enemy",
+			"cell": [
+				26,
+				5
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 5,
+			"kind": "enemy",
+			"cell": [
+				27,
+				7
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 6,
+			"kind": "enemy",
+			"cell": [
+				24,
+				7
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				37,
+				13
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				37,
+				17
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				35,
+				15
+			],
+			"type": "brute",
+			"behavior": "guard"
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				26,
+				22
+			],
+			"type": "armored",
+			"behavior": "guard"
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				24,
+				24
+			],
+			"type": "armored",
+			"behavior": "guard"
+		},
+		{
+			"id": 12,
+			"kind": "structure",
+			"cell": [
+				38,
+				15
+			],
+			"type": "e_tower_gun",
+			"name": "Tourelle de la colline"
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				31,
+				20
+			],
+			"sprite": "ruine_1",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				13,
+				11
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				43,
+				12
+			],
+			"sprite": "rocher",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Prendre les 3 positions",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "capture",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"zones": [],
+				"need": 0,
+				"time": 0.0,
+				"obj": -1
+			},
+			{
+				"id": "o2",
+				"name": "Tout prendre en moins de 7 minutes",
+				"desc": "Bonus : 150 essence.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "capture",
+				"deadline": 420.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 150
+				},
+				"zones": [],
+				"need": 0,
+				"time": 0.0,
+				"obj": -1
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Pont nord prise",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "zone_captured",
+					"zone": 1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Pont nord prise : une tourelle est déployée"
+					},
+					{
+						"type": "build",
+						"build_type": "gun",
+						"zone": 1
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 100
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Colline prise",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "zone_captured",
+					"zone": 2
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Colline prise : une tourelle est déployée"
+					},
+					{
+						"type": "build",
+						"build_type": "gun",
+						"zone": 2
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 100
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Pont sud prise",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "zone_captured",
+					"zone": 3
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Pont sud prise : une tourelle est déployée"
+					},
+					{
+						"type": "build",
+						"build_type": "gun",
+						"zone": 3
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 100
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Contre-attaque",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 12.0,
+				"event": {
+					"type": "zone_captured",
+					"zone": 2
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Contre-attaque sur la colline !"
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "fast",
+						"unit_type": "soldier",
+						"count": 6,
+						"zone": 2,
+						"behavior": "attack_zone",
+						"faction": "",
+						"target": 2
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t5",
+				"name": "Ordres",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Trois zones à prendre : le pont nord, la colline et le pont sud. Les gardes doivent tomber d'abord.",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"...................~~...........................",
+		"...................~~...........................",
+		"........###........~~...........................",
+		"........###.......~~~.................###.......",
+		"........###.......~~~.................###......S",
+		"..................~~..................###.......",
+		"..............====HH========..........###.......",
+		"..................~~............................",
+		"......MM..........~~~...........................",
+		"......MM..........~~~...........................",
+		"...................~~...........................",
+		"...................~~...........................",
+		"...................~~~........####..............",
+		"...BBB.............~~~........####..............",
+		"...BBB....EE........~~....MM..####..............",
+		"...BBB....E........~~~....MM..####..............",
+		"...................~~~........####..............",
+		"...................~~.........####..............",
+		"...................~~...........................",
+		"......MM..........~~~...........................",
+		"......MM..........~~~...........................",
+		"..................~~............................",
+		"..................~~............................",
+		"..............====HH========..........###.......",
+		"..................~~~.................###.......",
+		"........###.......~~~.................###......S",
+		"........###........~~.................###.......",
+		"........###........~~...........................",
+		"...................~~...........................",
+		"...................~~..........................."
+	]
+}

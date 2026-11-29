@@ -314,6 +314,8 @@ func _has(kind: String, role: String) -> bool:
 
 
 static func _uses(all: String, id: int) -> bool:
+	# Les nombres relus d'un fichier JSON sont décimaux (« 5.0 ») : on les compare comme des entiers.
+	all = all.replace(".0,", ",").replace(".0}", "}").replace(".0]", "]")
 	for pat in [':%d,' % id, ':%d}' % id, '[%d,' % id, '[%d]' % id, ',%d]' % id, ',%d,' % id]:
 		if all.contains(pat):
 			return true

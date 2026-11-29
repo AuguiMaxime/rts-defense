@@ -1,0 +1,535 @@
+{
+	"version": 2,
+	"name": "Guerre des clans",
+	"ground": "mars",
+	"waves": 10,
+	"difficulty": 1.0,
+	"interval": 40.0,
+	"objectives": [],
+	"mission": {
+		"type": "destroy_base",
+		"briefing": "Deux ruches rivales se disputent la vallée : la Ruche verte au nord-est, le Clan écarlate au sud-est. Leurs essaims s'entretuent au centre. Profites-en pour détruire les deux ruches… mais si l'une tombe, l'autre pourrait changer d'avis.",
+		"params": {},
+		"waves_enabled": false
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "structure",
+			"cell": [
+				45,
+				4
+			],
+			"type": "e_hq",
+			"name": "Ruche verte"
+		},
+		{
+			"id": 2,
+			"kind": "structure",
+			"cell": [
+				45,
+				25
+			],
+			"type": "e_hq",
+			"name": "Ruche écarlate",
+			"faction": "f1"
+		},
+		{
+			"id": 3,
+			"kind": "structure",
+			"cell": [
+				40,
+				8
+			],
+			"type": "e_barracks"
+		},
+		{
+			"id": 4,
+			"kind": "structure",
+			"cell": [
+				40,
+				21
+			],
+			"type": "e_barracks",
+			"faction": "f1"
+		},
+		{
+			"id": 5,
+			"kind": "structure",
+			"cell": [
+				42,
+				10
+			],
+			"type": "e_tower_gun"
+		},
+		{
+			"id": 6,
+			"kind": "structure",
+			"cell": [
+				42,
+				22
+			],
+			"type": "e_tower_laser",
+			"faction": "f1"
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				39,
+				6
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				41,
+				4
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				40,
+				26
+			],
+			"type": "brute",
+			"behavior": "guard",
+			"faction": "f1"
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				38,
+				24
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"faction": "f1"
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				42,
+				27
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"faction": "f1"
+		},
+		{
+			"id": 12,
+			"kind": "zone",
+			"cell": [
+				38,
+				7
+			],
+			"role": "trigger",
+			"name": "Camp vert",
+			"radius": 2.0
+		},
+		{
+			"id": 13,
+			"kind": "zone",
+			"cell": [
+				38,
+				24
+			],
+			"role": "trigger",
+			"name": "Camp écarlate",
+			"radius": 2.0
+		},
+		{
+			"id": 14,
+			"kind": "zone",
+			"cell": [
+				33,
+				16
+			],
+			"role": "trigger",
+			"name": "Centre",
+			"radius": 3.0
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				24,
+				6
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				34,
+				13
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				22,
+				25
+			],
+			"sprite": "flaque_acide_2",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Détruire les deux ruches",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "bases",
+				"targets": [],
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "Détruire le Clan écarlate en premier",
+				"desc": "Le plus dangereux des deux. Bonus : 200 essence.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 200
+				},
+				"what": "targets",
+				"targets": [
+					2
+				],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Briefing",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Éclaireur",
+						"text": "Regarde-les s'entretuer au centre. Attaque quand ils sont affaiblis.",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 14,
+						"text": "Combats",
+						"seconds": 12.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Essaim vert",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "every",
+					"seconds": 35.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "normal",
+						"unit_type": "soldier",
+						"count": 5,
+						"zone": 12,
+						"behavior": "attack_zone",
+						"faction": "",
+						"target": 14
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Essaim écarlate",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "every",
+					"seconds": 40.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "fast",
+						"unit_type": "soldier",
+						"count": 4,
+						"zone": 13,
+						"behavior": "attack_zone",
+						"faction": "f1",
+						"target": 14
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "spitter",
+						"unit_type": "soldier",
+						"count": 2,
+						"zone": 13,
+						"behavior": "attack_zone",
+						"faction": "f1",
+						"target": 14
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Assaut sur la base",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "every",
+					"seconds": 90.0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "time",
+							"cmp": ">=",
+							"value": 120
+						}
+					]
+				},
+				"actions": [
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "normal",
+						"unit_type": "soldier",
+						"count": 4,
+						"zone": 12,
+						"behavior": "march",
+						"faction": ""
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "fast",
+						"unit_type": "soldier",
+						"count": 4,
+						"zone": 13,
+						"behavior": "march",
+						"faction": "f1"
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t5",
+				"name": "Ruche verte détruite",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "obj",
+					"obj": 1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "set_relation",
+						"a": "enemy",
+						"b": "f1",
+						"rel": "ally"
+					},
+					{
+						"type": "alert",
+						"text": "Les écarlates se retournent tous contre toi !"
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "fast",
+						"unit_type": "soldier",
+						"count": 8,
+						"zone": 13,
+						"behavior": "march",
+						"faction": "f1"
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t6",
+				"name": "Ruche écarlate détruite",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "obj",
+					"obj": 2
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Le Clan écarlate est tombé ! La Ruche verte envoie tout ce qu'elle a."
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "armored",
+						"unit_type": "soldier",
+						"count": 4,
+						"zone": 12,
+						"behavior": "march",
+						"faction": ""
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t7",
+				"name": "Ordre raté",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "obj",
+					"obj": 1
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "alive",
+							"obj": 2
+						}
+					]
+				},
+				"actions": [
+					{
+						"type": "obj_fail",
+						"objective": "o2"
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {
+		"list": [
+			{
+				"id": "f1",
+				"name": "Clan écarlate",
+				"camp": "enemy",
+				"color": "ff4d5e"
+			}
+		],
+		"rel": {
+			"enemy|f1": "enemy"
+		}
+	},
+	"layout": [
+		"..............................S.....###.............",
+		"....................................###.............",
+		"....................................###.............",
+		"....................................###.............",
+		"..............####..................###.............",
+		"..............####..................................",
+		"..............####..................................",
+		"..............####..................................",
+		"..............####..................................",
+		"........MM....####............EE....................",
+		"........MM....................E.....................",
+		"....................................................",
+		"....................................................",
+		"....................................................",
+		"...BBB....................####......................",
+		"...BBB......EE............####.....................S",
+		"...BBB......E.............####......................",
+		"..........................####......................",
+		"....................................................",
+		"....................................................",
+		"....................................................",
+		"........MM..........................................",
+		"........MM....####............MM....................",
+		"..............####............MM....................",
+		"..............####..................................",
+		"..............####..................................",
+		"..............####..................................",
+		"..............####..................###.............",
+		"....................................###.............",
+		"....................................###.............",
+		"....................................###.............",
+		"....................................###............."
+	]
+}

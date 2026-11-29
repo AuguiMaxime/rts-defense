@@ -211,3 +211,25 @@ Pendant un test : **Zones** (cercle, nom, rôle, progression de prise, noms des 
 ### Outils de test (F2 ou bouton TEST)
 
 Pendant un test lancé depuis l'éditeur : pause, x1, x2, x4, invincible, ressources illimitées, vague suivante, faire apparaître 5 ennemis, avancer de 30 s, redémarrer. Le panneau liste aussi les objectifs (✔ / ✖ pour les forcer), les déclencheurs (▶ pour les forcer), les variables et le journal des événements.
+
+## Campagne (v0.10)
+
+Les 10 missions de la campagne sont des fichiers de l'éditeur : `maps/campaign/mission_01.json` à `mission_10.json`. Elles sont générées par `tools/build_campaign.py`. Pour retoucher une mission, deux possibilités :
+
+- Dans le jeu : Mes missions → Campagne → ouvrir en copie, puis l'enregistrer par-dessus le fichier.
+- Dans le script : modifier `tools/build_campaign.py` puis le relancer (`python3 tools/build_campaign.py`).
+
+Pour vérifier les 10 missions (validateur + 3 min de simulation + un parcours de victoire scripté pour chacune), lancer `godot --headless --path . --script res://tests/campaign_check.gd`.
+
+| # | Mission | Type | Objectif principal | Mécaniques |
+|---|---------|------|--------------------|------------|
+| 1 | Premier contact | Défense | Repousser 8 vagues | Tutoriel, bonus tourelles / soldats |
+| 2 | Ligne de ravitaillement | Protéger le convoi | Faire arriver 3 convois | Itinéraire, nid ennemi en bonus |
+| 3 | Têtes de pont | Prise de position | Prendre 3 positions | Tourelle offerte à chaque prise, contre-attaque, bonus chrono |
+| 4 | Libération | Défense | Pirater, libérer, évacuer | Terminal → porte, prisonniers, vague d'alarme, extraction |
+| 5 | Nuit des nuées | Survie | Tenir 6 min, protéger le labo | Nuées volantes ciblant le labo, vaisseau-mère |
+| 6 | Le docteur | Escorte | Amener le Dr Vance à la navette | 3 embuscades sur le trajet du VIP |
+| 7 | Briser le bouclier | Détruire la base | Générateurs, puis base | Boucliers liés aux générateurs, objectifs en chaîne |
+| 8 | Guerre des clans | Détruire la base | Détruire 2 ruches rivales | Factions qui s'entretuent, alliance si l'une tombe |
+| 9 | Course aux données | Défense | 3 noyaux en 9 min, puis extraction | Objets à récupérer, vagues accélérées, limite de temps |
+| 10 | La Ruche-Mère | Détruire la base | Pylônes → vaisseau-mère → Ruche | 3 phases, boss par déclencheur, chars à libérer |

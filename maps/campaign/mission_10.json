@@ -1,0 +1,741 @@
+{
+	"version": 2,
+	"name": "La Ruche-Mère",
+	"ground": "mars",
+	"waves": 8,
+	"difficulty": 1.2,
+	"interval": 45.0,
+	"objectives": [],
+	"mission": {
+		"type": "destroy_base",
+		"briefing": "Grâce aux données du Dr Vance, nous connaissons le cœur de la Ruche. Trois pylônes protègent la Ruche-Mère. Détruis-les, abats le vaisseau-mère qui viendra la défendre, puis rase la Ruche. C'est l'assaut final, commandant.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "structure",
+			"cell": [
+				34,
+				3
+			],
+			"type": "e_generator",
+			"name": "Pylône nord"
+		},
+		{
+			"id": 2,
+			"kind": "structure",
+			"cell": [
+				36,
+				16
+			],
+			"type": "e_generator",
+			"name": "Pylône central"
+		},
+		{
+			"id": 3,
+			"kind": "structure",
+			"cell": [
+				34,
+				29
+			],
+			"type": "e_generator",
+			"name": "Pylône sud"
+		},
+		{
+			"id": 4,
+			"kind": "structure",
+			"cell": [
+				48,
+				15
+			],
+			"type": "e_hq",
+			"name": "Ruche-Mère",
+			"hp_mul": 2.0
+		},
+		{
+			"id": 5,
+			"kind": "shield",
+			"cell": [
+				48,
+				16
+			],
+			"radius": 8.0,
+			"link": 1,
+			"name": "Bouclier 1"
+		},
+		{
+			"id": 6,
+			"kind": "shield",
+			"cell": [
+				49,
+				16
+			],
+			"radius": 8.0,
+			"link": 2,
+			"name": "Bouclier 2"
+		},
+		{
+			"id": 7,
+			"kind": "shield",
+			"cell": [
+				50,
+				16
+			],
+			"radius": 8.0,
+			"link": 3,
+			"name": "Bouclier 3"
+		},
+		{
+			"id": 8,
+			"kind": "structure",
+			"cell": [
+				44,
+				12
+			],
+			"type": "e_tower_laser"
+		},
+		{
+			"id": 9,
+			"kind": "structure",
+			"cell": [
+				44,
+				20
+			],
+			"type": "e_tower_laser"
+		},
+		{
+			"id": 10,
+			"kind": "structure",
+			"cell": [
+				42,
+				16
+			],
+			"type": "e_tower_cannon"
+		},
+		{
+			"id": 11,
+			"kind": "structure",
+			"cell": [
+				37,
+				5
+			],
+			"type": "e_bunker"
+		},
+		{
+			"id": 12,
+			"kind": "structure",
+			"cell": [
+				37,
+				27
+			],
+			"type": "e_bunker"
+		},
+		{
+			"id": 13,
+			"kind": "structure",
+			"cell": [
+				51,
+				10
+			],
+			"type": "e_barracks"
+		},
+		{
+			"id": 14,
+			"kind": "structure",
+			"cell": [
+				38,
+				16
+			],
+			"type": "e_siege_tank"
+		},
+		{
+			"id": 15,
+			"kind": "enemy",
+			"cell": [
+				33,
+				5
+			],
+			"type": "armored",
+			"behavior": "guard"
+		},
+		{
+			"id": 16,
+			"kind": "enemy",
+			"cell": [
+				35,
+				7
+			],
+			"type": "armored",
+			"behavior": "guard"
+		},
+		{
+			"id": 17,
+			"kind": "enemy",
+			"cell": [
+				35,
+				15
+			],
+			"type": "brute",
+			"behavior": "guard"
+		},
+		{
+			"id": 18,
+			"kind": "enemy",
+			"cell": [
+				35,
+				18
+			],
+			"type": "brute",
+			"behavior": "guard"
+		},
+		{
+			"id": 19,
+			"kind": "enemy",
+			"cell": [
+				33,
+				28
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 20,
+			"kind": "enemy",
+			"cell": [
+				35,
+				30
+			],
+			"type": "spitter",
+			"behavior": "guard"
+		},
+		{
+			"id": 21,
+			"kind": "prisoners",
+			"cell": [
+				27,
+				22
+			],
+			"count": 2,
+			"unit": "tank",
+			"name": "Équipage capturé"
+		},
+		{
+			"id": 22,
+			"kind": "enemy",
+			"cell": [
+				26,
+				21
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 23,
+			"kind": "enemy",
+			"cell": [
+				28,
+				23
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 24,
+			"kind": "enemy",
+			"cell": [
+				26,
+				23
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				18,
+				10
+			],
+			"sprite": "cristal_essence_2",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				30,
+				20
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				45,
+				29
+			],
+			"sprite": "champignon_alien_3",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Détruire les 3 pylônes",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "targets",
+				"targets": [
+					1,
+					2,
+					3
+				],
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "Abattre le vaisseau-mère",
+				"desc": "",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o1"
+				],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "boss",
+				"targets": [],
+				"count": 0
+			},
+			{
+				"id": "o3",
+				"name": "Raser la Ruche-Mère",
+				"desc": "",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o2"
+				],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "bases",
+				"targets": [],
+				"count": 0
+			},
+			{
+				"id": "o4",
+				"name": "Libérer l'équipage capturé",
+				"desc": "Deux chars rejoignent ton armée.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "interact",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"targets": [
+					21
+				],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Ordres",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Pylônes au nord, au centre et au sud. Garde de quoi défendre la base : les vagues ne s'arrêtent pas.",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 1,
+						"text": "Pylône",
+						"seconds": 15.0
+					},
+					{
+						"type": "marker",
+						"obj": 2,
+						"text": "Pylône",
+						"seconds": 15.0
+					},
+					{
+						"type": "marker",
+						"obj": 3,
+						"text": "Pylône",
+						"seconds": 15.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Équipage repéré",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "spotted",
+					"obj": 21,
+					"radius": 6.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Éclaireur",
+						"text": "Un équipage de chars est retenu près du pont sud !",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 21,
+						"text": "Équipage",
+						"seconds": 10.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Pylônes détruits",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "objective_done",
+					"objective": "o1"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Les boucliers tombent… quelque chose d'énorme arrive !"
+					},
+					{
+						"type": "wave_launch",
+						"wave": "mere"
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Vaisseau abattu",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "objective_done",
+					"objective": "o2"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Le vaisseau-mère est à terre ! Finis-en avec la Ruche !",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 4,
+						"text": "Ruche-Mère",
+						"seconds": 20.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {
+		"mode": "custom",
+		"list": [
+			{
+				"id": "w1",
+				"name": "Avant-garde",
+				"start": "auto",
+				"delay": 60.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.0,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "normal",
+						"count": 8,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "fast",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w2",
+				"name": "Carapaces",
+				"start": "auto",
+				"delay": 60.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.1,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "shell",
+						"count": 4,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "normal",
+						"count": 8,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w3",
+				"name": "Essaim",
+				"start": "auto",
+				"delay": 60.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.2,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "swarmer",
+						"count": 16,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "flying",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w4",
+				"name": "Siège",
+				"start": "auto",
+				"delay": 60.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.3,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "siege",
+						"count": 3,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "armored",
+						"count": 4,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w5",
+				"name": "Marée",
+				"start": "auto",
+				"delay": 60.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.4,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 3,
+				"every": 70.0,
+				"groups": [
+					{
+						"type": "normal",
+						"count": 14,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "brute",
+						"count": 3,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "flying",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "mere",
+				"name": "Vaisseau-mère",
+				"start": "trigger",
+				"delay": 30.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.3,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "mothership",
+						"count": 1,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "flying",
+						"count": 10,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			}
+		]
+	},
+	"factions": {},
+	"layout": [
+		".....................~~.............S...................",
+		".....................~~~................................",
+		"............###......~~~...............................S",
+		"............###.......~~....MM..........................",
+		"............###.......~~....MM..........................",
+		"......................~~~...............................",
+		"..............========HHH======.........................",
+		".......................~~...............................",
+		".......................~~...............WWWWWWW.WWWWWWW.",
+		"......................~~~...............W.............W.",
+		"........MM............~~~...............W.............W.",
+		"........MM...........~~~................W.............W.",
+		".....................~~~.......###......W.............W.",
+		".....................~~........###......W.............W.",
+		"....................~~~........###......W.............W.",
+		"...BBB..............~~~...............................W.",
+		"...BBB....==EE======HH==================..............W.",
+		"...BBB......E.......~~~...............................W.",
+		"....................~~~.................W.............W.",
+		".....................~~........###......W.............W.",
+		".....................~~~.......###......W.............W.",
+		".....................~~~.......###......W.............W.",
+		"........MM............~~~...............W.............W.",
+		"........MM............~~~...............W.............W.",
+		".......................~~...............W.............W.",
+		".......................~~...............WWWWWWW.WWWWWWW.",
+		"......................~~~...............................",
+		"..............========HHH======.........................",
+		"......................~~................................",
+		"............###......~~~....EE..........................",
+		"............###......~~~....E...........................",
+		"............###......~~................................S",
+		".....................~~.................................",
+		".....................~~................................."
+	]
+}

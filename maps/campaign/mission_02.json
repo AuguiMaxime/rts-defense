@@ -1,0 +1,337 @@
+{
+	"version": 2,
+	"name": "Ligne de ravitaillement",
+	"ground": "sand",
+	"waves": 9,
+	"difficulty": 0.9,
+	"interval": 32.0,
+	"objectives": [],
+	"mission": {
+		"type": "escort_defend",
+		"briefing": "Trois camions de munitions traversent le canyon jusqu'à la base. Les aliens vont tenter de les arrêter. Garde la route dégagée : chaque camion doit arriver.",
+		"params": {},
+		"waves_enabled": true,
+		"convoy_count": 3,
+		"convoy_start": 35.0,
+		"convoy_interval": 55.0
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "escortee",
+			"cell": [
+				47,
+				6
+			],
+			"name": "Entrée du canyon"
+		},
+		{
+			"id": 2,
+			"kind": "waypoint",
+			"cell": [
+				38,
+				10
+			],
+			"order": 0,
+			"pause": 0.0,
+			"name": "Point 1"
+		},
+		{
+			"id": 3,
+			"kind": "waypoint",
+			"cell": [
+				31,
+				10
+			],
+			"order": 1,
+			"pause": 0.0,
+			"name": "Point 2"
+		},
+		{
+			"id": 4,
+			"kind": "waypoint",
+			"cell": [
+				25,
+				17
+			],
+			"order": 2,
+			"pause": 4.0,
+			"name": "Point 3"
+		},
+		{
+			"id": 5,
+			"kind": "waypoint",
+			"cell": [
+				18,
+				17
+			],
+			"order": 3,
+			"pause": 0.0,
+			"name": "Point 4"
+		},
+		{
+			"id": 6,
+			"kind": "waypoint",
+			"cell": [
+				8,
+				14
+			],
+			"order": 4,
+			"pause": 0.0,
+			"name": "Point 5"
+		},
+		{
+			"id": 7,
+			"kind": "structure",
+			"cell": [
+				38,
+				23
+			],
+			"type": "e_barracks",
+			"name": "Nid des pillards"
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				36,
+				22
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				36,
+				25
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				41,
+				26
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				44,
+				4
+			],
+			"sprite": "chantier",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				28,
+				14
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				10,
+				11
+			],
+			"sprite": "barils",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Faire arriver les 3 convois",
+				"desc": "Un convoi détruit = mission échouée.",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "convoys",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "Détruire le nid des pillards",
+				"desc": "Il envoie des renforts sur la route. Bonus : 150 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 150,
+					"essence": 0
+				},
+				"what": "targets",
+				"targets": [
+					7
+				],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Annonce",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 4.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Premier convoi dans 30 secondes. Place des tourelles le long de la route !",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Convoi arrivé",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "convoy_arrived"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Convoi arrivé à la base : +80 métal"
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 80
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Convoi en danger",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "convoy_destroyed"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Un convoi a été détruit !"
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Nid repéré",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "spotted",
+					"obj": 7,
+					"radius": 7.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "marker",
+						"obj": 7,
+						"text": "Nid des pillards",
+						"seconds": 10.0
+					},
+					{
+						"type": "message",
+						"speaker": "Éclaireur",
+						"text": "Un nid au sud ! Le détruire coupera leurs renforts.",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"################################################",
+		"################################################",
+		"..............####......S.........####..........",
+		"..............####................####..........",
+		"..............####................####..........",
+		"..............####................####......====",
+		"..............####................####....======",
+		"..............####................####..======..",
+		"....MM........####................####======....",
+		"....MM........####...........=============......",
+		"............................============........",
+		"....................###....====.................",
+		"....................###....===..................",
+		"....BBB=======......###...===...................",
+		"....BBB========.....###..====...................",
+		"....BBB.....======......====....................",
+		".............==============.....................",
+		"................==========......................",
+		"........................................####....",
+		"...EE...................................####....",
+		"...E.....MM...............#####.........####....",
+		".........MM...............#####.........####....",
+		"..........................#####.........####....",
+		"......................MM..#####.................",
+		"......................MM..#####.................",
+		"..........................#####.................",
+		"..........................#####.................",
+		"..........................####...S..............",
+		"################################################",
+		"################################################"
+	]
+}

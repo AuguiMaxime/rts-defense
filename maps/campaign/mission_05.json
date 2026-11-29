@@ -1,0 +1,441 @@
+{
+	"version": 2,
+	"name": "Nuit des nuées",
+	"ground": "mars",
+	"waves": 40,
+	"difficulty": 1.1,
+	"interval": 24.0,
+	"objectives": [],
+	"mission": {
+		"type": "survive",
+		"briefing": "Le labo avancé analyse un échantillon de la Ruche. Il lui faut 6 minutes. Cette nuit, les nuées volantes arrivent de partout : protège le labo à tout prix.",
+		"params": {},
+		"waves_enabled": true,
+		"time": 360.0
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "defend",
+			"cell": [
+				24,
+				13
+			],
+			"type": "lab",
+			"name": "Labo avancé",
+			"hp_mul": 2.5
+		},
+		{
+			"id": 2,
+			"kind": "ally_tower",
+			"cell": [
+				22,
+				11
+			],
+			"type": "missile",
+			"level": 1
+		},
+		{
+			"id": 3,
+			"kind": "ally_tower",
+			"cell": [
+				27,
+				12
+			],
+			"type": "missile",
+			"level": 1
+		},
+		{
+			"id": 4,
+			"kind": "ally_tower",
+			"cell": [
+				27,
+				16
+			],
+			"type": "gun",
+			"level": 1
+		},
+		{
+			"id": 5,
+			"kind": "zone",
+			"cell": [
+				24,
+				3
+			],
+			"role": "trigger",
+			"name": "Nord",
+			"radius": 2.0
+		},
+		{
+			"id": 6,
+			"kind": "zone",
+			"cell": [
+				24,
+				26
+			],
+			"role": "trigger",
+			"name": "Sud",
+			"radius": 2.0
+		},
+		{
+			"id": 7,
+			"kind": "deco",
+			"cell": [
+				20,
+				20
+			],
+			"sprite": "cristal_essence",
+			"block": false
+		},
+		{
+			"id": 8,
+			"kind": "deco",
+			"cell": [
+				34,
+				8
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 9,
+			"kind": "deco",
+			"cell": [
+				36,
+				22
+			],
+			"sprite": "flaque_acide",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Tenir 6 minutes",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_time",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"time": 360.0
+			},
+			{
+				"id": "o2",
+				"name": "Protéger la base et le labo avancé",
+				"desc": "Si le labo tombe, l'échantillon est perdu.",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "protect",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"targets": [],
+				"time": 0.0
+			},
+			{
+				"id": "o3",
+				"name": "Abattre 120 ennemis",
+				"desc": "Bonus : 200 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 200,
+					"essence": 0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "var",
+							"var": "abattus",
+							"cmp": ">=",
+							"value": 120
+						}
+					]
+				}
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Compter",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "enemy",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "var_add",
+						"var": "abattus",
+						"value": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Nuée nord",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "every",
+					"seconds": 50.0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "time",
+							"cmp": ">=",
+							"value": 60
+						}
+					]
+				},
+				"actions": [
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "flying",
+						"unit_type": "soldier",
+						"count": 5,
+						"zone": 5,
+						"behavior": "attack_zone",
+						"faction": "",
+						"target": 1
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "swarmer",
+						"unit_type": "soldier",
+						"count": 6,
+						"zone": 5,
+						"behavior": "march",
+						"faction": ""
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Nuée sud",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "every",
+					"seconds": 65.0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "time",
+							"cmp": ">=",
+							"value": 60
+						}
+					]
+				},
+				"actions": [
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "flying",
+						"unit_type": "soldier",
+						"count": 5,
+						"zone": 6,
+						"behavior": "attack_zone",
+						"faction": "",
+						"target": 1
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "swarmer",
+						"unit_type": "soldier",
+						"count": 6,
+						"zone": 6,
+						"behavior": "march",
+						"faction": ""
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Début",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Dr Vance",
+						"text": "Des volants vont viser le labo : construis de l'anti-air autour de lui.",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t5",
+				"name": "Mi-temps",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 180.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Dr Vance",
+						"text": "Analyse à 50 %. Tenez bon !",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t6",
+				"name": "Vaisseau-mère",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 270.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Un vaisseau-mère approche par le nord !"
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "mothership",
+						"unit_type": "soldier",
+						"count": 1,
+						"zone": 5,
+						"behavior": "attack_zone",
+						"faction": "",
+						"target": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t7",
+				"name": "Dernière minute",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 300.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Plus qu'une minute !"
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": [
+			{
+				"name": "abattus",
+				"type": "int",
+				"value": 0
+			}
+		]
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"........................S.....###...............",
+		"..............................###...............",
+		"..............................###...............",
+		"............###...............###..............S",
+		"...EE.......###...............###...............",
+		"...E........###...............###...............",
+		"............###.................................",
+		"............###.................................",
+		"........MM..###.................................",
+		"........MM......................................",
+		"................................................",
+		"................................................",
+		"......................................##........",
+		"....BBB...............................##........",
+		"....BBB...........EE..................##........",
+		"....BBB...............................##.......S",
+		"......................................##........",
+		"......................................##........",
+		"................................................",
+		"........MM......................................",
+		"........MM......................................",
+		"............###.................................",
+		"............###.................................",
+		"............###.................................",
+		"............###...............###...............",
+		"............###...............###...............",
+		"............###...............###..............S",
+		"..............................###...............",
+		"..............................###...............",
+		"..............................###..............."
+	]
+}

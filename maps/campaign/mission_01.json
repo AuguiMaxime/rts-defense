@@ -1,0 +1,264 @@
+{
+	"version": 2,
+	"name": "Premier contact",
+	"ground": "grass",
+	"waves": 8,
+	"difficulty": 0.9,
+	"interval": 34.0,
+	"objectives": [],
+	"mission": {
+		"type": "waves",
+		"briefing": "Une colonie d'aliens rampants a repéré notre avant-poste. Fais travailler tes ouvriers, construis des tourelles sur leur passage et tiens bon jusqu'à la dernière vague.",
+		"params": {}
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "deco",
+			"cell": [
+				2,
+				2
+			],
+			"sprite": "antenne",
+			"block": false
+		},
+		{
+			"id": 2,
+			"kind": "deco",
+			"cell": [
+				10,
+				4
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 3,
+			"kind": "deco",
+			"cell": [
+				12,
+				13
+			],
+			"sprite": "sacs_sable",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Repousser les 8 vagues",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_waves",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"waves": 0
+			},
+			{
+				"id": "o2",
+				"name": "Construire 4 tourelles",
+				"desc": "Bonus : 100 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 100,
+					"essence": 0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "var",
+							"var": "tours",
+							"cmp": ">=",
+							"value": 4
+						}
+					]
+				}
+			},
+			{
+				"id": "o3",
+				"name": "Former 3 soldats à la base",
+				"desc": "Bonus : 60 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 60,
+					"essence": 0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "var",
+							"var": "unites",
+							"cmp": ">=",
+							"value": 3
+						}
+					]
+				}
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Compter les tourelles",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "building_built",
+					"kind": "tower"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "var_add",
+						"var": "tours",
+						"value": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Compter les unités",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "created",
+					"team": "player"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "var_add",
+						"var": "unites",
+						"value": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Mi-parcours",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "wave_ended",
+					"wave": "",
+					"n": 4
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Bien joué, commandant. Les prochaines vagues seront plus nombreuses : pense à améliorer tes tourelles.",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Dernière vague",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "wave_started",
+					"wave": "",
+					"n": 8
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Dernière vague ! Tout ce qu'ils ont en réserve arrive."
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": [
+			{
+				"name": "tours",
+				"type": "int",
+				"value": 0
+			},
+			{
+				"name": "unites",
+				"type": "int",
+				"value": 0
+			}
+		]
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"................................................",
+		"................................................",
+		"................................................",
+		"..............................................S.",
+		"...................................##...........",
+		"........................EE.........##...........",
+		"......bbb...............E..........##...........",
+		"......bbb.......................................",
+		"......bbb.........###...........................",
+		"..................###...........................",
+		"..................###.......#...................",
+		"............MM..............#...................",
+		"............M...............#...................",
+		"......BBB.......................................",
+		"......BBB...................#.........E.........",
+		"......BBB...................#....##...E.........",
+		"............................#....##.............",
+		"................................................",
+		"...........MM...................................",
+		"................................................",
+		"....................###.................##......",
+		"....................###.................##......",
+		"....................###.................##......",
+		"................................................",
+		"..............###.............MM................",
+		"..............###..............M................",
+		"..............................................S.",
+		"................................................",
+		"................................................",
+		"................................................"
+	]
+}

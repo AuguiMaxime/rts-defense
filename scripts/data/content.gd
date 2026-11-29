@@ -239,13 +239,16 @@ const MISSIONS: Array[Dictionary] = [
 const DAILY_LOGIN_GOLD := 10
 
 const LEVELS: Array[Dictionary] = [
-	{"id": 1, "map": "res://maps/map_01.gd", "waves": 10, "difficulty": 1.0},
-	{"id": 2, "map": "res://maps/map_02.gd", "waves": 12, "difficulty": 1.15},
-	{"id": 3, "map": "res://maps/map_03.gd", "waves": 15, "difficulty": 1.3},
-	{"id": 4, "map": "res://maps/map_04.gd", "waves": 16, "difficulty": 1.35, "interval": 26.0},
-	{"id": 5, "map": "res://maps/map_05.gd", "waves": 16, "difficulty": 1.5, "interval": 22.0},
-	{"id": 6, "map": "res://maps/map_06.gd", "waves": 12, "difficulty": 1.2, "interval": 28.0},
-	{"id": 7, "map": "res://maps/map_07.gd", "waves": 8, "difficulty": 1.0, "interval": 40.0},
+	{"id": 1, "map": "res://maps/campaign/mission_01.json", "waves": 8, "difficulty": 0.9, "interval": 34.0},
+	{"id": 2, "map": "res://maps/campaign/mission_02.json", "waves": 9, "difficulty": 0.9, "interval": 32.0},
+	{"id": 3, "map": "res://maps/campaign/mission_03.json", "waves": 12, "difficulty": 1.0, "interval": 36.0},
+	{"id": 4, "map": "res://maps/campaign/mission_04.json", "waves": 6, "difficulty": 1.0, "interval": 40.0},
+	{"id": 5, "map": "res://maps/campaign/mission_05.json", "waves": 40, "difficulty": 1.1, "interval": 24.0},
+	{"id": 6, "map": "res://maps/campaign/mission_06.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
+	{"id": 7, "map": "res://maps/campaign/mission_07.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
+	{"id": 8, "map": "res://maps/campaign/mission_08.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
+	{"id": 9, "map": "res://maps/campaign/mission_09.json", "waves": 30, "difficulty": 0.95, "interval": 32.0},
+	{"id": 10, "map": "res://maps/campaign/mission_10.json", "waves": 8, "difficulty": 1.2, "interval": 45.0},
 ]
 
 

@@ -1,0 +1,436 @@
+{
+	"version": 2,
+	"name": "Le docteur",
+	"ground": "grass",
+	"waves": 10,
+	"difficulty": 1.0,
+	"interval": 40.0,
+	"objectives": [],
+	"mission": {
+		"type": "escort",
+		"briefing": "Le Dr Vance a trouvé une faiblesse de la Ruche. Escorte-le jusqu'à la navette au sud-est. La route traverse la forêt et le fleuve : les aliens tendent des embuscades. Le docteur suit tes ordres comme une unité.",
+		"params": {},
+		"waves_enabled": false
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "vip",
+			"cell": [
+				7,
+				8
+			],
+			"type": "medic",
+			"name": "Dr Vance",
+			"hp_mul": 4.0
+		},
+		{
+			"id": 2,
+			"kind": "ally_unit",
+			"cell": [
+				8,
+				9
+			],
+			"type": "soldier"
+		},
+		{
+			"id": 3,
+			"kind": "ally_unit",
+			"cell": [
+				6,
+				9
+			],
+			"type": "soldier"
+		},
+		{
+			"id": 4,
+			"kind": "ally_unit",
+			"cell": [
+				8,
+				7
+			],
+			"type": "soldier"
+		},
+		{
+			"id": 5,
+			"kind": "zone",
+			"cell": [
+				48,
+				25
+			],
+			"role": "goal",
+			"name": "Navette",
+			"radius": 2.5
+		},
+		{
+			"id": 6,
+			"kind": "zone",
+			"cell": [
+				22,
+				14
+			],
+			"role": "trigger",
+			"name": "Lisière",
+			"radius": 3.0
+		},
+		{
+			"id": 7,
+			"kind": "zone",
+			"cell": [
+				31,
+				14
+			],
+			"role": "trigger",
+			"name": "Pont",
+			"radius": 2.5
+		},
+		{
+			"id": 8,
+			"kind": "zone",
+			"cell": [
+				42,
+				18
+			],
+			"role": "trigger",
+			"name": "Clairière",
+			"radius": 3.0
+		},
+		{
+			"id": 9,
+			"kind": "zone",
+			"cell": [
+				21,
+				11
+			],
+			"role": "trigger",
+			"name": "Bosquet",
+			"radius": 1.5
+		},
+		{
+			"id": 10,
+			"kind": "zone",
+			"cell": [
+				34,
+				18
+			],
+			"role": "trigger",
+			"name": "Rive",
+			"radius": 1.5
+		},
+		{
+			"id": 11,
+			"kind": "zone",
+			"cell": [
+				45,
+				16
+			],
+			"role": "trigger",
+			"name": "Rochers",
+			"radius": 1.5
+		},
+		{
+			"id": 12,
+			"kind": "structure",
+			"cell": [
+				42,
+				3
+			],
+			"type": "e_barracks",
+			"name": "Nid de la forêt"
+		},
+		{
+			"id": 13,
+			"kind": "enemy",
+			"cell": [
+				33,
+				12
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 14,
+			"kind": "enemy",
+			"cell": [
+				33,
+				16
+			],
+			"type": "normal",
+			"behavior": "guard"
+		},
+		{
+			"id": 15,
+			"kind": "structure",
+			"cell": [
+				35,
+				11
+			],
+			"type": "e_tower_gun",
+			"name": "Tourelle du pont"
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				12,
+				20
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				25,
+				9
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				49,
+				27
+			],
+			"sprite": "antenne_2",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Escorter le Dr Vance jusqu'à la navette",
+				"desc": "S'il meurt, la mission est perdue.",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "escort",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"obj": 1,
+				"zone": 5
+			},
+			{
+				"id": "o2",
+				"name": "Détruire le nid de la forêt",
+				"desc": "Bonus : 150 métal et 50 essence.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 150,
+					"essence": 50
+				},
+				"what": "targets",
+				"targets": [
+					12
+				],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Départ",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Dr Vance",
+						"text": "Je suis prêt. Restez près de moi, je ne sais pas me battre !",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 5,
+						"text": "Navette",
+						"seconds": 15.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Embuscade 1",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "enter_zone",
+					"zone": 6,
+					"who": "vip",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Embuscade !"
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "fast",
+						"unit_type": "soldier",
+						"count": 6,
+						"zone": 9,
+						"behavior": "aggressive",
+						"faction": ""
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Embuscade 2",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "enter_zone",
+					"zone": 7,
+					"who": "vip",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Ils sortent de la rive !"
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "spitter",
+						"unit_type": "soldier",
+						"count": 4,
+						"zone": 10,
+						"behavior": "aggressive",
+						"faction": ""
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "normal",
+						"unit_type": "soldier",
+						"count": 4,
+						"zone": 10,
+						"behavior": "aggressive",
+						"faction": ""
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Embuscade 3",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "enter_zone",
+					"zone": 8,
+					"who": "vip",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Dernière embuscade, la navette est proche !"
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "brute",
+						"unit_type": "soldier",
+						"count": 2,
+						"zone": 11,
+						"behavior": "aggressive",
+						"faction": ""
+					},
+					{
+						"type": "spawn",
+						"team": "enemy",
+						"enemy_type": "fast",
+						"unit_type": "soldier",
+						"count": 6,
+						"zone": 11,
+						"behavior": "aggressive",
+						"faction": ""
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		".............................~~.....................",
+		"............................~~~.....................",
+		"........MM....#####.........~~~.....#####..........S",
+		"...BBB..MM....#####.........~~......#####...........",
+		"...BBB........#####.........~~......#####...........",
+		"...BBB........#####.........~~......#####...........",
+		"..............#####........~~~......#####...........",
+		"......==......#####........~~~......#####...........",
+		".......==.....#####........~~.......#####...........",
+		"..MM....=EE...#####........~~.......#####...........",
+		"..MM.....E==...............~~~..............#######.",
+		"...........==..............~~~..............#######.",
+		"............====............~~..............#######.",
+		"...............======.......~~~.............#######.",
+		"....................========HHH=======......#######.",
+		".............................~~......==.............",
+		".............................~~~......===...........",
+		"..............#######........~~~........==..........",
+		"..............#######.........~~.........===........",
+		"..............#######.........~~...........==.......",
+		"..............#######..####..~~~............==......",
+		"..............#######..####..~~~......####...==.....",
+		"..............#######..####..~~.......####....=.....",
+		"..............#######..####..~~.......####....==....",
+		"..............#######..####..~~.......####.....=....",
+		"..............#######.......~~~.......####..........",
+		"..............#######.......~~~.......####..........",
+		"..............#######.......~~........####..........",
+		"............................~~......................",
+		"............................~~....S................."
+	]
+}
