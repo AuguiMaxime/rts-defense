@@ -99,8 +99,8 @@ func _chip(kind: String) -> Label:
 	var icon := CurrencyIcon.new()
 	icon.kind = kind
 	h.add_child(icon)
+	# Pas de largeur réservée : le badge des ouvriers reste collé au nombre et se décale avec lui.
 	var l := Ui.label("0", 24, Ui.TEXT, true)
-	l.custom_minimum_size.x = 54
 	h.add_child(l)
 	return l
 
@@ -112,7 +112,12 @@ var _essence_workers: Label
 ## Petit badge « icône d'ouvrier + nombre » ajouté à la puce d'une ressource.
 func _worker_badge(chip: HBoxContainer) -> Label:
 	var pill := PanelContainer.new()
-	pill.add_theme_stylebox_override("panel", Ui.box(Color(1, 1, 1, 0.07), Color(1, 1, 1, 0.12), 1, 10, 0.0))
+	var sb := Ui.box(Color(1, 1, 1, 0.07), Color(1, 1, 1, 0.12), 1, 10, 0.0)
+	sb.content_margin_left = 5
+	sb.content_margin_right = 7
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	pill.add_theme_stylebox_override("panel", sb)
 	pill.tooltip_text = "Ouvriers qui récoltent cette ressource"
 	pill.mouse_filter = Control.MOUSE_FILTER_PASS
 	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
