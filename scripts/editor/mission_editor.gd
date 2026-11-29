@@ -26,8 +26,9 @@ const TOOL_INFO := {
 	"pipette": ["Pipette", "I", "Clic : reprend le terrain ou l'objet et ses réglages"],
 	"place": ["Poser", "P", "Clic / glisser : poser · retoucher un objet : lui appliquer les réglages · R : pivoter"],
 	"erase": ["Gomme", "E", "Clic / glisser : retirer les objets"],
+	"trace": ["Tracé", "L", "Clic : ajouter un point · double-clic ou Entrée : peindre le tracé · Retour arrière : retirer le dernier point · Échap : annuler"],
 }
-const TAB_TOOLS := {"map": ["select", "paint", "fill", "pipette"], "objects": ["select", "place", "erase", "pipette"], "objectives": [], "events": [], "waves": [], "mission": []}
+const TAB_TOOLS := {"map": ["select", "paint", "fill", "pipette", "trace"], "objects": ["select", "place", "erase", "pipette"], "objectives": [], "events": [], "waves": [], "mission": []}
 const TABS := [["map", "Carte"], ["objects", "Objets"], ["objectives", "Objectifs"], ["events", "Événements"], ["waves", "Vagues"], ["mission", "Mission"]]
 const WIDE_TABS := ["objectives", "events", "waves"]
 const ENEMY_BEHAVIORS := [["guard", "Garde son poste"], ["static", "Immobile"], ["patrol", "Patrouille"], ["defend", "Défend une structure"],
@@ -566,6 +567,18 @@ func _char_name(ch: String) -> String:
 
 
 func _on_key(k: InputEventKey) -> void:
+	if tool == "trace" and not trace_pts.is_empty() and k.pressed and not k.echo:
+		if k.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+			finish_trace()
+			return
+		if k.keycode == KEY_ESCAPE:
+			trace_pts.clear()
+			canvas.queue_redraw()
+			return
+		if k.keycode == KEY_BACKSPACE:
+			trace_pts.pop_back()
+			canvas.queue_redraw()
+			return
 	if not k.pressed or k.echo:
 		return
 	var ctrl := k.ctrl_pressed or k.meta_pressed
@@ -632,6 +645,12 @@ func run_action(id: String) -> bool:
 			set_tool("fill")
 		"tool_pipette":
 			set_tool("pipette")
+		"tool_trace":
+			if tab != "map":
+				set_tab("map")
+			set_tool("trace")
+		"sym":
+			cycle_sym()
 		"tool_place":
 			if tab != "objects":
 				set_tab("objects")
@@ -685,18 +704,25 @@ func _on_press(c: Vector2i, shift: bool, alt: bool) -> void:
 				return
 			history.begin("Peindre · " + _char_name(terrain_mat))
 			if shift and _last_paint.x > -999:
-				EditorOps.paint_line(doc, layers, _last_paint, c, terrain_mat, brush)
+				EditorOps.line_sym(doc, layers, _last_paint, c, terrain_mat, brush, sym_mode)
 			else:
-				EditorOps.paint(doc, layers, c, terrain_mat, brush)
+				EditorOps.paint_sym(doc, layers, c, terrain_mat, brush, sym_mode)
 			_last_paint = c
 			_view_dirty = true
 		"fill":
-			if history.record("Remplir · " + _char_name(terrain_mat), func() -> void: EditorOps.fill(doc, layers, c, terrain_mat)):
+			if history.record("Remplir · " + _char_name(terrain_mat), func() -> void: EditorOps.fill_sym(doc, layers, c, terrain_mat, sym_mode)):
 				after_change()
 			else:
 				_toast("Rien à remplir ici (même terrain ou calque protégé)", Ui.GOLD)
 		"pipette":
 			pipette(c)
+		"trace":
+			if doc.inside(c):
+				if not trace_pts.is_empty() and trace_pts.back() == c:
+					finish_trace()
+				else:
+					trace_pts.append(c)
+					canvas.queue_redraw()
 		"place":
 			history.begin("Poser · " + _tool_label(obj_tool))
 			_place_at(c, true)
@@ -712,7 +738,7 @@ func _on_drag(c: Vector2i) -> void:
 	match tool:
 		"paint":
 			if history.is_open() and c != _last_paint and doc.inside(c):
-				EditorOps.paint_line(doc, layers, _last_paint, c, terrain_mat, brush)
+				EditorOps.line_sym(doc, layers, _last_paint, c, terrain_mat, brush, sym_mode)
 				_last_paint = c
 				_view_dirty = true
 		"place":
@@ -1173,6 +1199,8 @@ func set_tab(t: String) -> void:
 
 
 func set_tool(t: String) -> void:
+	if t != "trace":
+		trace_pts.clear()
 	tool = t
 	for id in _tool_buttons:
 		(_tool_buttons[id] as Button).set_pressed_no_signal(id == t)
@@ -1191,7 +1219,7 @@ func set_terrain_mat(m: String) -> void:
 		(_mat_buttons[id] as Button).set_pressed_no_signal(id == m)
 	if tab != "map":
 		set_tab("map")
-	if tool not in ["paint", "fill"]:
+	if tool not in ["paint", "fill", "trace"]:
 		set_tool("paint")
 
 
@@ -1268,6 +1296,103 @@ func _compute_paths() -> void:
 		if not ok:
 			blocked.append(dep)
 	path_info = {"unreachable": unreachable, "routes": routes, "blocked": blocked}
+
+
+# --- Outils de terrain : symétrie, tracé, générateur ---------------------------------------------
+
+var sym_mode := ""
+var trace_pts: Array[Vector2i] = []
+var trace_smooth := true
+var _sym_opt: OptionButton
+var _smooth_btn: Button
+
+
+func set_sym(m: String) -> void:
+	sym_mode = m
+	if _sym_opt != null:
+		for i in EditorOps.SYM_MODES.size():
+			if EditorOps.SYM_MODES[i][0] == m:
+				_sym_opt.select(i)
+	canvas.queue_redraw()
+
+
+func cycle_sym() -> void:
+	var keys: Array = EditorOps.SYM_MODES.map(func(p: Array) -> String: return p[0])
+	set_sym(keys[(keys.find(sym_mode) + 1) % keys.size()])
+	_toast("Symétrie : " + str(EditorOps.SYM_MODES[keys.find(sym_mode)][1]))
+
+
+func finish_trace() -> void:
+	if trace_pts.is_empty():
+		return
+	var pts := trace_pts.duplicate()
+	trace_pts.clear()
+	var label := "Tracé · " + _char_name(terrain_mat)
+	if history.record(label, func() -> void: EditorOps.trace(doc, layers, pts, terrain_mat, brush, sym_mode, trace_smooth)):
+		after_change()
+	canvas.queue_redraw()
+
+
+func _show_generator() -> void:
+	var o: Dictionary = MapGenerator.DEFAULTS.duplicate()
+	o.merge(EditorPrefs.get_v("gen_opts", {}), true)
+	var v := _modal_frame("Générer une carte", 470)
+	var warn := EditorUi.muted("Remplace tout le terrain (%d × %d cases). Les objets posés sont gardés. Ctrl+Z pour revenir en arrière." % [doc.width(), doc.height()], 12)
+	warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(warn)
+	var g := EditorUi.grid(2, 8)
+	g.add_child(EditorUi.label("Graine"))
+	var sh := EditorUi.hbox(4)
+	var seed_s := EditorUi.spin(1, 999999, 1, int(o.seed), 110)
+	sh.add_child(seed_s)
+	var dice := EditorUi.button("🎲", "Autre graine", false, 34)
+	dice.pressed.connect(func() -> void: seed_s.value = randi_range(1, 999999))
+	sh.add_child(dice)
+	g.add_child(sh)
+	g.add_child(EditorUi.label("Rochers"))
+	var rocks := HSlider.new()
+	rocks.min_value = 0
+	rocks.max_value = 1
+	rocks.step = 0.05
+	rocks.value = float(o.rocks)
+	rocks.custom_minimum_size = Vector2(200, 0)
+	g.add_child(rocks)
+	g.add_child(EditorUi.label("Eau"))
+	var water := OptionButton.new()
+	var wk := ["none", "river", "lakes"]
+	for x in [["none", "Aucune"], ["river", "Rivière"], ["lakes", "Lacs"]]:
+		water.add_item(x[1])
+	water.select(maxi(0, wk.find(str(o.water))))
+	g.add_child(water)
+	g.add_child(EditorUi.label("Gisements en plus"))
+	var res := EditorUi.spin(0, 20, 1, int(o.resources))
+	g.add_child(res)
+	g.add_child(EditorUi.label("Points d'apparition"))
+	var sp := EditorUi.spin(1, 4, 1, int(o.spawns))
+	g.add_child(sp)
+	g.add_child(EditorUi.label("Symétrie"))
+	var sy := OptionButton.new()
+	var syk := ["none", "rot", "h", "v"]
+	for x in [["none", "Aucune (1 joueur)"], ["rot", "Demi-tour (2 joueurs)"], ["h", "Gauche-droite (2 joueurs)"], ["v", "Haut-bas (2 joueurs)"]]:
+		sy.add_item(x[1])
+	sy.select(maxi(0, syk.find(str(o.sym))))
+	g.add_child(sy)
+	v.add_child(g)
+	var go := EditorUi.primary("Générer")
+	var run := func() -> void:
+		var opts := {"seed": int(seed_s.value), "rocks": rocks.value, "water": wk[water.selected], "resources": int(res.value),
+				"spawns": int(sp.value), "sym": syk[sy.selected]}
+		EditorPrefs.set_v("gen_opts", opts)
+		var rows := MapGenerator.generate(doc.width(), doc.height(), opts)
+		if history.record("Générer une carte", func() -> void:
+				for y in rows.size():
+					doc.rows[y] = rows[y]):
+			after_change()
+			_refresh_view()
+		_close_modal()
+		_toast("Carte générée (graine %d) : 🎲 Générer à nouveau pour une variante" % opts.seed)
+	go.pressed.connect(run)
+	_close_row(v, [go])
 
 
 # --- Aperçu écran mobile -----------------------------------------------------------------------
@@ -1855,7 +1980,7 @@ func _build_left() -> Control:
 	_left.custom_minimum_size = Vector2(PANEL_W, 0)
 	var v := EditorUi.vbox(8)
 	_tool_row = EditorUi.hbox(3)
-	for id in ["select", "paint", "fill", "place", "erase", "pipette"]:
+	for id in ["select", "paint", "fill", "place", "erase", "pipette", "trace"]:
 		var info: Array = TOOL_INFO[id]
 		var b := EditorUi.button(info[0], "%s (%s)\n%s" % [info[0], info[1], info[2]], true)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1893,6 +2018,32 @@ func _build_left() -> Control:
 		_brush_buttons[n] = b
 		bh.add_child(b)
 	mapbox.add_child(bh)
+	mapbox.add_child(EditorUi.section("Outils de terrain"))
+	var sg := EditorUi.grid(2, 3)
+	sg.add_child(EditorUi.label("Symétrie", 13))
+	_sym_opt = OptionButton.new()
+	for i in EditorOps.SYM_MODES.size():
+		_sym_opt.add_item(EditorOps.SYM_MODES[i][1], i)
+	_sym_opt.tooltip_text = "Pinceau, remplissage et tracé peignent aussi les reflets (Y pour changer). La base J1 se reflète en base J2."
+	_sym_opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_sym_opt.item_selected.connect(func(i: int) -> void: set_sym(str(EditorOps.SYM_MODES[i][0])))
+	sg.add_child(_sym_opt)
+	mapbox.add_child(sg)
+	var th := EditorUi.hbox(3)
+	var tr_b := EditorUi.button("Tracé (L)", "Rivière, route, rails : clique des points puis double-clic pour peindre", false)
+	tr_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tr_b.pressed.connect(func() -> void: set_tool("trace"))
+	th.add_child(tr_b)
+	_smooth_btn = EditorUi.button("Courbe", "Tracé lissé (sinon segments droits)", true)
+	_smooth_btn.button_pressed = trace_smooth
+	_smooth_btn.toggled.connect(func(on: bool) -> void:
+		trace_smooth = on
+		canvas.queue_redraw())
+	th.add_child(_smooth_btn)
+	mapbox.add_child(th)
+	var gen := EditorUi.button("🎲 Générer une carte…", "Carte aléatoire : rochers, eau, gisements, base et apparitions reliées")
+	gen.pressed.connect(_show_generator)
+	mapbox.add_child(gen)
 	mapbox.add_child(EditorUi.section("Sol"))
 	var gh := EditorUi.grid(3, 3)
 	for pair in GROUNDS:

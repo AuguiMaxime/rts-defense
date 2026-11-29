@@ -349,3 +349,110 @@ static func mirror_clip(clip: Dictionary, horizontal: bool) -> Dictionary:
 			e.flip = not e.get("flip", false)
 		ents.append(e)
 	return {"size": clip.size, "origin": clip.origin, "chars": chars, "entities": ents}
+
+
+# --- Symétrie et tracé -----------------------------------------------------------------------
+
+## Modes de symétrie : "" aucune, "h" gauche-droite, "v" haut-bas, "both" les deux, "rot" demi-tour (cartes à 2 joueurs).
+const SYM_MODES := [["", "Aucune"], ["h", "↔ Gauche-droite"], ["v", "↕ Haut-bas"], ["both", "✣ 4 coins"], ["rot", "⟲ Demi-tour"]]
+
+
+## Case c et ses reflets (sans doublon), la case d'origine en premier.
+static func sym_points(w: int, h: int, c: Vector2i, mode: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = [c]
+	var mx := Vector2i(w - 1 - c.x, c.y)
+	var my := Vector2i(c.x, h - 1 - c.y)
+	var mr := Vector2i(w - 1 - c.x, h - 1 - c.y)
+	var extra: Array[Vector2i] = []
+	match mode:
+		"h":
+			extra = [mx]
+		"v":
+			extra = [my]
+		"both":
+			extra = [mx, my, mr]
+		"rot":
+			extra = [mr]
+	for p in extra:
+		if not out.has(p):
+			out.append(p)
+	return out
+
+
+## Lettre du reflet : la base du joueur 1 devient celle du joueur 2 (et inversement).
+static func sym_char(ch: String) -> String:
+	return {"B": "b", "b": "B"}.get(ch, ch)
+
+
+static func paint_sym(doc: EditorDoc, layers: EditorLayers, c: Vector2i, ch: String, brush: int, mode: String) -> void:
+	var pts := sym_points(doc.width(), doc.height(), c, mode)
+	for i in pts.size():
+		if ch in UNIQUE_CHARS and i > 1:
+			break # une seule base par joueur : J1 et son reflet J2
+		paint(doc, layers, pts[i], ch if i == 0 else sym_char(ch), brush)
+
+
+static func line_sym(doc: EditorDoc, layers: EditorLayers, a: Vector2i, b: Vector2i, ch: String, brush: int, mode: String) -> void:
+	if ch in UNIQUE_CHARS:
+		paint_sym(doc, layers, b, ch, brush, mode)
+		return
+	var n := maxi(absi(b.x - a.x), absi(b.y - a.y))
+	for i in n + 1:
+		var t := float(i) / maxf(n, 1)
+		paint_sym(doc, layers, Vector2i(roundi(lerpf(a.x, b.x, t)), roundi(lerpf(a.y, b.y, t))), ch, brush, mode)
+
+
+static func fill_sym(doc: EditorDoc, layers: EditorLayers, c: Vector2i, ch: String, mode: String) -> int:
+	var n := 0
+	for p in sym_points(doc.width(), doc.height(), c, mode):
+		n += fill(doc, layers, p, ch)
+	return n
+
+
+## Points d'un tracé (rivière, route…) : segments droits, ou courbe lissée qui passe par chaque point.
+static func trace_points(pts: Array[Vector2i], smooth: bool) -> Array[Vector2i]:
+	if not smooth or pts.size() < 3:
+		return pts.duplicate()
+	var out: Array[Vector2i] = []
+	for i in pts.size() - 1:
+		var p0 := Vector2(pts[maxi(0, i - 1)])
+		var p1 := Vector2(pts[i])
+		var p2 := Vector2(pts[i + 1])
+		var p3 := Vector2(pts[mini(pts.size() - 1, i + 2)])
+		var steps := maxi(2, int(p1.distance_to(p2)))
+		for s in steps:
+			var t := float(s) / steps
+			var q := 0.5 * ((2.0 * p1) + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t * t * t)
+			var c := Vector2i(roundi(q.x), roundi(q.y))
+			if out.is_empty() or out.back() != c:
+				out.append(c)
+	out.append(pts.back())
+	return out
+
+
+## Peint un tracé : chaque segment est une ligne au pinceau (avec symétrie).
+static func trace(doc: EditorDoc, layers: EditorLayers, pts: Array[Vector2i], ch: String, brush: int, mode: String, smooth: bool) -> void:
+	var path := trace_points(pts, smooth)
+	if path.size() == 1:
+		paint_sym(doc, layers, path[0], ch, brush, mode)
+	# Ligne « 4-connexe » : pas de cases qui ne se touchent que par un coin (routes, rivières continues).
+	var cells: Array[Vector2i] = []
+	if not path.is_empty():
+		cells.append(path[0])
+	for i in path.size() - 1:
+		var a := path[i]
+		var b := path[i + 1]
+		var n := maxi(absi(b.x - a.x), absi(b.y - a.y))
+		for k in range(1, n + 1):
+			var t := float(k) / n
+			var c := Vector2i(roundi(lerpf(a.x, b.x, t)), roundi(lerpf(a.y, b.y, t)))
+			var last: Vector2i = cells.back()
+			if c.x != last.x and c.y != last.y:
+				cells.append(Vector2i(c.x, last.y))
+			if c != cells.back():
+				cells.append(c)
+	if ch in UNIQUE_CHARS:
+		paint_sym(doc, layers, path.back(), ch, brush, mode)
+		return
+	for c in cells:
+		paint_sym(doc, layers, c, ch, brush, mode)

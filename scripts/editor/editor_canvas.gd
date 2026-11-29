@@ -118,6 +118,7 @@ func _draw() -> void:
 		draw_rect(r, Color(Ui.CYAN, 0.12))
 		draw_rect(r, Ui.CYAN, false, 1.5 * px)
 	_draw_hover(px)
+	_draw_sym_trace(px)
 	if ed.mobile_preview != "":
 		_draw_mobile(px)
 
@@ -473,3 +474,36 @@ static func mobile_clamped(c: Vector2, sz: Vector2, w: int, h: int) -> Vector2:
 	p.x = b.get_center().x if b.size.x <= sz.x else clampf(p.x, b.position.x + half.x, b.end.x - half.x)
 	p.y = b.get_center().y if b.size.y <= sz.y else clampf(p.y, b.position.y + half.y, b.end.y - half.y)
 	return p
+
+
+func _draw_sym_trace(px: float) -> void:
+	var doc: EditorDoc = ed.doc
+	var w := doc.width() * T
+	var h := doc.height() * T
+	var col := Color(0.75, 0.55, 1.0, 0.85)
+	if ed.tab == "map" and ed.sym_mode != "":
+		if ed.sym_mode in ["h", "both"]:
+			draw_dashed_line(Vector2(w * 0.5, 0), Vector2(w * 0.5, h), col, 2.0 * px, 12 * px)
+		if ed.sym_mode in ["v", "both"]:
+			draw_dashed_line(Vector2(0, h * 0.5), Vector2(w, h * 0.5), col, 2.0 * px, 12 * px)
+		if ed.sym_mode == "rot":
+			draw_circle(Vector2(w, h) * 0.5, 8 * px, col)
+			draw_arc(Vector2(w, h) * 0.5, 22 * px, 0.3, PI + 0.3, 24, col, 2.0 * px)
+	if ed.tool == "trace" and not ed.trace_pts.is_empty():
+		var pts: Array[Vector2i] = ed.trace_pts.duplicate()
+		var hov: Vector2i = ed.hover
+		if doc.inside(hov) and pts.back() != hov:
+			pts.append(hov)
+		var path := EditorOps.trace_points(pts, ed.trace_smooth)
+		var mat: Color = CHAR_COLORS.get(ed.terrain_mat, Color.WHITE)
+		var copies := EditorOps.sym_points(doc.width(), doc.height(), Vector2i.ZERO, ed.sym_mode).size()
+		for k in copies:
+			var line := PackedVector2Array()
+			for c in path:
+				var all := EditorOps.sym_points(doc.width(), doc.height(), c, ed.sym_mode)
+				line.append((Vector2(all[mini(k, all.size() - 1)]) + Vector2(0.5, 0.5)) * T)
+			if line.size() > 1:
+				draw_polyline(line, Color(mat, 0.55 if k == 0 else 0.3), (2 * ed.brush - 1) * T * 0.9)
+				draw_polyline(line, Color(1, 1, 1, 0.8 if k == 0 else 0.35), 2.0 * px)
+		for c in ed.trace_pts:
+			draw_circle((Vector2(c) + Vector2(0.5, 0.5)) * T, 7 * px, Color.WHITE)

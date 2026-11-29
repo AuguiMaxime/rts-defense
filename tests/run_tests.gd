@@ -58,6 +58,7 @@ func _init() -> void:
 	_test_test_options()
 	_test_wave_curve()
 	_test_blocks()
+	_test_terrain_tools()
 	print("RESULTAT : %s" % ("OK" if _failures == 0 else "%d echec(s)" % _failures))
 	quit(_failures)
 
@@ -1762,3 +1763,48 @@ func _test_blocks() -> void:
 	if bak != "":
 		var f := FileAccess.open(ScenarioBlocks.PATH, FileAccess.WRITE)
 		f.store_string(bak)
+
+
+func _test_terrain_tools() -> void:
+	print("Outils de terrain")
+	var d := EditorDoc.from_map(MapData.load_from("res://maps/map_01.gd"))
+	var L := EditorLayers.new()
+	var w := d.width()
+	var h := d.height()
+	_check(EditorOps.sym_points(w, h, Vector2i(2, 3), "both").size() == 4, "4 reflets en symétrie 4 coins")
+	EditorOps.paint_sym(d, L, Vector2i(2, 3), "~", 1, "rot")
+	_check(d.get_char(Vector2i(w - 3, h - 4)) == "~", "symétrie demi-tour")
+	EditorOps.paint_sym(d, L, Vector2i(10, 15), "B", 1, "h")
+	var g := MapLoader.from_layout("\n".join(d.rows))
+	_check(g.base_cells.size() == 9 and g.base2_cells.size() == 9 and g.base2_cells.has(Vector2i(w - 11, 15)), "la base J1 se reflète en base J2")
+	var pts: Array[Vector2i] = [Vector2i(1, 1), Vector2i(10, 6), Vector2i(20, 2)]
+	var path := EditorOps.trace_points(pts, true)
+	_check(path[0] == pts[0] and path.back() == pts[2] and path.size() > 10, "tracé lissé passe par les extrémités")
+	EditorOps.trace(d, L, pts, "=", 1, "", false)
+	_check(d.get_char(Vector2i(10, 6)) in ["=", "H"] and d.get_char(Vector2i(20, 2)) in ["=", "H"], "tracé peint")
+	for sym in ["none", "rot", "h", "v"]:
+		for sd in [1, 7, 42]:
+			for water in ["river", "lakes"]:
+				var rows := MapGenerator.generate(48, 30, {"seed": sd, "sym": sym, "water": water, "spawns": 2, "rocks": 0.5})
+				var gg := MapLoader.from_layout("\n".join(rows))
+				var pf := Pathfinder.new(gg)
+				var ok := gg.base_cells.size() == 9 and gg.spawn_points.size() >= 1
+				if sym != "none":
+					ok = ok and gg.base2_cells.size() == 9
+				var bc := gg.base_cells[4] if gg.base_cells.size() == 9 else Vector2i.ZERO
+				for sp in gg.spawn_points:
+					if pf.find_path_to_adjacent(sp, gg.base_cells).is_empty():
+						ok = false
+				var metal := 0
+				for r in rows:
+					metal += r.count("M")
+				_check(ok and metal > 0, "carte générée jouable : %s graine %d %s" % [sym, sd, water])
+	var a := MapGenerator.generate(40, 24, {"seed": 5})
+	_check(a == MapGenerator.generate(40, 24, {"seed": 5}) and a != MapGenerator.generate(40, 24, {"seed": 6}), "même graine = même carte")
+	var r2 := MapGenerator.generate(40, 24, {"seed": 3, "sym": "rot"})
+	var same := true
+	for y in 24:
+		for x in 40:
+			if EditorOps.sym_char(r2[y][x]) != r2[23 - y][39 - x]:
+				same = false
+	_check(same, "carte symétrique en demi-tour")
