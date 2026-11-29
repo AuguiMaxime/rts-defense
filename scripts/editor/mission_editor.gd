@@ -156,7 +156,13 @@ func _ready() -> void:
 	_build_ui()
 	Ui.testing = false
 	Ui.debug_view.clear()
+	Ui.test_opts = EditorPrefs.get_v("test_opts", {})
 	_open_initial()
+	_refresh_test_btn()
+	if not Ui.test_report.is_empty():
+		var r: Dictionary = Ui.test_report
+		Ui.test_report = {}
+		_show_test_report.call_deferred(r)
 
 
 func _open_initial() -> void:
@@ -1349,6 +1355,245 @@ func test() -> void:
 	Ui.play_custom(doc.to_map())
 
 
+# --- Tester à partir d'ici ------------------------------------------------------------------------
+
+var _test_btn: Button
+var last_report := {}
+
+const TEST_DEFAULTS := {"start_wave": 1, "metal": -1, "essence": -1, "invincible": false, "resources": false,
+		"speed": 1, "trigger": "", "skip_briefing": false}
+
+
+func test_opts() -> Dictionary:
+	var o := TEST_DEFAULTS.duplicate()
+	o.merge(Ui.test_opts, true)
+	return o
+
+
+## Vrai si au moins une option change le test par rapport à une partie normale.
+static func test_opts_active(o: Dictionary) -> bool:
+	for k in TEST_DEFAULTS:
+		if o.has(k) and o[k] != TEST_DEFAULTS[k]:
+			return true
+	return false
+
+
+func _set_test_opts(o: Dictionary) -> void:
+	var clean := {}
+	for k in TEST_DEFAULTS:
+		if o.has(k) and o[k] != TEST_DEFAULTS[k]:
+			clean[k] = o[k]
+	Ui.test_opts = clean
+	EditorPrefs.set_v("test_opts", clean)
+	_refresh_test_btn()
+
+
+func _refresh_test_btn() -> void:
+	if _test_btn == null:
+		return
+	var o := test_opts()
+	var bits: Array[String] = []
+	if int(o.start_wave) > 1:
+		bits.append("vague %d" % int(o.start_wave))
+	if bool(o.invincible):
+		bits.append("invincible")
+	if bool(o.resources):
+		bits.append("∞")
+	if int(o.speed) > 1:
+		bits.append("×%d" % int(o.speed))
+	if int(o.metal) >= 0 or int(o.essence) >= 0 or str(o.trigger) != "" or bool(o.skip_briefing):
+		if bits.is_empty():
+			bits.append("options")
+	_test_btn.text = "▶ Tester" if bits.is_empty() else "▶ Tester (%s)" % ", ".join(bits)
+	_test_btn.tooltip_text = "Lancer la mission (F5)" + ("" if bits.is_empty() else "\nOptions de test actives : ▾ pour les changer.")
+
+
+func _show_test_options() -> void:
+	var o := test_opts()
+	var v := _modal_frame("Tester à partir d'ici", 480)
+	var intro := EditorUi.muted("Ces réglages ne servent qu'aux tests lancés depuis l'éditeur : la mission enregistrée n'est pas modifiée.", 12)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(intro)
+	var g := EditorUi.grid(2, 8)
+	g.add_child(EditorUi.label("Commencer à la vague"))
+	var wv := EditorUi.spin(1, 999, 1, int(o.start_wave))
+	wv.tooltip_text = "Les vagues précédentes sont considérées comme passées ; la vague choisie part 5 s après le début."
+	g.add_child(wv)
+	g.add_child(EditorUi.label("Métal de départ"))
+	var mh := EditorUi.hbox(6)
+	var mt_on := CheckBox.new()
+	mt_on.text = "imposer"
+	mt_on.button_pressed = int(o.metal) >= 0
+	var mt := EditorUi.spin(0, 99999, 50, maxi(0, int(o.metal)) if int(o.metal) >= 0 else 500)
+	mh.add_child(mt_on)
+	mh.add_child(mt)
+	g.add_child(mh)
+	g.add_child(EditorUi.label("Essence de départ"))
+	var eh := EditorUi.hbox(6)
+	var es_on := CheckBox.new()
+	es_on.text = "imposer"
+	es_on.button_pressed = int(o.essence) >= 0
+	var es := EditorUi.spin(0, 99999, 50, maxi(0, int(o.essence)) if int(o.essence) >= 0 else 200)
+	eh.add_child(es_on)
+	eh.add_child(es)
+	g.add_child(eh)
+	g.add_child(EditorUi.label("Vitesse"))
+	var sp := OptionButton.new()
+	for x in [1, 2, 4]:
+		sp.add_item("×%d" % x, x)
+	sp.select([1, 2, 4].find(int(o.speed)) if [1, 2, 4].has(int(o.speed)) else 0)
+	g.add_child(sp)
+	g.add_child(EditorUi.label("Déclencheur au départ"))
+	var tr := OptionButton.new()
+	tr.add_item("(aucun)")
+	tr.set_item_metadata(0, "")
+	var trig_ids: Array[String] = [""]
+	for t: Dictionary in doc.scenario.get("triggers", []):
+		tr.add_item(str(t.get("name", t.get("id", "?"))))
+		tr.set_item_metadata(tr.item_count - 1, str(t.get("id", "")))
+		trig_ids.append(str(t.get("id", "")))
+	tr.select(maxi(0, trig_ids.find(str(o.trigger))))
+	tr.tooltip_text = "Ses actions sont exécutées dès le début, sans vérifier ses conditions."
+	tr.custom_minimum_size = Vector2(220, 0)
+	g.add_child(tr)
+	v.add_child(g)
+	var inv := CheckBox.new()
+	inv.text = "Base invincible"
+	inv.button_pressed = bool(o.invincible)
+	v.add_child(inv)
+	var res := CheckBox.new()
+	res.text = "Ressources illimitées"
+	res.button_pressed = bool(o.resources)
+	v.add_child(res)
+	var sb := CheckBox.new()
+	sb.text = "Passer le briefing"
+	sb.button_pressed = bool(o.skip_briefing)
+	v.add_child(sb)
+	var read := func() -> Dictionary:
+		return {"start_wave": int(wv.value), "metal": int(mt.value) if mt_on.button_pressed else -1,
+				"essence": int(es.value) if es_on.button_pressed else -1, "speed": sp.get_selected_id(),
+				"trigger": str(tr.get_item_metadata(tr.selected)), "invincible": inv.button_pressed,
+				"resources": res.button_pressed, "skip_briefing": sb.button_pressed}
+	var h := EditorUi.hbox(8)
+	var reset := EditorUi.button("Réinitialiser", "Revenir à une partie normale")
+	reset.pressed.connect(func() -> void:
+		_set_test_opts({})
+		_close_modal())
+	h.add_child(reset)
+	var fill := Control.new()
+	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(fill)
+	var keep := EditorUi.button("Garder", "Garder ces réglages pour les prochains tests")
+	keep.pressed.connect(func() -> void:
+		_set_test_opts(read.call())
+		_close_modal())
+	h.add_child(keep)
+	var go := EditorUi.primary("▶ Tester")
+	go.pressed.connect(func() -> void:
+		_set_test_opts(read.call())
+		_close_modal()
+		test())
+	h.add_child(go)
+	v.add_child(h)
+
+
+# --- Rapport de test --------------------------------------------------------------------------
+
+static func _fmt_time(t: float) -> String:
+	return "%d:%02d" % [int(t) / 60, int(t) % 60]
+
+
+func _show_test_report(r: Dictionary) -> void:
+	last_report = r
+	var res := str(r.get("state", "playing"))
+	var title: String = {"won": "Rapport de test — victoire", "lost": "Rapport de test — défaite"}.get(res, "Rapport de test — partie quittée")
+	var v := _modal_frame(title, 620)
+	var col: Color = {"won": Ui.GREEN, "lost": Ui.RED}.get(res, Ui.GOLD)
+	v.add_child(EditorUi.label("Durée %s · vague %d%s · base %d/%d PV · %d ennemis éliminés" % [
+			_fmt_time(float(r.time)), int(r.wave), (" / %d" % int(r.total)) if int(r.total) > 0 else "",
+			int(r.base), int(r.max_base), int(r.kills)], 14, col))
+	if str(r.get("end_text", "")) != "":
+		v.add_child(EditorUi.muted(str(r.end_text), 12))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(580, 360)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var list := EditorUi.vbox(4)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	v.add_child(scroll)
+	# Vagues : PV de base perdus, la plus dure en rouge.
+	var ws: Array = r.get("waves", [])
+	if not ws.is_empty():
+		list.add_child(EditorUi.section("VAGUES"))
+		var worst := 0
+		for w: Dictionary in ws:
+			worst = maxi(worst, int(w.loss))
+		for w: Dictionary in ws:
+			var loss := int(w.loss)
+			var c := Ui.RED if loss > 0 and loss == worst else (Ui.GOLD if loss > 0 else Color(0.82, 0.88, 0.97))
+			var row := EditorUi.hbox(8)
+			var name_l := EditorUi.label("Vague %s" % str(w.label), 13, c)
+			name_l.custom_minimum_size = Vector2(220, 0)
+			row.add_child(name_l)
+			var bar := ProgressBar.new()
+			bar.show_percentage = false
+			bar.max_value = maxf(1.0, float(r.max_base))
+			bar.value = loss
+			bar.custom_minimum_size = Vector2(140, 12)
+			bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(bar)
+			row.add_child(EditorUi.label("−%d PV · %s · %d tués" % [loss, _fmt_time(float(w.dur)), int(w.kills)], 13, c))
+			list.add_child(row)
+		if worst > 0:
+			list.add_child(EditorUi.muted("En rouge : la vague qui a fait le plus de dégâts à la base.", 11))
+	# Objectifs.
+	var objs: Array = r.get("objectives", [])
+	if not objs.is_empty():
+		list.add_child(EditorUi.section("OBJECTIFS"))
+		for o: Dictionary in objs:
+			var st := str(o.state)
+			var mark: String = {"done": "✔", "failed": "✖", "active": "…"}.get(st, "·")
+			var c2: Color = {"done": Ui.GREEN, "failed": Ui.RED}.get(st, Color(0.7, 0.76, 0.86))
+			var when := ""
+			if float(o.t_end) >= 0.0:
+				when = " — %s à %s" % ["réussi" if st == "done" else "échoué", _fmt_time(float(o.t_end))]
+			elif st == "active":
+				when = " — en cours"
+			elif st == "hidden" or st == "inactive":
+				when = " — jamais activé"
+			list.add_child(_report_row("%s %s%s" % [mark, str(o.name), when], c2, {"tab": "objectives", "id": str(o.id)}))
+	# Déclencheurs.
+	var trs: Array = r.get("triggers", [])
+	if not trs.is_empty():
+		list.add_child(EditorUi.section("DÉCLENCHEURS"))
+		var never := trs.filter(func(t: Dictionary) -> bool: return int(t.count) == 0)
+		for t: Dictionary in trs:
+			var n := int(t.count)
+			var txt := "%s — %s" % [str(t.name), "jamais déclenché" if n == 0 else ("déclenché %d fois" % n)]
+			list.add_child(_report_row(txt, Ui.GOLD if n == 0 else Color(0.82, 0.88, 0.97), {"tab": "events", "view": "triggers", "id": str(t.id)}))
+		if not never.is_empty():
+			list.add_child(EditorUi.muted("En jaune : jamais déclenchés pendant ce test (normal pour une branche non jouée, sinon à vérifier).", 11))
+	var again := EditorUi.primary("▶ Rejouer")
+	again.pressed.connect(func() -> void:
+		_close_modal()
+		test())
+	_close_row(v, [again])
+
+
+func _report_row(text: String, col: Color, go: Dictionary) -> Control:
+	var h := EditorUi.hbox(6)
+	var l := EditorUi.label(text, 13, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	var b := EditorUi.button("Aller", "", false, 56)
+	b.pressed.connect(func() -> void:
+		_close_modal()
+		go_to(go))
+	h.add_child(b)
+	return h
+
+
 func back_to_menu() -> void:
 	_sync_name()
 	_autosave()
@@ -1540,9 +1785,12 @@ func _build_top() -> Control:
 	var save_b := EditorUi.button("Enregistrer", "Enregistrer (Ctrl+S)")
 	save_b.pressed.connect(save)
 	h.add_child(save_b)
-	var test_b := EditorUi.primary("▶ Tester", "Lancer la mission (F5)", 90)
-	test_b.pressed.connect(test)
-	h.add_child(test_b)
+	_test_btn = EditorUi.primary("▶ Tester", "Lancer la mission (F5)", 90)
+	_test_btn.pressed.connect(test)
+	h.add_child(_test_btn)
+	var opt_b := EditorUi.button("▾", "Tester à partir d'ici : vague de départ, ressources, triche, vitesse…", false, 26)
+	opt_b.pressed.connect(_show_test_options)
+	h.add_child(opt_b)
 	p.add_child(h)
 	return p
 

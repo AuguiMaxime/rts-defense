@@ -45,6 +45,9 @@ var editor_map: MapData = null
 var editor_session: Variant = null
 ## Partie lancée depuis l'éditeur (outils de test disponibles).
 var testing := false
+## Options de « Tester à partir d'ici » (vague de départ, ressources, triche…) et rapport du dernier test.
+var test_opts := {}
+var test_report := {}
 ## Affichage de debug pendant un test (outils F2) : "zones", "paths", "ranges".
 var debug_view := {}
 

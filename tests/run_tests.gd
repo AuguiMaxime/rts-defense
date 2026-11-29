@@ -55,6 +55,7 @@ func _init() -> void:
 	_test_factions()
 	_test_validator_params()
 	_test_library()
+	_test_test_options()
 	print("RESULTAT : %s" % ("OK" if _failures == 0 else "%d echec(s)" % _failures))
 	quit(_failures)
 
@@ -1670,3 +1671,42 @@ func _test_library() -> void:
 	_check(stolen == "save" and EditorShortcuts.action_for(k) == "test" and EditorShortcuts.keys().save == "", "raccourci modifié (l'ancien perd sa touche)")
 	EditorPrefs.set_v("keys", keep)
 
+
+
+func _test_test_options() -> void:
+	print("Tester à partir d'ici + rapport")
+	var plan := [
+		_wave_def("w1", "auto", 2.0, [{"type": "normal", "count": 2, "spawn": "25,9"}]),
+		_wave_def("w2", "auto", 2.0, [{"type": "normal", "count": 2, "spawn": "25,9"}]),
+		_wave_def("w3", "auto", 2.0, [{"type": "fast", "count": 3, "spawn": "25,9"}]),
+	]
+	var trig := ScenarioDefs.new_trigger("t1")
+	trig.event = {"type": "time", "seconds": 999.0}
+	trig.actions = [{"type": "var_set", "var": "go", "value": 7}]
+	var trig2 := ScenarioDefs.new_trigger("t2")
+	trig2.event = {"type": "time", "seconds": 999.0}
+	var rows := MISSION_MAP.strip_edges().split("\n")
+	rows[9] = rows[9].substr(0, 25) + "S"
+	var g := MapLoader.from_layout("\n".join(rows))
+	var w := GameWorld.new(g, {"mission": {"type": "waves"}, "scenario": {"triggers": [trig, trig2], "variables": [{"name": "go", "type": "int", "value": 0}]},
+			"wave_plan": {"mode": "custom", "list": plan},
+			"test": {"start_wave": 3, "invincible": true, "resources": true, "trigger": "t1"}})
+	_check(w.waves.wave == 2, "vagues 1-2 sautées (wave=%d)" % w.waves.wave)
+	_check(w.cheat_invincible and w.cheat_resources, "triche activée par le test")
+	_check(int(w.scenario.vars.get("go", 0)) == 7 or w.scenario._running.size() > 0, "déclencheur de départ exécuté")
+	for i in 60 * 40:
+		w.tick(1.0 / 60.0)
+	w.scenario.tick(0.0)
+	_check(int(w.scenario.vars.get("go", 0)) == 7, "variable posée par le déclencheur de départ")
+	_check(w.waves.wave == 3, "la vague 3 est lancée (wave=%d)" % w.waves.wave)
+	_check(w.base_hp == w.max_base_hp, "base invincible")
+	var r := w.test_report()
+	_check(r.waves.size() == 1 and int(r.waves[0].n) == 3, "rapport : seule la vague 3 est listée (%s)" % str(r.waves))
+	var t2: Array = r.triggers.filter(func(t: Dictionary) -> bool: return t.id == "t2")
+	_check(t2.size() == 1 and int(t2[0].count) == 0, "rapport : t2 jamais déclenché")
+	# Mode auto.
+	var w2 := GameWorld.new(MapLoader.from_layout(MISSION_MAP), {"mission": {"type": "waves"}, "test": {"start_wave": 5}})
+	_check(w2.waves.wave == 4 and w2.waves.timer <= 5.0, "mode auto : départ vague 5")
+	# Sans option : partie normale.
+	var w3 := GameWorld.new(MapLoader.from_layout(MISSION_MAP), {"mission": {"type": "waves"}})
+	_check(w3.waves.wave == 0 and not w3.cheat_invincible, "sans option, partie normale")

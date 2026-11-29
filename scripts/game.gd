@@ -91,7 +91,10 @@ func _ready() -> void:
 		tb.position = Vector2(14, 112)
 		tb.pressed.connect(func() -> void: test_panel.visible = not test_panel.visible)
 		$HUD.add_child(tb)
-	if world.mission.type != "waves" or str(world.mission.data.get("briefing", "")) != "":
+	if Ui.testing and int(Ui.test_opts.get("speed", 1)) > 1:
+		speed = int(Ui.test_opts.speed)
+	var skip_brief: bool = Ui.testing and bool(Ui.test_opts.get("skip_briefing", false))
+	if (world.mission.type != "waves" or str(world.mission.data.get("briefing", "")) != "") and not skip_brief:
 		if not coop:
 			hud.show_briefing(map_script.NAME, Mission.TYPE_NAMES[world.mission.type], str(world.mission.data.get("briefing", "")), world.scenario.brief_text())
 	if level.id == 1 and not survival and not coop and not Save.data.get("tutorial_done", false):
@@ -133,6 +136,13 @@ func _build_config() -> Dictionary:
 		cfg.start_workers = int(p.workers)
 	if p.has("base_hp"):
 		cfg.base_hp = roundi(cfg.base_hp * float(p.base_hp) / Balance.BASE_HP)
+	if Ui.testing and not Ui.test_opts.is_empty() and not coop:
+		var t: Dictionary = Ui.test_opts
+		cfg["test"] = t
+		if int(t.get("metal", -1)) >= 0:
+			cfg.start_metal = int(t.metal)
+		if int(t.get("essence", -1)) >= 0:
+			cfg.start_essence = int(t.essence)
 	var used: Array[String] = []
 	if Net.is_client():
 		return cfg # en coop, c'est la partie de l'hôte (ses technos et augments) qui compte
@@ -893,6 +903,12 @@ func toggle_speed() -> void:
 
 func set_paused(on: bool) -> void:
 	paused = on
+
+
+func _exit_tree() -> void:
+	# Retour à l'éditeur : il affiche le rapport du test.
+	if Ui.testing and level != null and level.id == 0 and world != null and not coop:
+		Ui.test_report = world.test_report()
 
 
 func _notification(what: int) -> void:

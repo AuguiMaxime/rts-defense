@@ -635,6 +635,7 @@ func set_objective(id: String, state: String) -> void:
 	if o.state in ["done", "failed"]:
 		return
 	o.state = state
+	o.t_end = w.time
 	_queue.append({"type": "objective_done" if state == "done" else "objective_failed", "objective": o.def.id})
 	_log(("✔ " if state == "done" else "✖ ") + str(o.def.name))
 	w._emit({"type": "scn_objective", "state": state, "text": o.def.name})

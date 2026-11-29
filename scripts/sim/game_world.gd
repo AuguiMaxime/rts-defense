@@ -144,6 +144,55 @@ func _init(g: GameGrid, config := {}) -> void:
 	mission.setup(self)
 	scenario = Scenario.new(MissionTemplates.ensure(config.get("scenario", {}), config.get("mission", {}), config.get("entities", [])))
 	scenario.setup(self)
+	# Test lancé depuis l'éditeur avec « Tester à partir d'ici ».
+	var t: Dictionary = config.get("test", {})
+	if not t.is_empty():
+		if int(t.get("start_wave", 1)) > 1:
+			waves.skip_to(int(t.start_wave))
+			_log_from = waves.wave
+		cheat_invincible = bool(t.get("invincible", false))
+		cheat_resources = bool(t.get("resources", false))
+		if str(t.get("trigger", "")) != "":
+			scenario.run_trigger(str(t.trigger), true)
+
+
+# --- Journal de partie (rapport de test de l'éditeur) ----------------------
+
+## Une entrée par vague lancée : {n, t, base (PV au début), min (PV les plus bas pendant la vague), kills}.
+var wave_log: Array[Dictionary] = []
+var _log_from := 0 # vagues sautées par « Tester à partir d'ici » : pas dans le rapport
+
+
+func _log_waves() -> void:
+	if waves.wave > _log_from and (wave_log.is_empty() or int(wave_log.back().n) < waves.wave):
+		wave_log.append({"n": waves.wave, "t": time, "base": base_hp, "min": base_hp, "kills": kills, "name": waves.id_of(waves.wave)})
+	if not wave_log.is_empty():
+		wave_log.back().min = mini(int(wave_log.back().min), base_hp)
+
+
+## Résumé de la partie pour le rapport affiché au retour dans l'éditeur.
+func test_report() -> Dictionary:
+	var ws: Array = []
+	for i in wave_log.size():
+		var e: Dictionary = wave_log[i]
+		var nxt_t: float = wave_log[i + 1].t if i + 1 < wave_log.size() else time
+		var kills_end: int = int(wave_log[i + 1].kills) if i + 1 < wave_log.size() else kills
+		var label := str(e.n)
+		for wv: Dictionary in waves.plan:
+			if str(wv.get("id", "")) == str(e.name):
+				label = "%d · %s" % [e.n, wv.get("name", "")]
+		ws.append({"n": int(e.n), "label": label, "loss": int(e.base) - int(e.min), "base": int(e.base), "min": int(e.min),
+				"dur": nxt_t - float(e.t), "kills": kills_end - int(e.kills)})
+	var trig: Array = []
+	for tr in scenario.triggers:
+		trig.append({"name": str(tr.def.get("name", "")), "count": int(tr.count), "id": str(tr.def.get("id", ""))})
+	var objs: Array = []
+	for o in scenario.objectives:
+		objs.append({"name": str(o.def.get("name", "")), "kind": str(o.def.get("kind", "main")), "state": str(o.state),
+				"t0": float(o.t0), "t_end": float(o.get("t_end", -1.0)), "id": str(o.def.get("id", ""))})
+	return {"state": {State.WON: "won", State.LOST: "lost"}.get(state, "playing"), "time": time, "wave": waves.wave, "total": waves.total,
+			"base": base_hp, "max_base": max_base_hp, "kills": kills, "waves": ws, "triggers": trig, "objectives": objs,
+			"end_text": scenario.end_text}
 
 
 # --- Avancement du temps -------------------------------------------------
@@ -153,6 +202,7 @@ func tick(delta: float) -> void:
 		return
 	time += delta
 	waves.tick(delta, self)
+	_log_waves()
 	_tick_objectives(delta)
 	mission.tick(self, delta)
 	scenario.tick(delta)

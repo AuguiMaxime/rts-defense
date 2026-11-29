@@ -286,6 +286,27 @@ func _spawn(q: Dictionary, world: GameWorld) -> void:
 				e.goal_pos = z.pos
 
 
+## Test « à partir de la vague n » : les vagues précédentes sont considérées comme passées,
+## la vague n part 5 secondes après le début.
+func skip_to(n: int) -> void:
+	n = maxi(1, n)
+	if custom():
+		while _seq_i < _seq.size() and wave < n - 1:
+			var i := _seq[_seq_i]
+			wave += 1
+			_queue_ids[wave] = i
+			_state[i].n = 1 + maxi(0, int(plan[i].get("repeat", 0)))
+			_state[i].done = true
+			_seq_i += 1
+		_arm_seq()
+		_wait_clear = false
+	else:
+		wave = mini(n - 1, total - 1) if not infinite else n - 1
+	if timer != INF:
+		timer = 5.0
+		span = 5.0
+
+
 ## Vague suivante : bouton ▶▶ et action « Lancer une vague » sans vague précise.
 func start_next() -> void:
 	if custom():
