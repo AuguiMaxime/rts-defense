@@ -5,7 +5,8 @@ extends RefCounted
 ## Chaque faction appartient à un camp :
 ## - camp « joueur » : les unités et bâtiments du joueur, ses alliés pilotés par l'ordinateur, les civils ;
 ## - camp « ennemi » : les aliens, leurs structures, les créatures neutres.
-## Deux factions du même camp sont toujours alliées. Entre deux camps, la relation se règle par paire :
+## Deux factions du même camp sont alliées par défaut ; dans le camp ennemi, deux factions peuvent
+## aussi être réglées ennemies (elles se battent entre elles) ou neutres. Entre deux camps, la relation se règle par paire :
 ## ennemi (on se bat), neutre (on s'ignore) ou « hostile si attaqué » (neutre jusqu'à la première attaque
 ## du camp joueur). Un déclencheur peut changer une relation pendant la partie.
 
@@ -19,12 +20,16 @@ const BUILTIN := [
 ]
 const RELATIONS := [["enemy", "Ennemi"], ["neutral", "Neutre"], ["provoked", "Hostile si attaqué"]]
 const CAMPS := [["player", "Camp du joueur"], ["enemy", "Camp ennemi"]]
+const SAME_RELATIONS := [["ally", "Alliés"], ["enemy", "Se battent"], ["neutral", "S'ignorent"]]
+## Pour les déclencheurs (toutes paires) : « allié » ne sert qu'entre factions du même camp.
+const ANY_RELATIONS := [["enemy", "Ennemi"], ["neutral", "Neutre"], ["provoked", "Hostile si attaqué"], ["ally", "Allié (même camp)"]]
 
 var list: Array = [] # factions (intégrées puis personnalisées)
 var rel := {} # "a|b" (camp joueur | camp ennemi) -> relation
 var _camp := {}
 var pending: Array = [] # changements de relation à signaler au scénario : [a, b, relation]
 var provocable := false # au moins une relation « hostile si attaqué » (évite du travail à chaque tir)
+var infight := false # des factions du camp ennemi se battent entre elles
 var _cache := {}
 
 
@@ -39,10 +44,13 @@ func _init(data: Dictionary = {}) -> void:
 func _refresh() -> void:
 	_cache.clear()
 	provocable = false
+	infight = false
 	for p: Dictionary in list:
 		for e: Dictionary in list:
 			if p.camp == "player" and e.camp == "enemy" and relation(str(p.id), str(e.id)) == "provoked":
 				provocable = true
+			if p.camp == "enemy" and e.camp == "enemy" and p.id != e.id and relation(str(p.id), str(e.id)) == "enemy":
+				infight = true
 
 
 ## Toutes les factions d'une mission : intégrées puis personnalisées.
@@ -60,6 +68,11 @@ static func default_rel(_p: String, e: String) -> String:
 
 static func key(p: String, e: String) -> String:
 	return p + "|" + e
+
+
+## Clé d'une paire du même camp (ordre alphabétique).
+static func same_key(a: String, b: String) -> String:
+	return (a + "|" + b) if a < b else (b + "|" + a)
 
 
 func camp(f: String) -> String:
@@ -84,7 +97,7 @@ func name_of(f: String) -> String:
 func relation(a: String, b: String) -> String:
 	var ca := camp(a)
 	if ca == camp(b):
-		return "ally"
+		return "ally" if a == b else str(rel.get(same_key(a, b), "ally"))
 	var p := a if ca == "player" else b
 	var e := b if ca == "player" else a
 	return str(rel.get(key(p, e), default_rel(p, e)))
@@ -100,7 +113,13 @@ func hostile(a: String, b: String) -> bool:
 
 
 func set_relation(a: String, b: String, v: String) -> void:
+	if a == b:
+		return
 	if camp(a) == camp(b):
+		if v in ["ally", "enemy", "neutral"] and relation(a, b) != v:
+			rel[same_key(a, b)] = v
+			pending.append([a, b, v])
+			_refresh()
 		return
 	var p := a if camp(a) == "player" else b
 	var e := b if camp(a) == "player" else a

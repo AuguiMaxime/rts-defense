@@ -23,7 +23,8 @@ extends RefCounted
 
 
 ## Applique un ordre. Renvoie "" si tout va bien, sinon la raison du refus.
-static func apply(world: GameWorld, cmd: Dictionary) -> String:
+static func apply(world: GameWorld, cmd: Dictionary, by := "p1") -> String:
+	world.cmd_by = by
 	var ws: Array = []
 	for id in cmd.get("w", []):
 		var w := world.worker_by_id(int(id))
@@ -32,9 +33,14 @@ static func apply(world: GameWorld, cmd: Dictionary) -> String:
 	var us: Array = []
 	for id in cmd.get("u", []) if cmd.get("u") is Array else []:
 		var u := world.unit_by_id(int(id))
-		if u != null:
+		if u != null and world.can_control(u, by):
 			us.append(u)
 	var site: BuildSite = world.site_by_id(int(cmd.get("s", -1))) if cmd.has("s") else null
+	if world.separate_armies and cmd.has("p") and str(cmd.get("t", "")) in ["queue", "research", "cancel", "rally"] \
+			and not world.can_use_producer(int(cmd.p), by):
+		return "Ce bâtiment appartient à l'autre joueur"
+	if world.separate_armies and str(cmd.get("t", "")) == "train" and not world.can_use_producer(GameWorld.BASE_ID, by):
+		return "La base appartient à l'autre joueur"
 	match cmd.get("t", ""):
 		"move":
 			world.command_move(ws, cmd.c)

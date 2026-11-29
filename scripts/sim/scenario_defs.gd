@@ -68,7 +68,7 @@ const CONDITIONS := {
 	"enemies_left": {"label": "Ennemis des vagues restants", "params": [["cmp", "cmp", "Comparaison", "<="], ["value", "value", "Nombre", 0]]},
 	"players": {"label": "Nombre de joueurs", "params": [["cmp", "cmp", "Comparaison", "=="], ["value", "value", "Joueurs", 2]]},
 	"random": {"label": "Hasard", "params": [["percent", "float", "Chance (%)", 50.0]]},
-	"relation": {"label": "Relation entre factions", "params": [["a", "faction", "Faction", "p1"], ["b", "faction", "Avec", "neutral"], ["rel", "choice", "Relation", "enemy", Factions.RELATIONS]]},
+	"relation": {"label": "Relation entre factions", "params": [["a", "faction", "Faction", "p1"], ["b", "faction", "Avec", "neutral"], ["rel", "choice", "Relation", "enemy", Factions.ANY_RELATIONS]]},
 	"faction_of": {"label": "Faction d'un objet", "params": [["obj", "obj", "Objet", -1], ["faction", "faction", "Faction", "ally"]]},
 }
 
@@ -115,7 +115,7 @@ const ACTIONS := {
 	"trigger_run": {"label": "Exécuter un déclencheur", "cat": "Flux", "params": [["trigger", "trigger", "Déclencheur", ""]]},
 	"victory": {"label": "Victoire", "cat": "Mission", "params": [["text", "text", "Message", ""]]},
 	"defeat": {"label": "Défaite", "cat": "Mission", "params": [["text", "text", "Message", ""]]},
-	"set_relation": {"label": "Changer une relation", "cat": "Factions", "params": [["a", "faction", "Faction", "p1"], ["b", "faction", "Avec", "neutral"], ["rel", "choice", "Relation", "enemy", Factions.RELATIONS]]},
+	"set_relation": {"label": "Changer une relation", "cat": "Factions", "params": [["a", "faction", "Faction", "p1"], ["b", "faction", "Avec", "neutral"], ["rel", "choice", "Relation", "enemy", Factions.ANY_RELATIONS]]},
 	"set_faction": {"label": "Changer la faction d'un objet", "cat": "Factions", "params": [["obj", "obj", "Unité ou structure", -1], ["faction", "faction", "Nouvelle faction (même camp)", "ally"]]},
 }
 

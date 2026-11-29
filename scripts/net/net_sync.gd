@@ -36,7 +36,7 @@ static func snapshot(w: GameWorld) -> Dictionary:
 	var sites := []
 	for s in w.sites:
 		sites.append([s.id, s.kind, s.cell.x, s.cell.y, s.built, s.work_done, s.work_needed,
-				s.hp, s.max_hp, s.level, s.aim_angle, s.beam_target.id if s.beam_target != null else -1, _prod(s.producer)])
+				s.hp, s.max_hp, s.level, s.aim_angle, s.beam_target.id if s.beam_target != null else -1, _prod(s.producer), s.owner])
 	return {
 		"r": [w.metal, w.essence, w.base_hp, w.max_base_hp, w.pop_cap, 0, w.kills, w.state, w.orbital_cooldown],
 		"v": [w.waves.wave, w.waves.total, w.waves.infinite, w.waves.timer, w.waves.interval, w.waves.span, w.waves.left, w.waves.can_skip()],
@@ -215,6 +215,8 @@ static func apply(w: GameWorld, snap: Dictionary) -> void:
 		s.level = a[9]
 		s.aim_angle = a[10]
 		s.beam_target = enemy_by_id.get(int(a[11]))
+		if a.size() > 13:
+			s.owner = str(a[13])
 		var pa: Array = a[12]
 		if not pa.is_empty():
 			if s.producer == null:

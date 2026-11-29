@@ -59,6 +59,7 @@ func _init() -> void:
 	_test_wave_curve()
 	_test_blocks()
 	_test_terrain_tools()
+	_test_infight_and_armies()
 	print("RESULTAT : %s" % ("OK" if _failures == 0 else "%d echec(s)" % _failures))
 	quit(_failures)
 
@@ -1808,3 +1809,59 @@ func _test_terrain_tools() -> void:
 			if EditorOps.sym_char(r2[y][x]) != r2[23 - y][39 - x]:
 				same = false
 	_check(same, "carte symétrique en demi-tour")
+
+
+func _test_infight_and_armies() -> void:
+	print("Factions qui se battent + armées séparées")
+	var fac := {"list": [{"id": "f1", "name": "Clan rouge", "camp": "enemy", "color": "ff00ff"}], "rel": {Factions.same_key("enemy", "f1"): "enemy"}}
+	var f := Factions.new(fac)
+	_check(f.infight and f.hostile("enemy", "f1") and f.hostile("f1", "enemy"), "deux factions du camp ennemi peuvent se battre")
+	_check(not f.hostile("enemy", "neutral"), "les autres restent alliées")
+	f.set_relation("f1", "enemy", "ally")
+	_check(not f.infight and f.relation("enemy", "f1") == "ally" and f.pending.size() == 1, "un déclencheur peut les réconcilier")
+	var cfg := {"mission": {"type": "waves", "waves_enabled": false}, "factions": fac, "entities": [
+		{"kind": "enemy", "type": "normal", "cell": [20, 4], "id": 1, "faction": "enemy", "behavior": "aggressive"},
+		{"kind": "enemy", "type": "normal", "cell": [22, 4], "id": 2, "faction": "f1", "behavior": "aggressive"},
+	]}
+	var w := GameWorld.new(MapLoader.from_layout(MISSION_MAP), cfg)
+	var a: Enemy = w.find_by_eid(1)
+	var b: Enemy = w.find_by_eid(2)
+	var ha := a.hp
+	var hb := b.hp
+	_run(w, 6.0)
+	_check(a.hp < ha or b.hp < hb, "les deux clans s'attaquent (%d/%d, %d/%d)" % [a.hp, ha, b.hp, hb])
+	cfg.factions = {"list": fac.list}
+	var w2 := GameWorld.new(MapLoader.from_layout(MISSION_MAP), cfg)
+	var a2: Enemy = w2.find_by_eid(1)
+	var h2 := a2.hp
+	_run(w2, 6.0)
+	_check(a2.hp == h2, "sans réglage, ils restent alliés")
+	# Armées séparées en coop
+	var layout: String = preload("res://maps/map_01.gd").LAYOUT
+	var cw := GameWorld.new(MapLoader.from_layout(layout), {"coop": true, "mission": {"type": "waves", "params": {"armies": "separate"}}})
+	_check(cw.separate_armies and cw.hq_site.owner == "p2", "base J2 au joueur 2")
+	cw.metal = 5000
+	cw.essence = 5000
+	var hq_id := cw.hq_site.id
+	_check(Commands.apply(cw, {"t": "queue", "p": hq_id, "u": "soldier"}, "p1") != "", "J1 ne produit pas dans la base de J2")
+	_check(Commands.apply(cw, {"t": "queue", "p": hq_id, "u": "soldier"}, "p2") == "" or cw.can_queue(hq_id, "soldier") != "", "J2 produit dans sa base")
+	var before := cw.units.size()
+	_run(cw, 40.0)
+	var made := cw.units.slice(before)
+	_check(not made.is_empty() and made.all(func(x: Unit) -> bool: return x.faction == "p2"), "les unités sorties de la base J2 sont à J2 (%d)" % made.size())
+	cw.units.clear()
+	var u1 := Unit.create("soldier", Vector2(10.5, 10.5))
+	u1.id = 900
+	var u2 := Unit.create("soldier", Vector2(11.5, 10.5))
+	u2.id = 901
+	u2.faction = "p2"
+	cw.units.append(u1)
+	cw.units.append(u2)
+	_check(cw.units_in_rect(Rect2(9, 9, 4, 4)) == [u1], "J1 ne sélectionne que ses unités")
+	cw.local_faction = "p2"
+	_check(cw.units_in_rect(Rect2(9, 9, 4, 4)) == [u2], "J2 ne sélectionne que les siennes")
+	Commands.apply(cw, {"t": "unit_move", "u": [900, 901], "c": Vector2i(15, 12)}, "p2")
+	_check(u2.order != Unit.Order.GUARD or u2.path.size() > 0 or u2.dest != Vector2.ZERO, "J2 déplace son unité")
+	_check(u1.dest == Vector2.ZERO and u1.path.is_empty(), "mais pas celle de J1")
+	var shared := GameWorld.new(MapLoader.from_layout(layout), {"coop": true})
+	_check(not shared.separate_armies, "armées communes par défaut")

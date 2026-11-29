@@ -38,6 +38,10 @@ var mission: Mission
 var scenario: Scenario
 var factions: Factions = Factions.new()
 var _shooter := "p1" # faction de l'unité qui tire (provocation « hostile si attaqué »)
+## Coop « armées séparées » : chaque joueur ne commande que ses unités et ses bâtiments de production.
+var separate_armies := false
+var local_faction := "p1" # joueur de cette machine (p2 chez le client)
+var cmd_by := "p1" # joueur dont l'ordre est en cours d'application
 ## Outils de test (lancement depuis l'éditeur).
 var cheat_invincible := false
 var cheat_resources := false
@@ -122,6 +126,8 @@ func _init(g: GameGrid, config := {}) -> void:
 					"total": int(Balance.OBJECTIVES[o.type].count)})
 	for i in config.get("start_workers", Balance.START_WORKERS):
 		_spawn_worker()
+	local_faction = str(config.get("local_faction", "p1"))
+	separate_armies = bool(config.get("coop", false)) and str(config.get("mission", {}).get("params", {}).get("armies", "shared")) == "separate"
 	mission = Mission.new(config.get("mission", {}), config.get("entities", []))
 	# Coop : la 2e base est posée là où la carte la prévoit, avec 3 ouvriers.
 	if config.get("coop", false) and grid.base2_cells.size() == 9:
@@ -136,6 +142,7 @@ func _init(g: GameGrid, config := {}) -> void:
 		for c in hq.cells():
 			pathfinder.set_solid(c, true)
 		_finish_site(hq)
+		hq.owner = "p2"
 		hq_site = hq
 		for i in 3:
 			var spots := pathfinder.free_cells_around(hq.cells())
@@ -656,6 +663,7 @@ func _tick_producer(p: Producer, producer_id: int, delta: float) -> void:
 		_send_to_rally_worker(w, p)
 	else:
 		var u := Unit.create(type_name, Vector2(spot) + Vector2(0.5, 0.5))
+		u.faction = producer_owner(producer_id)
 		u.id = _next_unit_id
 		_next_unit_id += 1
 		units.append(u)
@@ -1322,7 +1330,7 @@ func _target_pos(e: Enemy) -> Vector2:
 	match e.target_kind:
 		Enemy.Target.BASE:
 			return base_center()
-		Enemy.Target.WORKER, Enemy.Target.UNIT:
+		Enemy.Target.WORKER, Enemy.Target.UNIT, Enemy.Target.FOE:
 			return e.target_ref.pos
 		Enemy.Target.SITE:
 			return (e.target_ref as BuildSite).center()
@@ -1386,6 +1394,30 @@ func _pick_target(e: Enemy, reach := -1.0) -> void:
 			best_d = d
 			e.target_kind = Enemy.Target.SITE
 			e.target_ref = s
+	if factions.infight:
+		_pick_foe(e, best_d)
+
+
+## Factions du camp ennemi qui se battent entre elles : l'ennemi hostile le plus proche.
+func _pick_foe(e: Enemy, best_d: float) -> void:
+	var rr := best_d + 2.5
+	var b0 := Vector2i(int(maxf(0.0, e.pos.x - rr)) / BUCKET, int(maxf(0.0, e.pos.y - rr)) / BUCKET)
+	var b1 := Vector2i(int(e.pos.x + rr) / BUCKET, int(e.pos.y + rr) / BUCKET)
+	for by in range(b0.y, b1.y + 1):
+		for bx in range(b0.x, b1.x + 1):
+			var list: Variant = _buckets.get(Vector2i(bx, by))
+			if list == null:
+				continue
+			for x: Enemy in list:
+				if x == e or x.hp <= 0 or not factions.hostile(e.faction, x.faction):
+					continue
+				if x.flying and not e.flying and e.attack_range < 1.5:
+					continue # corps à corps : ne touche pas les volants
+				var d := e.pos.distance_to(x.pos) - x.radius - 0.35
+				if d < best_d:
+					best_d = d
+					e.target_kind = Enemy.Target.FOE
+					e.target_ref = x
 
 
 func _target_distance(e: Enemy) -> float:
@@ -1401,6 +1433,9 @@ func _target_distance(e: Enemy) -> float:
 		Enemy.Target.SITE:
 			var s: BuildSite = e.target_ref
 			return _dist_to_rect(e.pos, s.rect()) if s.alive else INF
+		Enemy.Target.FOE:
+			var x: Enemy = e.target_ref
+			return e.pos.distance_to(x.pos) - x.radius - 0.35 if x.hp > 0 else INF
 	return INF
 
 
@@ -1424,6 +1459,10 @@ func _enemy_attack(e: Enemy) -> void:
 			if not s.invulnerable and not cheat_invincible:
 				s.hp -= e.damage
 			to = s.center()
+		Enemy.Target.FOE:
+			var x: Enemy = e.target_ref
+			x.hp -= maxi(1, e.damage - x.armor)
+			to = x.pos
 	_emit({"type": "hit", "from": e.pos, "to": to, "ranged": e.attack_range > 1.5})
 
 
@@ -1849,6 +1888,7 @@ func place(kind: String, c: Vector2i) -> BuildSite:
 	s.id = _next_site_id
 	_next_site_id += 1
 	s.cell = c
+	s.owner = cmd_by
 	sites.append(s)
 	for cc in s.cells():
 		pathfinder.set_solid(cc, true)
@@ -1967,11 +2007,29 @@ func worker_at(p: Vector2, radius := 0.5) -> Worker:
 	return best
 
 
+## Joueur propriétaire d'un producteur (la base est au joueur 1).
+func producer_owner(producer_id: int) -> String:
+	if not separate_armies or producer_id == BASE_ID:
+		return "p1"
+	var s := site_by_id(producer_id)
+	return s.owner if s != null else "p1"
+
+
+## Unité que ce joueur peut commander.
+func can_control(u: Unit, by := "") -> bool:
+	return u.controllable() and (not separate_armies or u.faction == (local_faction if by == "" else by))
+
+
+## Producteur que ce joueur peut utiliser (armées séparées : seulement les siens).
+func can_use_producer(producer_id: int, by := "") -> bool:
+	return not separate_armies or producer_owner(producer_id) == (local_faction if by == "" else by)
+
+
 func unit_at(p: Vector2, radius := 0.55) -> Unit:
 	var best: Unit = null
 	var best_d := radius
 	for u in units:
-		if not u.controllable():
+		if not can_control(u):
 			continue
 		var d := u.pos.distance_to(p)
 		if d <= best_d:
@@ -2002,7 +2060,7 @@ func workers_in_rect(r: Rect2) -> Array[Worker]:
 func units_in_rect(r: Rect2) -> Array[Unit]:
 	var result: Array[Unit] = []
 	for u in units:
-		if r.has_point(u.pos) and u.controllable():
+		if r.has_point(u.pos) and can_control(u):
 			result.append(u)
 	return result
 

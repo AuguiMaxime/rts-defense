@@ -34,6 +34,7 @@ var _waves_info: Label
 var _params := {}
 var _time_out: OptionButton
 var _players: OptionButton
+var _armies: OptionButton
 var _stars: OptionButton
 var _preview: TextureRect
 var _preview_info: Label
@@ -175,6 +176,16 @@ func _init(editor) -> void:
 		_players.add_item(PLAYERS[i][1], i)
 	_players.item_selected.connect(func(i: int) -> void: _set_param("players", PLAYERS[i][0]))
 	gp.add_child(_players)
+	var al := EditorUi.label("Armées en coop")
+	al.tooltip_text = "Communes : chaque joueur commande toutes les unités.\nSéparées : chacun ne commande que les unités sorties de ses bâtiments (base J2 et ce qu'il construit). Ressources et ouvriers restent partagés."
+	al.mouse_filter = Control.MOUSE_FILTER_PASS
+	gp.add_child(al)
+	_armies = OptionButton.new()
+	_armies.focus_mode = Control.FOCUS_NONE
+	_armies.add_item("Communes", 0)
+	_armies.add_item("Séparées J1 / J2", 1)
+	_armies.item_selected.connect(func(i: int) -> void: _set_param("armies", "separate" if i == 1 else "shared"))
+	gp.add_child(_armies)
 	gp.add_child(EditorUi.label("Difficulté affichée"))
 	_stars = OptionButton.new()
 	_stars.focus_mode = Control.FOCUS_NONE
@@ -280,6 +291,8 @@ func refresh() -> void:
 		if PLAYERS[i][0] == str(pp.get("players", "solo")):
 			pi = i
 	_players.select(pi)
+	_armies.select(1 if str(pp.get("armies", "shared")) == "separate" else 0)
+	_armies.disabled = str(pp.get("players", "solo")) == "solo"
 	_stars.select(clampi(int(pp.get("stars", 2)) - 1, 0, 4))
 	var b64 := str(pp.get("preview", ""))
 	if b64 != _preview_key:

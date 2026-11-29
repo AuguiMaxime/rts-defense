@@ -21,7 +21,7 @@ func data() -> Dictionary:
 
 func open() -> void:
 	var v := ed._modal_frame("Factions et relations", 640)
-	var expl := EditorUi.muted("Deux camps s'affrontent. Les factions d'un même camp sont toujours alliées. Entre les deux camps, choisis pour chaque paire : Ennemi, Neutre (on s'ignore) ou Hostile si attaqué (neutre jusqu'à la première attaque du joueur). Un déclencheur peut tout changer en cours de partie.", 12)
+	var expl := EditorUi.muted("Deux camps s'affrontent. Les factions d'un même camp sont alliées (dans le camp ennemi, elles peuvent aussi se battre entre elles). Entre les deux camps, choisis pour chaque paire : Ennemi, Neutre (on s'ignore) ou Hostile si attaqué (neutre jusqu'à la première attaque du joueur). Un déclencheur peut tout changer en cours de partie.", 12)
 	expl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	expl.custom_minimum_size.x = 600
 	v.add_child(expl)
@@ -120,6 +120,36 @@ func _relations(body: VBoxContainer) -> void:
 			o.item_selected.connect(func(i: int) -> void: _set_rel(k, Factions.RELATIONS[i][0]))
 			g.add_child(o)
 	body.add_child(g)
+	# Dans le camp ennemi : des factions peuvent se battre entre elles.
+	if en.size() >= 2:
+		body.add_child(EditorUi.section("Au sein du camp ennemi"))
+		var hint := EditorUi.muted("Par exemple deux clans aliens rivaux, ou des créatures qui attaquent aussi les aliens : réglées sur « Se battent », leurs unités s'attaquent quand elles se croisent.", 11)
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(hint)
+		var g2 := EditorUi.grid(3, 4)
+		for i in en.size():
+			for j in range(i + 1, en.size()):
+				var a2: Dictionary = en[i]
+				var b2: Dictionary = en[j]
+				var k2 := Factions.same_key(str(a2.id), str(b2.id))
+				var cur2 := str(rel.get(k2, "ally"))
+				var la := EditorUi.label(str(a2.name), 13, Color.from_string(str(a2.color), Color.WHITE))
+				la.custom_minimum_size.x = 150
+				g2.add_child(la)
+				var lb := EditorUi.label(str(b2.name), 13, Color.from_string(str(b2.color), Color.WHITE))
+				lb.custom_minimum_size.x = 150
+				g2.add_child(lb)
+				var o2 := OptionButton.new()
+				o2.focus_mode = Control.FOCUS_NONE
+				o2.custom_minimum_size = Vector2(150, EditorUi.BTN_H)
+				for x in Factions.SAME_RELATIONS.size():
+					o2.add_item(Factions.SAME_RELATIONS[x][1], x)
+					if Factions.SAME_RELATIONS[x][0] == cur2:
+						o2.select(x)
+				o2.add_theme_color_override("font_color", {"enemy": Ui.RED, "neutral": Color(0.75, 0.8, 0.88)}.get(cur2, Ui.GREEN))
+				o2.item_selected.connect(func(x: int) -> void: _set_rel(k2, Factions.SAME_RELATIONS[x][0]))
+				g2.add_child(o2)
+		body.add_child(g2)
 
 
 func _change(label: String, fn: Callable) -> void:

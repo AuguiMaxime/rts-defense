@@ -120,6 +120,7 @@ func _build_config() -> Dictionary:
 		"laser": Save.owns("tower_laser"),
 		"objectives": [] if survival else map_script.objectives,
 		"coop": Net.online,
+		"local_faction": "p2" if Net.is_client() else "p1",
 		"mission": {} if survival else map_script.mission,
 		"entities": [] if survival else map_script.entities,
 		"scenario": {} if survival else map_script.scenario,
@@ -889,7 +890,7 @@ func issue(cmd: Dictionary) -> String:
 
 
 func _on_remote_command(cmd: Dictionary) -> void:
-	var reason := Commands.apply(world, cmd)
+	var reason := Commands.apply(world, cmd, "p2")
 	if reason != "":
 		Net.send_refused(reason)
 

@@ -28,6 +28,7 @@ const MAX_LEVEL := 3
 ## Réglages de la fiche de l'éditeur.
 var eid := -1
 var invulnerable := false
+var owner := "p1" # coop « armées séparées » : joueur qui l'a construit
 var mul_dmg := 1.0
 var mul_rng := 1.0
 var _stats_cache := {}
