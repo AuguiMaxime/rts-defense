@@ -136,6 +136,9 @@ func _fill_add_menu(pm: PopupMenu) -> void:
 		pm.add_item("Message au début de la mission", 2)
 		pm.add_item("Renforts quand le joueur entre dans une zone", 3)
 		pm.add_item("Compte à rebours puis vague", 4)
+		pm.add_separator("Blocs réutilisables")
+		pm.add_item("Insérer un bloc…", 20)
+		pm.add_item("Enregistrer des déclencheurs comme bloc…", 21)
 		pm.id_pressed.connect(_add_event_item)
 
 
@@ -160,6 +163,12 @@ func _add_objective(preset: Array) -> void:
 
 
 func _add_event_item(id: int) -> void:
+	if id == 20:
+		_show_blocks()
+		return
+	if id == 21:
+		_save_block_dialog()
+		return
 	if id == 1:
 		view = "variables"
 		var v := {"name": _new_var_name(), "type": "int", "value": 0}
@@ -1167,3 +1176,129 @@ func _rename_spawn(key: String, t: String) -> void:
 			_plan()["spawn_names"] = {}
 		_plan().spawn_names[key] = t.strip_edges()
 	edit("Renommer un point d'apparition", change, true)
+
+
+# --- Blocs de scénario réutilisables -------------------------------------------------------
+
+func _block_ctx() -> Dictionary:
+	return {"entities": ed.doc.entities.map(func(e: Dictionary) -> int: return int(e.id)),
+			"objectives": _sc().get("objectives", []).map(func(o: Dictionary) -> String: return str(o.id)),
+			"waves": ed.doc.wave_plan.get("list", []).map(func(w: Dictionary) -> String: return str(w.id))}
+
+
+func _show_blocks() -> void:
+	var v: VBoxContainer = ed._modal_frame("Insérer un bloc de scénario", 560)
+	var intro := EditorUi.muted("Un bloc = des déclencheurs prêts à l'emploi (et leurs variables). Les objets, zones, objectifs ou vagues qui n'existent pas dans cette mission sont vidés : à choisir après l'insertion.", 12)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(intro)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(520, 340)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var list := EditorUi.vbox(6)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	v.add_child(scroll)
+	var users := ScenarioBlocks.user_blocks()
+	if users.is_empty():
+		list.add_child(EditorUi.muted("Tes blocs apparaîtront ici (+ Ajouter ▾ → Enregistrer des déclencheurs comme bloc).", 12))
+	for b: Dictionary in ScenarioBlocks.all():
+		if bool(b.get("builtin", false)) and b == ScenarioBlocks.builtin()[0]:
+			list.add_child(EditorUi.section("Blocs fournis"))
+		var row := EditorUi.hbox(6)
+		var col := EditorUi.vbox(0)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var nt: int = b.triggers.size()
+		col.add_child(EditorUi.label("%s  ·  %d déclencheur%s" % [b.name, nt, "s" if nt > 1 else ""], 14))
+		if str(b.get("desc", "")) != "":
+			var d := EditorUi.muted(str(b.desc), 11)
+			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			col.add_child(d)
+		row.add_child(col)
+		if not bool(b.get("builtin", false)):
+			var del := EditorUi.button("✕", "Supprimer ce bloc", false, 30)
+			var bname := str(b.name)
+			del.pressed.connect(func() -> void:
+				ScenarioBlocks.delete_block(bname)
+				_show_blocks())
+			row.add_child(del)
+		var ins := EditorUi.primary("Insérer", "", 80)
+		var blk := b
+		ins.pressed.connect(func() -> void:
+			ed._close_modal()
+			_insert_block(blk))
+		row.add_child(ins)
+		list.add_child(row)
+	ed._close_row(v)
+
+
+func _insert_block(b: Dictionary) -> void:
+	var res := {}
+	var ctx := _block_ctx()
+	edit("Insérer le bloc « %s »" % b.name, func() -> void: res.merge(ScenarioBlocks.insert(_sc(), b, ctx), true), true)
+	view = "triggers"
+	if not res.get("ids", []).is_empty():
+		selected = str(res.ids[0])
+	refresh()
+	var msg := "Bloc « %s » inséré" % b.name
+	if not res.get("vars", []).is_empty():
+		msg += " · variable%s ajoutée%s : %s" % ["s" if res.vars.size() > 1 else "", "s" if res.vars.size() > 1 else "", ", ".join(res.vars)]
+	if int(res.get("cleared", 0)) > 0:
+		msg += " · %d référence%s à choisir" % [res.cleared, "s" if res.cleared > 1 else ""]
+	ed._toast(msg)
+
+
+func _save_block_dialog() -> void:
+	var trigs: Array = _sc().get("triggers", [])
+	if trigs.is_empty():
+		ed._toast("Aucun déclencheur à enregistrer")
+		return
+	var v: VBoxContainer = ed._modal_frame("Enregistrer comme bloc", 500)
+	var g := EditorUi.grid(2, 6)
+	g.add_child(EditorUi.label("Nom"))
+	var name_e := EditorUi.line_edit("Ex. : Embuscade au pont", 320)
+	var cur: Dictionary = {}
+	for t: Dictionary in trigs:
+		if str(t.id) == selected:
+			cur = t
+	name_e.text = str(cur.get("name", ""))
+	g.add_child(name_e)
+	g.add_child(EditorUi.label("Description"))
+	var desc_e := EditorUi.line_edit("Facultatif", 320)
+	g.add_child(desc_e)
+	v.add_child(g)
+	v.add_child(EditorUi.section("Déclencheurs à inclure"))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(460, mini(260, 30 * trigs.size() + 6))
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var list := EditorUi.vbox(2)
+	scroll.add_child(list)
+	v.add_child(scroll)
+	var boxes: Array[CheckBox] = []
+	for t: Dictionary in trigs:
+		var cb := CheckBox.new()
+		cb.text = "%s%s" % [t.name, " (modèle)" if t.get("tpl", false) else ""]
+		cb.button_pressed = str(t.id) == selected
+		list.add_child(cb)
+		boxes.append(cb)
+	var note := EditorUi.muted("Les variables utilisées sont incluses automatiquement. Les références aux objets de cette carte seront vidées dans les autres missions.", 11)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(note)
+	var ok := EditorUi.primary("Enregistrer le bloc")
+	var do_save := func() -> void:
+		var chosen: Array = []
+		for i in boxes.size():
+			if boxes[i].button_pressed:
+				var t: Dictionary = trigs[i].duplicate(true)
+				t.erase("tpl")
+				chosen.append(t)
+		var nm := name_e.text.strip_edges()
+		if nm == "" or chosen.is_empty():
+			ed._toast("Donne un nom et coche au moins un déclencheur")
+			return
+		ed._close_modal()
+		if ScenarioBlocks.save_block(nm, desc_e.text.strip_edges(), chosen, _sc()):
+			ed._toast("Bloc « %s » enregistré : + Ajouter ▾ → Insérer un bloc" % nm)
+		else:
+			ed._toast("Impossible d'enregistrer le bloc")
+	ok.pressed.connect(do_save)
+	ed._close_row(v, [ok])

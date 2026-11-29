@@ -57,6 +57,7 @@ func _init() -> void:
 	_test_library()
 	_test_test_options()
 	_test_wave_curve()
+	_test_blocks()
 	print("RESULTAT : %s" % ("OK" if _failures == 0 else "%d echec(s)" % _failures))
 	quit(_failures)
 
@@ -1727,3 +1728,37 @@ func _test_wave_curve() -> void:
 	_check(float(p[2].t) < 0.0 and p[2].tag == "", "vague par déclencheur hors enchaînement")
 	_check(p[3].tag == "dip", "creux détecté")
 	_check(WaveCurve.analyze(WaveManager.from_auto(10, 1.0, 30.0)).size() == 10, "courbe du mode auto")
+
+
+func _test_blocks() -> void:
+	print("Blocs de scénario")
+	var bak := ""
+	if FileAccess.file_exists(ScenarioBlocks.PATH):
+		bak = FileAccess.get_file_as_string(ScenarioBlocks.PATH)
+	var src := {"variables": [{"name": "n", "type": "int", "value": 0}, {"name": "autre", "type": "int", "value": 0}], "triggers": []}
+	var a := ScenarioDefs.new_trigger("t3")
+	a.event = {"type": "enter_zone", "zone": 12, "who": "player", "obj": -1}
+	a.actions = [{"type": "var_add", "var": "n", "value": 1}, {"type": "trigger_run", "trigger": "t4"}]
+	var b := ScenarioDefs.new_trigger("t4")
+	b.event = {"type": "objective_done", "objective": "o9"}
+	src.triggers = [a, b]
+	_check(ScenarioBlocks.save_block("Test bloc", "", [a, b], src), "bloc enregistré")
+	var blk: Dictionary = ScenarioBlocks.user_blocks().filter(func(x: Dictionary) -> bool: return x.name == "Test bloc")[0]
+	_check(blk.variables.size() == 1 and blk.variables[0].name == "n", "seule la variable utilisée est incluse")
+	var dst := {"triggers": [ScenarioDefs.new_trigger("t1"), ScenarioDefs.new_trigger("t3")], "variables": []}
+	var r := ScenarioBlocks.insert(dst, blk, {"entities": [5], "objectives": [], "waves": []})
+	_check(dst.triggers.size() == 4 and r.ids == ["t2", "t4"], "ids renumérotés (%s)" % str(r.ids))
+	_check(int(dst.triggers[2].event.zone) == -1 and str(dst.triggers[3].event.objective) == "", "références absentes vidées")
+	_check(r.cleared == 2 and r.vars == ["n"], "rapport d'insertion (%s)" % str(r))
+	var run_a: Dictionary = dst.triggers[2].actions[1]
+	_check(not ScenarioDefs.ACTIONS.has("trigger_run") or str(run_a.trigger) == "t4", "lien entre déclencheurs du bloc conservé")
+	_check(ScenarioBlocks.builtin().size() >= 4, "blocs fournis")
+	for bb: Dictionary in ScenarioBlocks.builtin():
+		var d2 := {}
+		ScenarioBlocks.insert(d2, bb, {})
+		_check(d2.triggers.size() == bb.triggers.size(), "bloc fourni insérable : " + str(bb.name))
+	ScenarioBlocks.delete_block("Test bloc")
+	_check(ScenarioBlocks.user_blocks().filter(func(x: Dictionary) -> bool: return x.name == "Test bloc").is_empty(), "bloc supprimé")
+	if bak != "":
+		var f := FileAccess.open(ScenarioBlocks.PATH, FileAccess.WRITE)
+		f.store_string(bak)
