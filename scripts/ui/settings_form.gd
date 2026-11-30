@@ -8,6 +8,7 @@ static func create(compact := false) -> VBoxContainer:
 	v.add_child(_slider("Musique", "music"))
 	v.add_child(_slider("Effets sonores", "sfx"))
 	v.add_child(_toggle("Vibrations", "vibration"))
+	v.add_child(_choice("Taille du HUD", "hud_size", Ui.HUD_SIZES))
 	if not compact:
 		v.add_child(_toggle("Afficher les FPS", "show_fps"))
 	return v
@@ -38,6 +39,24 @@ static func _slider(text: String, key: String) -> HBoxContainer:
 		Save.set_setting(key, val))
 	h.add_child(s)
 	h.add_child(pct)
+	return h
+
+
+static func _choice(text: String, key: String, items: Array) -> HBoxContainer:
+	var h := _row(text)
+	h.add_child(Ui.spacer())
+	var o := OptionButton.new()
+	o.focus_mode = Control.FOCUS_NONE
+	o.add_theme_font_size_override("font_size", 20)
+	o.custom_minimum_size = Vector2(190, 40)
+	for i in items.size():
+		o.add_item(items[i][1], i)
+		if items[i][0] == str(Save.setting(key)):
+			o.select(i)
+	o.item_selected.connect(func(i: int) -> void:
+		Save.set_setting(key, items[i][0])
+		Ui.hud_scale_changed.emit())
+	h.add_child(o)
 	return h
 
 

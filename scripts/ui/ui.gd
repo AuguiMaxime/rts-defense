@@ -122,6 +122,27 @@ func toast(text: String, color := CYAN) -> void:
 
 ## Marges à laisser pour l'encoche et les bords arrondis des téléphones (en unités du jeu).
 ## Renvoie [gauche, haut, droite, bas].
+## Tailles de l'interface de jeu : réglage « Taille du HUD » dans les paramètres.
+const HUD_SIZES := [["auto", "Auto"], ["s", "Petite"], ["m", "Moyenne"], ["l", "Grande"], ["xl", "Très grande"]]
+
+
+## Facteur d'agrandissement du HUD en partie. « Auto » : grand sur téléphone (petit écran tenu
+## à bout de bras), normal sur ordinateur.
+signal hud_scale_changed
+
+
+func hud_scale() -> float:
+	var k := str(Save.setting("hud_size"))
+	if k == "auto":
+		k = "l" if OS.has_feature("mobile") else "s"
+	return {"s": 1.0, "m": 1.25, "l": 1.5, "xl": 1.75}.get(k, 1.0)
+
+
+## Rectangle d'un contrôle à l'écran, agrandissement des parents compris.
+func screen_rect(c: Control) -> Rect2:
+	return c.get_global_transform() * Rect2(Vector2.ZERO, c.size)
+
+
 func safe_margins() -> Array[float]:
 	var win := DisplayServer.window_get_size()
 	var safe := DisplayServer.get_display_safe_area()

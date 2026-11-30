@@ -88,7 +88,8 @@
 				23
 			],
 			"type": "e_barracks",
-			"name": "Nid des pillards"
+			"name": "Nid des pillards",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 8,
@@ -98,7 +99,9 @@
 				22
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 9,
@@ -108,7 +111,9 @@
 				25
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 10,
@@ -118,10 +123,48 @@
 				26
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				37,
+				22
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 12,
+			"kind": "enemy",
+			"cell": [
+				37,
+				25
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 13,
+			"kind": "enemy",
+			"cell": [
+				42,
+				26
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 14,
 			"kind": "deco",
 			"cell": [
 				44,
@@ -131,7 +174,7 @@
 			"block": false
 		},
 		{
-			"id": 12,
+			"id": 15,
 			"kind": "deco",
 			"cell": [
 				28,
@@ -141,13 +184,313 @@
 			"block": false
 		},
 		{
-			"id": 13,
+			"id": 16,
 			"kind": "deco",
 			"cell": [
 				10,
 				11
 			],
 			"sprite": "barils",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				12,
+				23
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				38,
+				3
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				16,
+				26
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				21,
+				21
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				11,
+				10
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				2,
+				20
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				10,
+				2
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				3,
+				18
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				7,
+				21
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				6,
+				2
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				37,
+				13
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				19,
+				27
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				46,
+				21
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				16,
+				22
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				17,
+				27
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				45,
+				9
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				25,
+				22
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				43,
+				11
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				6,
+				8
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				7,
+				6
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				26,
+				9
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				45,
+				14
+			],
+			"sprite": "os_creature",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				43,
+				10
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				9,
+				24
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				27,
+				8
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				1,
+				11
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 43,
+			"kind": "deco",
+			"cell": [
+				22,
+				20
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 44,
+			"kind": "deco",
+			"cell": [
+				36,
+				19
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 45,
+			"kind": "deco",
+			"cell": [
+				11,
+				7
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 46,
+			"kind": "deco",
+			"cell": [
+				30,
+				5
+			],
+			"sprite": "buisson_sec",
 			"block": false
 		}
 	],
@@ -305,10 +648,10 @@
 	"layout": [
 		"################################################",
 		"################################################",
-		"..............####......S.........####..........",
-		"..............####................####..........",
-		"..............####................####..........",
-		"..............####................####......====",
+		"..##..........####......S.........####..........",
+		"..##..........####..........###.######..........",
+		"...##.........####..........##..######..........",
+		"...#..........####..........#.....####......====",
 		"..............####................####....======",
 		"..............####................####..======..",
 		"....MM........####................####======....",
@@ -317,8 +660,8 @@
 		"....................###....====.................",
 		"....................###....===..................",
 		"....BBB=======......###...===...................",
-		"....BBB========.....###..====...................",
-		"....BBB.....======......====....................",
+		"....BBB========.....###..====..........##.......",
+		"....BBB.....======......====...........#........",
 		".............==============.....................",
 		"................==========......................",
 		"........................................####....",
@@ -329,8 +672,8 @@
 		"......................MM..#####.................",
 		"......................MM..#####.................",
 		"..........................#####.................",
-		"..........................#####.................",
-		"..........................####...S..............",
+		".....................##...#####.................",
+		".....................##...####...S..............",
 		"################################################",
 		"################################################"
 	]

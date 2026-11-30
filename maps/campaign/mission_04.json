@@ -76,7 +76,9 @@
 				8
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 7,
@@ -86,7 +88,9 @@
 				11
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 8,
@@ -96,60 +100,155 @@
 				10
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				29,
+				8
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				29,
+				11
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				27,
+				10
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 12,
 			"kind": "enemy",
 			"cell": [
 				33,
 				14
 			],
 			"type": "spitter",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 10,
+			"id": 13,
 			"kind": "enemy",
 			"cell": [
 				33,
 				16
 			],
 			"type": "spitter",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 11,
+			"id": 14,
+			"kind": "enemy",
+			"cell": [
+				34,
+				14
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 15,
+			"kind": "enemy",
+			"cell": [
+				34,
+				16
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 16,
 			"kind": "enemy",
 			"cell": [
 				40,
 				10
 			],
 			"type": "armored",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 12,
+			"id": 17,
 			"kind": "enemy",
 			"cell": [
 				40,
 				20
 			],
 			"type": "armored",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 13,
+			"id": 18,
+			"kind": "enemy",
+			"cell": [
+				41,
+				10
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 19,
+			"kind": "enemy",
+			"cell": [
+				41,
+				20
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 20,
 			"kind": "structure",
 			"cell": [
 				35,
 				15
 			],
 			"type": "e_tower_laser",
-			"name": "Laser du mirador"
+			"name": "Laser du mirador",
+			"hp_mul": 1.35
 		},
 		{
-			"id": 14,
+			"id": 21,
 			"kind": "zone",
 			"cell": [
 				7,
@@ -160,7 +259,7 @@
 			"radius": 2.5
 		},
 		{
-			"id": 15,
+			"id": 22,
 			"kind": "deco",
 			"cell": [
 				31,
@@ -170,7 +269,7 @@
 			"block": false
 		},
 		{
-			"id": 16,
+			"id": 23,
 			"kind": "deco",
 			"cell": [
 				29,
@@ -180,13 +279,293 @@
 			"block": false
 		},
 		{
-			"id": 17,
+			"id": 24,
 			"kind": "deco",
 			"cell": [
 				12,
 				6
 			],
 			"sprite": "caisses_2",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				7,
+				22
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				18,
+				28
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				13,
+				26
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				39,
+				26
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				23,
+				14
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				3,
+				1
+			],
+			"sprite": "barils_2",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				11,
+				26
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				20,
+				18
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				39,
+				24
+			],
+			"sprite": "ruine_2",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				16,
+				9
+			],
+			"sprite": "ruine_2",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				18,
+				8
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				17,
+				18
+			],
+			"sprite": "barils_2",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				41,
+				2
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				22,
+				7
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				21,
+				15
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				9,
+				17
+			],
+			"sprite": "cratere_petit_3",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				15,
+				1
+			],
+			"sprite": "caisses_3",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				29,
+				21
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 43,
+			"kind": "deco",
+			"cell": [
+				18,
+				18
+			],
+			"sprite": "barils_2",
+			"block": false
+		},
+		{
+			"id": 44,
+			"kind": "deco",
+			"cell": [
+				5,
+				19
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 45,
+			"kind": "deco",
+			"cell": [
+				20,
+				17
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 46,
+			"kind": "deco",
+			"cell": [
+				23,
+				28
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 47,
+			"kind": "deco",
+			"cell": [
+				14,
+				20
+			],
+			"sprite": "barils_2",
+			"block": false
+		},
+		{
+			"id": 48,
+			"kind": "deco",
+			"cell": [
+				15,
+				25
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 49,
+			"kind": "deco",
+			"cell": [
+				30,
+				1
+			],
+			"sprite": "ruine_2",
+			"block": false
+		},
+		{
+			"id": 50,
+			"kind": "deco",
+			"cell": [
+				34,
+				3
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 51,
+			"kind": "deco",
+			"cell": [
+				1,
+				22
+			],
+			"sprite": "cratere_petit_3",
+			"block": false
+		},
+		{
+			"id": 52,
+			"kind": "deco",
+			"cell": [
+				20,
+				22
+			],
+			"sprite": "debris_metal_2",
 			"block": false
 		}
 	],
@@ -250,7 +629,7 @@
 					"metal": 0,
 					"essence": 0
 				},
-				"zone": 14,
+				"zone": 21,
 				"who": "player",
 				"obj": -1,
 				"count": 6,
@@ -272,7 +651,7 @@
 				},
 				"what": "targets",
 				"targets": [
-					13
+					20
 				],
 				"count": 0
 			}
@@ -360,7 +739,7 @@
 					},
 					{
 						"type": "marker",
-						"obj": 14,
+						"obj": 21,
 						"text": "Évacuation",
 						"seconds": 20.0
 					}
@@ -495,8 +874,8 @@
 	"factions": {},
 	"layout": [
 		"................................................",
-		"................................................",
-		"................####...........................S",
+		"....................##..........................",
+		"................#####..........................S",
 		"................####............................",
 		"................####............................",
 		"................####............................",
@@ -505,24 +884,24 @@
 		".......MM.....................W......W......W...",
 		"..............................W......W......W...",
 		"..............................W......W......W...",
-		"..............................W......W......W...",
-		"........................##....W......W......W...",
-		"...BBB......EE..........##...........W......W...",
+		"..............##..............W......W......W...",
+		".........##...#.........##....W......W......W...",
+		"...BBB...#..EE..........##...........W......W...",
 		"...BBB......E...........##...........W......W...",
-		"...BBB..................##..................W...",
-		"........................##....W......W......W...",
+		"...BBB.............##...##..................W...",
+		"...................#....##....W......W......W...",
 		"........................##....W......W......W...",
 		"..............................W......W......W...",
 		"..............................W......W......W...",
 		"........MM....................W......W......W...",
 		"........MM....................W......W......W...",
-		"..............................W......W......W...",
-		"................####..........WWWWWWWWWWWWWWW...",
-		"................####............................",
-		"................####............................",
-		"................####............................",
-		"................####...........................S",
-		"................................................",
+		"............###...............W......W......W...",
+		"..........####..####..........WWWWWWWWWWWWWWW...",
+		"..........#.#...####............................",
+		"................####..###.......................",
+		"................####..##........###.............",
+		"................####..#.........##.............S",
+		"................................#...............",
 		"................................................"
 	]
 }

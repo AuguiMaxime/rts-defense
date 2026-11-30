@@ -26,7 +26,7 @@ func defaults() -> Dictionary:
 		"augments": {}, # id -> quantité en stock
 		"owned": ["skin_classic"],
 		"skin": "skin_classic",
-		"settings": {"music": 0.8, "sfx": 0.8, "vibration": true, "show_fps": false},
+		"settings": {"music": 0.8, "sfx": 0.8, "vibration": true, "show_fps": false, "hud_size": "auto"},
 	}
 
 

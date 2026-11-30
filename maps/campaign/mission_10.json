@@ -21,7 +21,8 @@
 				3
 			],
 			"type": "e_generator",
-			"name": "Pylône nord"
+			"name": "Pylône nord",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 2,
@@ -31,7 +32,8 @@
 				16
 			],
 			"type": "e_generator",
-			"name": "Pylône central"
+			"name": "Pylône central",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 3,
@@ -41,7 +43,8 @@
 				29
 			],
 			"type": "e_generator",
-			"name": "Pylône sud"
+			"name": "Pylône sud",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 4,
@@ -94,7 +97,8 @@
 				44,
 				12
 			],
-			"type": "e_tower_laser"
+			"type": "e_tower_laser",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 9,
@@ -103,7 +107,8 @@
 				44,
 				20
 			],
-			"type": "e_tower_laser"
+			"type": "e_tower_laser",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 10,
@@ -112,7 +117,8 @@
 				42,
 				16
 			],
-			"type": "e_tower_cannon"
+			"type": "e_tower_cannon",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 11,
@@ -121,7 +127,8 @@
 				37,
 				5
 			],
-			"type": "e_bunker"
+			"type": "e_bunker",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 12,
@@ -130,7 +137,8 @@
 				37,
 				27
 			],
-			"type": "e_bunker"
+			"type": "e_bunker",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 13,
@@ -139,7 +147,8 @@
 				51,
 				10
 			],
-			"type": "e_barracks"
+			"type": "e_barracks",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 14,
@@ -148,7 +157,8 @@
 				38,
 				16
 			],
-			"type": "e_siege_tank"
+			"type": "e_siege_tank",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 15,
@@ -158,7 +168,9 @@
 				5
 			],
 			"type": "armored",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 16,
@@ -168,50 +180,132 @@
 				7
 			],
 			"type": "armored",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 17,
+			"kind": "enemy",
+			"cell": [
+				34,
+				5
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 18,
+			"kind": "enemy",
+			"cell": [
+				36,
+				7
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 19,
 			"kind": "enemy",
 			"cell": [
 				35,
 				15
 			],
 			"type": "brute",
-			"behavior": "guard"
-		},
-		{
-			"id": 18,
-			"kind": "enemy",
-			"cell": [
-				35,
-				18
-			],
-			"type": "brute",
-			"behavior": "guard"
-		},
-		{
-			"id": 19,
-			"kind": "enemy",
-			"cell": [
-				33,
-				28
-			],
-			"type": "spitter",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 20,
 			"kind": "enemy",
 			"cell": [
 				35,
-				30
+				18
 			],
-			"type": "spitter",
-			"behavior": "guard"
+			"type": "brute",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 21,
+			"kind": "enemy",
+			"cell": [
+				36,
+				15
+			],
+			"type": "brute",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 22,
+			"kind": "enemy",
+			"cell": [
+				36,
+				18
+			],
+			"type": "brute",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 23,
+			"kind": "enemy",
+			"cell": [
+				33,
+				28
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 24,
+			"kind": "enemy",
+			"cell": [
+				35,
+				30
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 25,
+			"kind": "enemy",
+			"cell": [
+				34,
+				28
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 26,
+			"kind": "enemy",
+			"cell": [
+				36,
+				30
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 27,
 			"kind": "prisoners",
 			"cell": [
 				27,
@@ -222,37 +316,79 @@
 			"name": "Équipage capturé"
 		},
 		{
-			"id": 22,
+			"id": 28,
 			"kind": "enemy",
 			"cell": [
 				26,
 				21
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 23,
+			"id": 29,
 			"kind": "enemy",
 			"cell": [
 				28,
 				23
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 24,
+			"id": 30,
 			"kind": "enemy",
 			"cell": [
 				26,
 				23
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 25,
+			"id": 31,
+			"kind": "enemy",
+			"cell": [
+				27,
+				21
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 32,
+			"kind": "enemy",
+			"cell": [
+				29,
+				23
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 33,
+			"kind": "enemy",
+			"cell": [
+				27,
+				23
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 34,
 			"kind": "deco",
 			"cell": [
 				18,
@@ -262,7 +398,7 @@
 			"block": false
 		},
 		{
-			"id": 26,
+			"id": 35,
 			"kind": "deco",
 			"cell": [
 				30,
@@ -272,13 +408,353 @@
 			"block": false
 		},
 		{
-			"id": 27,
+			"id": 36,
 			"kind": "deco",
 			"cell": [
 				45,
 				29
 			],
 			"sprite": "champignon_alien_3",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				51,
+				2
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				28,
+				7
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				41,
+				2
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				39,
+				4
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				13,
+				15
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				15,
+				19
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 43,
+			"kind": "deco",
+			"cell": [
+				16,
+				14
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 44,
+			"kind": "deco",
+			"cell": [
+				9,
+				21
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 45,
+			"kind": "deco",
+			"cell": [
+				44,
+				31
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 46,
+			"kind": "deco",
+			"cell": [
+				25,
+				3
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 47,
+			"kind": "deco",
+			"cell": [
+				12,
+				5
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 48,
+			"kind": "deco",
+			"cell": [
+				47,
+				29
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 49,
+			"kind": "deco",
+			"cell": [
+				2,
+				7
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 50,
+			"kind": "deco",
+			"cell": [
+				25,
+				8
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 51,
+			"kind": "deco",
+			"cell": [
+				52,
+				14
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 52,
+			"kind": "deco",
+			"cell": [
+				4,
+				7
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 53,
+			"kind": "deco",
+			"cell": [
+				3,
+				20
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 54,
+			"kind": "deco",
+			"cell": [
+				33,
+				1
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 55,
+			"kind": "deco",
+			"cell": [
+				44,
+				6
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 56,
+			"kind": "deco",
+			"cell": [
+				46,
+				29
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 57,
+			"kind": "deco",
+			"cell": [
+				2,
+				3
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 58,
+			"kind": "deco",
+			"cell": [
+				17,
+				26
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 59,
+			"kind": "deco",
+			"cell": [
+				18,
+				17
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 60,
+			"kind": "deco",
+			"cell": [
+				14,
+				1
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 61,
+			"kind": "deco",
+			"cell": [
+				41,
+				32
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 62,
+			"kind": "deco",
+			"cell": [
+				28,
+				11
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 63,
+			"kind": "deco",
+			"cell": [
+				16,
+				31
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 64,
+			"kind": "deco",
+			"cell": [
+				16,
+				15
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 65,
+			"kind": "deco",
+			"cell": [
+				25,
+				9
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 66,
+			"kind": "deco",
+			"cell": [
+				26,
+				32
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 67,
+			"kind": "deco",
+			"cell": [
+				1,
+				22
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 68,
+			"kind": "deco",
+			"cell": [
+				39,
+				31
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 69,
+			"kind": "deco",
+			"cell": [
+				44,
+				18
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 70,
+			"kind": "deco",
+			"cell": [
+				21,
+				3
+			],
+			"sprite": "flaque_acide_3",
 			"block": false
 		}
 	],
@@ -361,7 +837,7 @@
 					"essence": 0
 				},
 				"targets": [
-					21
+					27
 				],
 				"count": 0
 			}
@@ -419,7 +895,7 @@
 				"delay": 0.0,
 				"event": {
 					"type": "spotted",
-					"obj": 21,
+					"obj": 27,
 					"radius": 6.0
 				},
 				"cond": {
@@ -435,7 +911,7 @@
 					},
 					{
 						"type": "marker",
-						"obj": 21,
+						"obj": 27,
 						"text": "Équipage",
 						"seconds": 10.0
 					}
@@ -717,21 +1193,21 @@
 		"........MM...........~~~................W.............W.",
 		".....................~~~.......###......W.............W.",
 		".....................~~........###......W.............W.",
-		"....................~~~........###......W.............W.",
-		"...BBB..............~~~...............................W.",
+		"..........##........~~~.....##.###......W.............W.",
+		"...BBB....##........~~~.....##........................W.",
 		"...BBB....==EE======HH==================..............W.",
-		"...BBB......E.......~~~...............................W.",
-		"....................~~~.................W.............W.",
-		".....................~~........###......W.............W.",
-		".....................~~~.......###......W.............W.",
+		"...BBB....##E.......~~~...............................W.",
+		"..........##........~~~.................W.............W.",
+		"..................##.~~........###......W.............W.",
+		"..................##.~~~.......###......W.............W.",
 		".....................~~~.......###......W.............W.",
 		"........MM............~~~...............W.............W.",
-		"........MM............~~~...............W.............W.",
-		".......................~~...............W.............W.",
+		"........MM............~~~...............W.......##....W.",
+		".......................~~...............W.......##....W.",
 		".......................~~...............WWWWWWW.WWWWWWW.",
 		"......................~~~...............................",
-		"..............========HHH======.........................",
-		"......................~~................................",
+		".......###....========HHH======.........................",
+		".......##.............~~................................",
 		"............###......~~~....EE..........................",
 		"............###......~~~....E...........................",
 		"............###......~~................................S",

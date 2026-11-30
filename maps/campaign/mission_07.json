@@ -21,7 +21,8 @@
 				3
 			],
 			"type": "e_generator",
-			"name": "Générateur nord"
+			"name": "Générateur nord",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 2,
@@ -31,7 +32,8 @@
 				27
 			],
 			"type": "e_generator",
-			"name": "Générateur sud"
+			"name": "Générateur sud",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 3,
@@ -41,7 +43,8 @@
 				14
 			],
 			"type": "e_hq",
-			"name": "Base ennemie"
+			"name": "Base ennemie",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 4,
@@ -73,7 +76,8 @@
 				15
 			],
 			"type": "e_siege_tank",
-			"name": "Char de siège"
+			"name": "Char de siège",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 7,
@@ -82,7 +86,8 @@
 				35,
 				10
 			],
-			"type": "e_tower_cannon"
+			"type": "e_tower_cannon",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 8,
@@ -91,7 +96,8 @@
 				35,
 				21
 			],
-			"type": "e_tower_missile"
+			"type": "e_tower_missile",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 9,
@@ -100,7 +106,8 @@
 				45,
 				8
 			],
-			"type": "e_barracks"
+			"type": "e_barracks",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 10,
@@ -109,7 +116,8 @@
 				28,
 				5
 			],
-			"type": "e_tower_gun"
+			"type": "e_tower_gun",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 11,
@@ -118,7 +126,8 @@
 				28,
 				26
 			],
-			"type": "e_tower_gun"
+			"type": "e_tower_gun",
+			"hp_mul": 1.35
 		},
 		{
 			"id": 12,
@@ -128,7 +137,9 @@
 				6
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 13,
@@ -138,7 +149,9 @@
 				3
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 14,
@@ -148,50 +161,144 @@
 				3
 			],
 			"type": "normal",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
 			"id": 15,
+			"kind": "enemy",
+			"cell": [
+				26,
+				6
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 16,
+			"kind": "enemy",
+			"cell": [
+				30,
+				3
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 17,
+			"kind": "enemy",
+			"cell": [
+				25,
+				3
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 18,
 			"kind": "enemy",
 			"cell": [
 				25,
 				26
 			],
 			"type": "armored",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 16,
+			"id": 19,
 			"kind": "enemy",
 			"cell": [
 				29,
 				28
 			],
 			"type": "armored",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 17,
+			"id": 20,
+			"kind": "enemy",
+			"cell": [
+				26,
+				26
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 21,
+			"kind": "enemy",
+			"cell": [
+				30,
+				28
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 22,
 			"kind": "enemy",
 			"cell": [
 				40,
 				12
 			],
 			"type": "spitter",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 18,
+			"id": 23,
 			"kind": "enemy",
 			"cell": [
 				40,
 				19
 			],
 			"type": "spitter",
-			"behavior": "guard"
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
 		},
 		{
-			"id": 19,
+			"id": 24,
+			"kind": "enemy",
+			"cell": [
+				41,
+				12
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 25,
+			"kind": "enemy",
+			"cell": [
+				41,
+				19
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 26,
 			"kind": "zone",
 			"cell": [
 				38,
@@ -202,7 +309,7 @@
 			"radius": 2.0
 		},
 		{
-			"id": 20,
+			"id": 27,
 			"kind": "deco",
 			"cell": [
 				30,
@@ -212,7 +319,7 @@
 			"block": false
 		},
 		{
-			"id": 21,
+			"id": 28,
 			"kind": "deco",
 			"cell": [
 				20,
@@ -222,13 +329,273 @@
 			"block": false
 		},
 		{
-			"id": 22,
+			"id": 29,
 			"kind": "deco",
 			"cell": [
 				31,
 				13
 			],
 			"sprite": "lampadaire",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				41,
+				1
+			],
+			"sprite": "barils_3",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				37,
+				11
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				16,
+				1
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				38,
+				27
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				8,
+				15
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				19,
+				25
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				18,
+				28
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				25,
+				9
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				12,
+				7
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				34,
+				30
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				12,
+				26
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				13,
+				4
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				21,
+				12
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 43,
+			"kind": "deco",
+			"cell": [
+				12,
+				17
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 44,
+			"kind": "deco",
+			"cell": [
+				41,
+				9
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 45,
+			"kind": "deco",
+			"cell": [
+				14,
+				29
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 46,
+			"kind": "deco",
+			"cell": [
+				7,
+				27
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 47,
+			"kind": "deco",
+			"cell": [
+				4,
+				8
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 48,
+			"kind": "deco",
+			"cell": [
+				21,
+				20
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 49,
+			"kind": "deco",
+			"cell": [
+				26,
+				11
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 50,
+			"kind": "deco",
+			"cell": [
+				14,
+				19
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 51,
+			"kind": "deco",
+			"cell": [
+				19,
+				21
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 52,
+			"kind": "deco",
+			"cell": [
+				2,
+				28
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 53,
+			"kind": "deco",
+			"cell": [
+				18,
+				15
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 54,
+			"kind": "deco",
+			"cell": [
+				22,
+				24
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 55,
+			"kind": "deco",
+			"cell": [
+				44,
+				6
+			],
+			"sprite": "plaque_egout",
 			"block": false
 		}
 	],
@@ -414,7 +781,7 @@
 						"enemy_type": "armored",
 						"unit_type": "soldier",
 						"count": 4,
-						"zone": 19,
+						"zone": 26,
 						"behavior": "march",
 						"faction": ""
 					}
@@ -449,7 +816,7 @@
 						"enemy_type": "normal",
 						"unit_type": "soldier",
 						"count": 6,
-						"zone": 19,
+						"zone": 26,
 						"behavior": "march",
 						"faction": ""
 					}
@@ -469,27 +836,27 @@
 		"...............####...MM............................",
 		"...............####..............WWWWWWWW..WWWWWWW..",
 		"...............####..............W...............W..",
-		"...............####..............W...............W..",
-		"...............####..............W...............W..",
+		"...............####..............W.......##......W..",
+		"...............####..............W.......#.......W..",
 		"........MM.......................W...............W..",
-		"........MM.......................W...............W..",
-		".................................W...............W..",
+		"........MM.........##............W...............W..",
+		"...................##............W...............W..",
 		".................................W...............W..",
 		"........................###......W...............W..",
 		"...BBB..................###......................W..",
 		"...BBB......EE..........###......................W..",
 		"...BBB......E...........###......................W..",
-		"........................###......................W..",
-		"........................###......W...............W..",
-		".................................W...............W..",
-		".................................W...............W..",
+		"...............##.......###......................W..",
+		"...............#........###......W...............W..",
+		".............................###.W...............W..",
+		".............................##..W...............W..",
 		"........MM.......................W...............W..",
 		"........MM.......................W...............W..",
 		"...............####..............W...............W..",
-		"...............####..............W...............W..",
-		"...............####..............W...............W..",
-		"...............####..............WWWWWWWW..WWWWWWW..",
-		"...............####...EE............................",
+		"...............####.##...........W...............W..",
+		"...............####.##...........W...............W..",
+		"...##..........####..............WWWWWWWW..WWWWWWW..",
+		"...##..........####...EE............................",
 		"......................E.............................",
 		"....................................................",
 		"...................................................S",

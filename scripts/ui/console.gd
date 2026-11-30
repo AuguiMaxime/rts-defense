@@ -275,6 +275,8 @@ func _apply_actions(actions: Array) -> void:
 # --- Infobulle des actions (survol) ---------------------------------------------------
 
 var _tip: PanelContainer
+## Agrandissement du HUD : l'infobulle est hors du HUD agrandi (top_level), elle l'applique elle-même.
+var ui_scale := 1.0
 var _tip_title: Label
 var _tip_cost: Label
 var _tip_stats: Label
@@ -347,10 +349,12 @@ func _place_tip() -> void:
 	if not _tip.visible:
 		return
 	_tip.reset_size()
-	var cp := _card_panel.get_global_rect()
+	_tip.scale = Vector2(ui_scale, ui_scale)
+	var cp := Ui.screen_rect(_card_panel)
 	var vp := get_viewport_rect().size
-	var x := clampf(cp.end.x - _tip.size.x, 8.0, vp.x - _tip.size.x - 8.0)
-	_tip.global_position = Vector2(x, cp.position.y - _tip.size.y - 8.0)
+	var ts := _tip.size * ui_scale
+	var x := clampf(cp.end.x - ts.x, 8.0, vp.x - ts.x - 8.0)
+	_tip.global_position = Vector2(x, cp.position.y - ts.y - 8.0)
 
 
 func _hide_tip() -> void:

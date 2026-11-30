@@ -7,7 +7,9 @@ Lancer : python3 tools/build_campaign.py
 """
 import json
 import os
+import random
 import re
+from collections import deque
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "maps", "campaign")
@@ -114,13 +116,36 @@ class Mission:
         self.entities.append(e)
         return self._id
 
+    # Difficulté des ennemis posés sur la carte (gardes, structures) : plus nombreux et plus solides.
+    GUARD_HP, GUARD_DMG, GUARD_EXTRA, STRUCT_HP = 1.4, 1.2, 1, 1.35
+
+    def _free(self, c):
+        x, y = c
+        if not (0 <= x < self.map.w and 0 <= y < self.map.h) or self.map.get(x, y) not in WALK:
+            return False
+        return all(tuple(e["cell"]) != (x, y) for e in self.entities)
+
     def enemy(self, t, cell, behavior="guard", **kw):
+        kw.setdefault("hp_mul", self.GUARD_HP)
+        kw.setdefault("dmg_mul", self.GUARD_DMG)
         return self.ent("enemy", cell, type=t, behavior=behavior, **kw)
 
     def squad(self, t, cells, behavior="guard", **kw):
-        return [self.enemy(t, c, behavior, **kw) for c in cells]
+        """Groupe de gardes : chaque position reçoit un renfort à côté (si la case est libre)."""
+        ids = [self.enemy(t, c, behavior, **kw) for c in cells]
+        for c in cells:
+            added = 0
+            for d in [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1)]:
+                if added >= self.GUARD_EXTRA:
+                    break
+                n = (c[0] + d[0], c[1] + d[1])
+                if self._free(n):
+                    ids.append(self.enemy(t, n, behavior, **kw))
+                    added += 1
+        return ids
 
     def struct(self, t, cell, **kw):
+        kw.setdefault("hp_mul", self.STRUCT_HP)
         return self.ent("structure", cell, type=t, **kw)
 
     def zone(self, cell, role, name, radius=2.5, **kw):
@@ -159,6 +184,81 @@ class Mission:
                 "difficulty": self.difficulty, "interval": self.interval, "objectives": [],
                 "mission": self.mission, "entities": self.entities, "scenario": scenario,
                 "wave_plan": self.wave_plan, "factions": self.factions, "layout": self.map.rows()}
+
+
+# --- Habillage des cartes : décors et reliefs ------------------------------------------------
+WALK = set(".=HTYS")
+DECOS = {
+    "grass": ["plante", "buisson_sec", "rocher_petit", "rocher_petit_2", "rocher_petit_3", "cailloux", "cratere_petit", "rocher"],
+    "sand": ["buisson_sec", "os_creature", "os_creature_2", "rocher_petit_4", "cailloux", "cratere", "cratere_petit_2", "rocher"],
+    "dirt": ["debris_metal", "debris_metal_2", "cratere_petit_3", "barils_2", "caisses_3", "cailloux", "ruine_2", "rocher_petit"],
+    "mars": ["champignon_alien", "champignon_alien_2", "plante_alien", "plante_alien_2", "plante_alien_3", "flaque_acide_3",
+             "os_creature_3", "cristal_essence_3", "cratere"],
+    "metal": ["debris_metal", "debris_metal_2", "plaque_egout", "plaque_egout_2", "lampadaire_2", "barils_3", "caisses", "generateur_2"],
+}
+
+
+def _reachable(mp, starts):
+    seen = set(starts)
+    q = deque(starts)
+    while q:
+        x, y = q.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y + dy)
+            if n not in seen and 0 <= n[0] < mp.w and 0 <= n[1] < mp.h and mp.get(*n) in WALK | set("MEB"):
+                seen.add(n)
+                q.append(n)
+    return seen
+
+
+def dress(m, seed, decos=28, rocks=10, ponds=0):
+    """Ajoute des décors, des amas rocheux et des mares sans jamais couper un passage :
+    chaque bloc est retiré s'il isole un point d'apparition ou un objet de la base."""
+    rng = random.Random(seed)
+    mp = m.map
+    base = [(x, y) for y in range(mp.h) for x in range(mp.w) if mp.get(x, y) == "B"]
+    keep = [tuple(e["cell"]) for e in m.entities if e["kind"] not in ("deco", "structure", "shield")]
+    keep += [(x, y) for y in range(mp.h) for x in range(mp.w) if mp.get(x, y) == "S"]
+    busy = set(tuple(e["cell"]) for e in m.entities)
+
+    def near_important(x, y, r):
+        for (a, b) in base + keep:
+            if abs(a - x) <= r and abs(b - y) <= r:
+                return True
+        return False
+
+    def ok():
+        reach = _reachable(mp, base)
+        return all(k in reach or mp.get(*k) not in WALK for k in keep)
+
+    for kind, count in (("#", rocks), ("~", ponds)):
+        for _ in range(count * 6):
+            if count <= 0:
+                break
+            x, y = rng.randrange(1, mp.w - 2), rng.randrange(1, mp.h - 2)
+            shape = [(0, 0), (1, 0), (0, 1), (1, 1), (2, 0), (0, 2)][: rng.randint(3, 6)]
+            cells = [(x + dx, y + dy) for dx, dy in shape]
+            if any(not (0 < a < mp.w - 1 and 0 < b < mp.h - 1) or mp.get(a, b) != "." or (a, b) in busy
+                   or near_important(a, b, 3) for a, b in cells):
+                continue
+            for a, b in cells:
+                mp.put(a, b, kind)
+            if ok():
+                count -= 1
+            else:
+                for a, b in cells:
+                    mp.put(a, b, ".")
+    names = DECOS.get(m.ground, DECOS["grass"])
+    placed = 0
+    for _ in range(decos * 8):
+        if placed >= decos:
+            break
+        x, y = rng.randrange(1, mp.w - 1), rng.randrange(1, mp.h - 1)
+        if mp.get(x, y) != "." or (x, y) in busy or near_important(x, y, 2):
+            continue
+        m.deco(rng.choice(names), (x, y))
+        busy.add((x, y))
+        placed += 1
 
 
 # --- raccourcis d'actions -------------------------------------------------------------------
@@ -724,6 +824,12 @@ def m10():
     return m
 
 
+# Habillage par mission : décors, amas rocheux, mares (les cartes à rivière n'ont pas de mares).
+DRESS = {1: {"decos": 22, "rocks": 4}, 2: {"decos": 30, "rocks": 6}, 3: {"decos": 30, "rocks": 6},
+         4: {"decos": 28, "rocks": 8}, 5: {"decos": 34, "rocks": 8, "ponds": 3}, 6: {"decos": 34, "rocks": 6},
+         7: {"decos": 26, "rocks": 6}, 8: {"decos": 34, "rocks": 8, "ponds": 3}, 9: {"decos": 30, "rocks": 8},
+         10: {"decos": 34, "rocks": 6}}
+
 MISSIONS = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10]
 
 
@@ -732,6 +838,7 @@ def main():
     levels = []
     for i, build in enumerate(MISSIONS, 1):
         m = build()
+        dress(m, 1000 + i, **DRESS.get(i, {}))
         # Déclencheurs vides (gardés pour la lisibilité dans l'éditeur) : retirés.
         m.triggers = [t for t in m.triggers if t["actions"] or t["else"]]
         d = m.to_dict()

@@ -54,7 +54,13 @@ func setup(g: Node) -> void:
 	m.add_theme_constant_override("margin_right", 8 + int(sm[2]))
 	m.add_theme_constant_override("margin_bottom", 8 + int(sm[3]))
 	add_child(m)
-	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Le HUD est construit dans un espace réduit puis agrandi (réglage « Taille du HUD ») :
+	# tout grossit d'un coup, sans retoucher chaque taille. Les fenêtres (pause, fin, briefing,
+	# tutoriel) ne sont pas concernées.
+	_hud_root = m
+	_apply_scale()
+	get_viewport().size_changed.connect(_apply_scale)
+	Ui.hud_scale_changed.connect(_apply_scale)
 	_column = Ui.vbox(4)
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(_column)
@@ -74,6 +80,7 @@ func setup(g: Node) -> void:
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(gap)
 	_build_bottom_bar()
+	_apply_scale()
 	_build_pause()
 	_fps = Ui.label("", 16, Ui.MUTED)
 	_fps.position = Vector2(12, 0)
@@ -87,9 +94,26 @@ func is_over_ui(p: Vector2) -> bool:
 	if _pause_layer.visible or (_end_layer != null and _end_layer.visible):
 		return true
 	for b in _blocks:
-		if b.is_visible_in_tree() and b.get_global_rect().has_point(p):
+		if b.is_visible_in_tree() and Ui.screen_rect(b).has_point(p):
 			return true
 	return false
+
+
+var _hud_root: Control
+var hud_scale := 1.0
+
+
+func _apply_scale() -> void:
+	hud_scale = Ui.hud_scale()
+	var vp := get_viewport_rect().size
+	_hud_root.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_hud_root.position = Vector2.ZERO
+	_hud_root.scale = Vector2(hud_scale, hud_scale)
+	_hud_root.size = vp / hud_scale
+	if _msg_panel != null:
+		_msg_panel.scale = Vector2(hud_scale, hud_scale)
+	if console != null:
+		console.ui_scale = hud_scale
 
 
 # --- Construction de l'interface --------------------------------------------------------
@@ -594,17 +618,19 @@ func _show_message(speaker: String, text: String, seconds: float) -> void:
 		_msg_speaker = Ui.label("", 11, Ui.CYAN, true)
 		_msg_text = Ui.label("", 14, Ui.TEXT)
 		_msg_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_msg_text.custom_minimum_size.x = 380
+		_msg_text.custom_minimum_size.x = 330
 		v.add_child(_msg_speaker)
 		v.add_child(_msg_text)
 		_msg_panel.add_child(v)
 		add_child(_msg_panel)
+		_msg_panel.scale = Vector2(hud_scale, hud_scale)
 	_msg_speaker.text = speaker.to_upper()
 	_msg_speaker.visible = speaker != ""
 	_msg_text.text = text
 	_msg_panel.reset_size()
-	# En haut au centre, entre les ressources et la base : ne cache ni la carte ni la console.
-	_msg_panel.position = Vector2((size.x - _msg_panel.size.x) * 0.5, 8 + Ui.safe_margins()[1])
+	# En haut à gauche, sous les ressources : ne cache ni la base, ni les objectifs, ni la console.
+	var sm := Ui.safe_margins()
+	_msg_panel.position = Vector2(8 + sm[0], 8 + sm[1] + 44 * hud_scale)
 	_msg_panel.visible = true
 	_msg_time = seconds
 	Sfx.play("click", -4.0)
