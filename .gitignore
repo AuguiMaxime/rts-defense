@@ -3,4 +3,5 @@
 /android/
 *.tmp
 *.keystore
+*.jks
 /build/
