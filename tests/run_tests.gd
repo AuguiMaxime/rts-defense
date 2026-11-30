@@ -329,7 +329,7 @@ func _test_house_and_pop() -> void:
 		_run(world, Balance.WORKER_TRAIN_TIME + 0.1)
 	_check(world.can_train_worker().contains("Population"), "population max bloque la formation")
 	_built(world, "house", Vector2i(2, 2))
-	_check(world.pop_cap == Content.BASE_POP + Content.HOUSE.pop, "un habitat ajoute +3")
+	_check(world.pop_cap == Content.BASE_POP + Content.HOUSE.pop, "un habitat ajoute +10")
 	_check(world.can_train_worker() == "", "on peut de nouveau former")
 
 

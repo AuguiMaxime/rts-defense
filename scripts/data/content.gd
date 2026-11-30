@@ -59,7 +59,7 @@ const TOWERS := {
 const TOWER_ORDER: Array[String] = ["gun", "cannon", "missile", "laser", "flame", "sniper_tower", "tesla", "cryo", "stun"]
 const BUILDING_ORDER: Array[String] = ["house", "barracks", "factory", "forge", "research", "lab"]
 
-const HOUSE := {"name": "Habitat", "desc": "+5 de population max.", "metal": 60, "essence": 0, "hp": 150, "pop": 5, "size": 1, "build": 6.0}
+const HOUSE := {"name": "Habitat", "desc": "+10 de population max.", "metal": 60, "essence": 0, "hp": 150, "pop": 10, "size": 1, "build": 6.0}
 const BASE_POP := 10
 
 ## Bâtiments de production (2x2 cases). produces = unités formées.
