@@ -131,7 +131,11 @@ $exportArgs += @("--export-release", $preset, $out)
 # Le tube (|) oblige PowerShell à ATTENDRE la fin de Godot (sinon, avec l'exe
 # "fenêtré", il rend la main tout de suite) et garde une copie du journal.
 $log = Join-Path $root "build\export.log"
+# Godot écrit ses avertissements sur la sortie d'erreur : avec « Stop », Windows PowerShell
+# les prendrait pour des erreurs fatales et couperait le script en plein export.
+$ErrorActionPreference = "Continue"
 & $exe @exportArgs 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log
+$ErrorActionPreference = "Stop"
 if (-not (Test-Path $out)) {
 	throw "L'export a échoué : lis les erreurs ci-dessus (journal complet : build\export.log) (souvent : SDK Android ou JDK non configurés dans Godot > Éditeur > Paramètres de l'éditeur > Export > Android)."
 }
