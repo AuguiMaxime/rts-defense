@@ -4,7 +4,7 @@ extends HBoxContainer
 
 const CARD_COLS := 5
 const CARD_ROWS := 2
-const CARD_SIZE := Vector2(66, 66)
+const CARD_SIZE := Vector2(52, 52)
 
 var game: Node
 var minimap: Minimap
@@ -32,19 +32,19 @@ var _t := 0.0
 
 func setup(g: Node) -> void:
 	game = g
-	add_theme_constant_override("separation", 10)
+	add_theme_constant_override("separation", 6)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	alignment = BoxContainer.ALIGNMENT_END
 
 	var mm_panel := _panel(Color(Ui.CYAN, 0.4))
 	minimap = Minimap.new()
-	minimap.custom_minimum_size = Vector2(150, 106)
+	minimap.custom_minimum_size = Vector2(120, 84)
 	mm_panel.add_child(minimap)
 	minimap.setup(g)
-	var left := Ui.vbox(6)
+	var left := Ui.vbox(4)
 	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left.size_flags_vertical = Control.SIZE_SHRINK_END
-	var quick := Ui.hbox(6)
+	var quick := Ui.hbox(4)
 	quick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_army_btn = _make_army_button()
 	quick.add_child(_army_btn)
@@ -57,10 +57,10 @@ func setup(g: Node) -> void:
 
 	add_child(Ui.spacer())
 	var info_panel := _panel(Color(Ui.CYAN, 0.4))
-	info_panel.custom_minimum_size = Vector2(250, 0)
-	info_panel.size_flags_vertical = Control.SIZE_FILL # même hauteur que le panneau d'actions
+	info_panel.custom_minimum_size = Vector2(196, 0)
+	info_panel.size_flags_vertical = Control.SIZE_SHRINK_END # collé en bas, hauteur de son contenu
 	info_panel.clip_contents = true
-	_info_box = Ui.vbox(3)
+	_info_box = Ui.vbox(2)
 	info_panel.add_child(_info_box)
 	add_child(info_panel)
 	_info_panel = info_panel
@@ -68,8 +68,8 @@ func setup(g: Node) -> void:
 	var card_panel := _panel(Color(Ui.CYAN, 0.55))
 	_card_grid = GridContainer.new()
 	_card_grid.columns = CARD_COLS
-	_card_grid.add_theme_constant_override("h_separation", 6)
-	_card_grid.add_theme_constant_override("v_separation", 6)
+	_card_grid.add_theme_constant_override("h_separation", 3)
+	_card_grid.add_theme_constant_override("v_separation", 3)
 	for i in CARD_COLS * CARD_ROWS:
 		var b := _make_card_button()
 		var idx := i
@@ -79,7 +79,7 @@ func setup(g: Node) -> void:
 		_card_grid.add_child(b)
 		_card_buttons.append(b)
 	card_panel.add_child(_card_grid)
-	card_panel.size_flags_vertical = Control.SIZE_FILL
+	card_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 	add_child(card_panel)
 	_card_panel = card_panel
 	_build_tip()
@@ -101,7 +101,7 @@ func blocks() -> Array[Control]:
 func _make_army_button() -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(118, 44)
+	b.custom_minimum_size = Vector2(84, 28)
 	var sb := Ui.box(Color(0.12, 0.03, 0.04, 0.92), Ui.RED, 2, 4)
 	b.add_theme_stylebox_override("normal", sb)
 	b.add_theme_stylebox_override("hover", sb)
@@ -115,10 +115,10 @@ func _make_army_button() -> Button:
 	img.texture = Sprites.SOLDIER_GREEN
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.custom_minimum_size = Vector2(30, 30)
+	img.custom_minimum_size = Vector2(20, 20)
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(img)
-	_army_label = Ui.label("ARMÉE 0", 16, Ui.RED, true)
+	_army_label = Ui.label("ARMÉE 0", 12, Ui.RED, true)
 	_army_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(_army_label)
 	b.pressed.connect(func() -> void: game.select_army())
@@ -129,7 +129,7 @@ func _make_army_button() -> Button:
 func _make_idle_button() -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(150, 44)
+	b.custom_minimum_size = Vector2(84, 28)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var sb := Ui.box(Color(0.12, 0.09, 0.02, 0.92), Ui.GOLD, 2, 4)
 	b.add_theme_stylebox_override("normal", sb)
@@ -144,10 +144,10 @@ func _make_idle_button() -> Button:
 	img.texture = Sprites.WORKER
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.custom_minimum_size = Vector2(30, 30)
+	img.custom_minimum_size = Vector2(20, 20)
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(img)
-	_idle_label = Ui.label("0", 16, Ui.GOLD, true)
+	_idle_label = Ui.label("0", 12, Ui.GOLD, true)
 	_idle_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(_idle_label)
 	b.pressed.connect(func() -> void: game.select_idle_worker())
@@ -158,12 +158,13 @@ func _make_idle_button() -> Button:
 func _panel(border: Color) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := Ui.box(Color(0.03, 0.06, 0.11, 0.92), border, 2, 4)
-	sb.content_margin_left = 6
-	sb.content_margin_right = 6
-	sb.content_margin_top = 6
-	sb.content_margin_bottom = 6
-	sb.shadow_color = Color(Ui.CYAN, 0.12)
-	sb.shadow_size = 8
+	sb.content_margin_left = 4
+	sb.content_margin_right = 4
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	sb.shadow_color = Color(Ui.CYAN, 0.10)
+	sb.shadow_size = 4
+	sb.set_border_width_all(1)
 	p.add_theme_stylebox_override("panel", sb)
 	p.size_flags_vertical = Control.SIZE_SHRINK_END
 	return p
@@ -185,27 +186,27 @@ func _make_card_button() -> Button:
 	img.name = "Img"
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.custom_minimum_size = Vector2(0, 32)
+	img.custom_minimum_size = Vector2(0, 26)
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(img)
 	var icon := CurrencyIcon.new()
 	icon.name = "Icon"
-	icon.custom_minimum_size = Vector2(24, 28)
+	icon.custom_minimum_size = Vector2(20, 22)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(icon)
-	var glyph := Ui.label("", 20, Ui.CYAN, true)
+	var glyph := Ui.label("", 16, Ui.CYAN, true)
 	glyph.name = "Glyph"
 	glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	glyph.custom_minimum_size = Vector2(0, 28)
+	glyph.custom_minimum_size = Vector2(0, 22)
 	glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(glyph)
-	var name_l := Ui.label("", 10, Ui.TEXT, true)
+	var name_l := Ui.label("", 8, Ui.TEXT, true)
 	name_l.name = "Name"
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(name_l)
-	var cost := Ui.label("", 11, Ui.METAL, true)
+	var cost := Ui.label("", 9, Ui.METAL, true)
 	cost.name = "Cost"
 	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -227,6 +228,8 @@ func _apply_actions(actions: Array) -> void:
 	_actions = actions
 	for i in _card_buttons.size():
 		var b := _card_buttons[i]
+		# Une seule rangée quand 5 actions suffisent : la console prend moins de place.
+		b.visible = i < CARD_COLS or actions.size() > CARD_COLS
 		var v := b.get_node("V")
 		var img: TextureRect = v.get_node("Img")
 		var icon: CurrencyIcon = v.get_node("Icon")
@@ -438,9 +441,9 @@ func _title_row(text: String, tex: Variant, color := Ui.CYAN) -> void:
 		img.texture = tex
 		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		img.custom_minimum_size = Vector2(26, 26)
+		img.custom_minimum_size = Vector2(20, 20)
 		h.add_child(img)
-	var t := Ui.title(text, 13, color)
+	var t := Ui.title(text, 11, color)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	t.clip_text = true
@@ -449,8 +452,9 @@ func _title_row(text: String, tex: Variant, color := Ui.CYAN) -> void:
 	var x := Button.new()
 	x.text = "✕"
 	x.focus_mode = Control.FOCUS_NONE
-	x.custom_minimum_size = Vector2(36, 28)
-	x.add_theme_font_size_override("font_size", 18)
+	x.custom_minimum_size = Vector2(24, 20)
+	Ui.compact_button(x, Ui.MUTED)
+	x.add_theme_font_size_override("font_size", 12)
 	x.pressed.connect(func() -> void: game.deselect())
 	h.add_child(x)
 	_info_box.add_child(h)
@@ -459,22 +463,22 @@ func _title_row(text: String, tex: Variant, color := Ui.CYAN) -> void:
 func _hp_bar(color := Ui.GREEN) -> void:
 	_info_hp = ProgressBar.new()
 	_info_hp.show_percentage = false
-	_info_hp.custom_minimum_size = Vector2(0, 6)
-	_info_hp.add_theme_stylebox_override("fill", Ui.box(color, color, 0, 3))
+	Ui.thin_bar(_info_hp, 4, color)
 	_info_box.add_child(_info_hp)
 
 
-func _detail(text := "", size := 13) -> void:
+func _detail(text := "", size := 11) -> void:
 	_info_detail = Ui.label(text, size, Ui.MUTED)
 	_info_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_info_box.add_child(_info_detail)
 
 
 func _queue_row(producer_id: int) -> void:
-	var h := Ui.hbox(4)
+	var h := Ui.hbox(3)
 	for i in Producer.MAX_QUEUE:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(34, 34)
+		b.custom_minimum_size = Vector2(26, 26)
+		Ui.compact_button(b)
 		b.focus_mode = Control.FOCUS_NONE
 		var img := TextureRect.new()
 		img.name = "Img"
@@ -495,8 +499,9 @@ func _queue_row(producer_id: int) -> void:
 	# Bouton de ralliement : petit carré au bout de la file
 	_rally_btn = Button.new()
 	_rally_btn.focus_mode = Control.FOCUS_NONE
-	_rally_btn.custom_minimum_size = Vector2(38, 34)
-	_rally_btn.add_theme_font_size_override("font_size", 16)
+	_rally_btn.custom_minimum_size = Vector2(28, 26)
+	Ui.compact_button(_rally_btn)
+	_rally_btn.add_theme_font_size_override("font_size", 12)
 	_rally_btn.tooltip_text = "Placer le point de ralliement"
 	_rally_btn.pressed.connect(func() -> void: game.toggle_rally_mode())
 	var gap := Ui.spacer()
@@ -504,8 +509,7 @@ func _queue_row(producer_id: int) -> void:
 	h.add_child(_rally_btn)
 	_queue_bar = ProgressBar.new()
 	_queue_bar.show_percentage = false
-	_queue_bar.custom_minimum_size = Vector2(0, 6)
-	_queue_bar.add_theme_stylebox_override("fill", Ui.box(Ui.GREEN, Ui.GREEN, 0, 3))
+	Ui.thin_bar(_queue_bar, 4, Ui.GREEN)
 	_info_box.add_child(_queue_bar)
 	# Les bâtiments de recherche ne forment pas d'unités : pas de ralliement.
 	var ps: BuildSite = (game.world as GameWorld).site_by_id(producer_id) if producer_id != GameWorld.BASE_ID else null

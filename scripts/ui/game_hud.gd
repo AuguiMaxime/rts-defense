@@ -49,13 +49,13 @@ func setup(g: Node) -> void:
 	var m := MarginContainer.new()
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sm := Ui.safe_margins()
-	m.add_theme_constant_override("margin_left", 14 + int(sm[0]))
-	m.add_theme_constant_override("margin_top", 14 + int(sm[1]))
-	m.add_theme_constant_override("margin_right", 14 + int(sm[2]))
-	m.add_theme_constant_override("margin_bottom", 14 + int(sm[3]))
+	m.add_theme_constant_override("margin_left", 8 + int(sm[0]))
+	m.add_theme_constant_override("margin_top", 8 + int(sm[1]))
+	m.add_theme_constant_override("margin_right", 8 + int(sm[2]))
+	m.add_theme_constant_override("margin_bottom", 8 + int(sm[3]))
 	add_child(m)
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_column = Ui.vbox(8)
+	_column = Ui.vbox(4)
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(_column)
 	_build_top_bar()
@@ -65,8 +65,8 @@ func setup(g: Node) -> void:
 		_coop_badge = Ui.label("", 18, Ui.MAGENTA, true)
 		_coop_badge.add_theme_constant_override("outline_size", 6)
 		info_row.add_child(_coop_badge)
-	_info = Ui.label("", 20, Ui.MUTED)
-	_info.add_theme_constant_override("outline_size", 6)
+	_info = Ui.label("", 14, Ui.MUTED)
+	_info.add_theme_constant_override("outline_size", 5)
 	info_row.add_child(_info)
 	_column.add_child(info_row)
 	_build_boss_bar()
@@ -95,12 +95,13 @@ func is_over_ui(p: Vector2) -> bool:
 # --- Construction de l'interface --------------------------------------------------------
 
 func _chip(kind: String) -> Label:
-	var h := Ui.hbox(6)
+	var h := Ui.hbox(4)
 	var icon := CurrencyIcon.new()
 	icon.kind = kind
+	icon.custom_minimum_size = Vector2(18, 18)
 	h.add_child(icon)
 	# Pas de largeur réservée : le badge des ouvriers reste collé au nombre et se décale avec lui.
-	var l := Ui.label("0", 24, Ui.TEXT, true)
+	var l := Ui.label("0", 17, Ui.TEXT, true)
 	h.add_child(l)
 	return l
 
@@ -113,10 +114,10 @@ var _essence_workers: Label
 func _worker_badge(chip: HBoxContainer) -> Label:
 	var pill := PanelContainer.new()
 	var sb := Ui.box(Color(1, 1, 1, 0.07), Color(1, 1, 1, 0.12), 1, 10, 0.0)
-	sb.content_margin_left = 5
-	sb.content_margin_right = 7
-	sb.content_margin_top = 2
-	sb.content_margin_bottom = 2
+	sb.content_margin_left = 3
+	sb.content_margin_right = 5
+	sb.content_margin_top = 0
+	sb.content_margin_bottom = 0
 	pill.add_theme_stylebox_override("panel", sb)
 	pill.tooltip_text = "Ouvriers qui récoltent cette ressource"
 	pill.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -124,12 +125,12 @@ func _worker_badge(chip: HBoxContainer) -> Label:
 	var b := Ui.hbox(1)
 	var ic := TextureRect.new()
 	ic.texture = Sprites.WORKER
-	ic.custom_minimum_size = Vector2(22, 22)
+	ic.custom_minimum_size = Vector2(15, 15)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.add_child(ic)
-	var l := Ui.label("0", 17, Ui.MUTED, true)
+	var l := Ui.label("0", 12, Ui.MUTED, true)
 	b.add_child(l)
 	pill.add_child(b)
 	chip.add_child(pill)
@@ -137,14 +138,14 @@ func _worker_badge(chip: HBoxContainer) -> Label:
 
 
 func _build_top_bar() -> void:
-	var row := Ui.hbox(12)
+	var row := Ui.hbox(8)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(row)
 
 	# Ressources
 	var res := Ui.panel()
-	res.add_theme_stylebox_override("panel", Ui.box(Color(Ui.PANEL, 0.88), Color(Ui.CYAN, 0.35), 2, 8, 0.12))
-	var rh := Ui.hbox(22)
+	res.add_theme_stylebox_override("panel", _compact_box(Color(Ui.CYAN, 0.35)))
+	var rh := Ui.hbox(14)
 	_metal = _chip("metal")
 	_essence = _chip("essence")
 	_pop = _chip("pop")
@@ -162,18 +163,19 @@ func _build_top_bar() -> void:
 	row.add_child(Ui.spacer())
 
 	# Colonne de droite : (base + vitesse + pause) puis la vague en dessous
-	var right := Ui.vbox(8)
+	var right := Ui.vbox(4)
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(right)
-	var right_top := Ui.hbox(12)
+	var right_top := Ui.hbox(6)
 	right_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right.add_child(right_top)
 	row = right_top
 
 	# Petit bouton pour masquer / réafficher la base et les vagues
-	_fold_btn = Ui.button("▸", false, Vector2(40, 40))
-	_fold_btn.add_theme_font_size_override("font_size", 18)
+	_fold_btn = Ui.button("▸", false, Vector2(30, 30))
+	_fold_btn.add_theme_font_size_override("font_size", 14)
+	Ui.compact_button(_fold_btn)
 	_fold_btn.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_fold_btn.tooltip_text = "Masquer / afficher la base et les vagues"
 	_fold_btn.pressed.connect(_toggle_fold)
@@ -181,79 +183,97 @@ func _build_top_bar() -> void:
 	_blocks.append(_fold_btn)
 
 	# Base + pause + vitesse
-	var base := Ui.panel(Vector2(210, 0))
+	# Base : icône + barre de PV + nombre, sur une seule ligne.
+	var base := Ui.panel(Vector2(150, 0))
 	_base_panel = base
-	base.add_theme_stylebox_override("panel", Ui.box(Color(Ui.PANEL, 0.88), Color(Ui.CYAN, 0.35), 2, 8, 0.12))
-	var bv := Ui.vbox(6)
-	var bt := Ui.hbox(8)
+	base.add_theme_stylebox_override("panel", _compact_box(Color(Ui.CYAN, 0.35)))
+	base.tooltip_text = "PV de la base"
+	var bv := Ui.hbox(5)
 	var bicon := CurrencyIcon.new()
 	bicon.kind = "base"
-	bt.add_child(bicon)
-	bt.add_child(Ui.title("BASE", 18))
-	_base_label = Ui.label("", 20, Ui.TEXT, true)
-	_base_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_base_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	bt.add_child(_base_label)
-	bv.add_child(bt)
+	bicon.custom_minimum_size = Vector2(18, 18)
+	bv.add_child(bicon)
 	_base_bar = ProgressBar.new()
 	_base_bar.show_percentage = false
-	_base_bar.custom_minimum_size = Vector2(0, 12)
+	Ui.thin_bar(_base_bar, 6, Ui.CYAN)
+	_base_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_base_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bv.add_child(_base_bar)
+	_base_label = Ui.label("", 14, Ui.TEXT, true)
+	_base_label.custom_minimum_size.x = 34
+	_base_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	bv.add_child(_base_label)
 	base.add_child(bv)
 	base.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(base)
 	_blocks.append(base)
 
-	_speed_btn = Ui.button("x1", false, Vector2(68, 68))
+	_speed_btn = Ui.button("x1", false, Vector2(40, 30))
+	_speed_btn.add_theme_font_size_override("font_size", 14)
+	Ui.compact_button(_speed_btn)
 	_speed_btn.pressed.connect(func() -> void:
 		game.toggle_speed()
 		_speed_btn.text = "x%d" % game.speed)
 	_speed_btn.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(_speed_btn)
 	_blocks.append(_speed_btn)
-	var pause := Ui.button("II", true, Vector2(68, 68))
+	var pause := Ui.button("II", false, Vector2(36, 30))
+	Ui.compact_button(pause, Ui.CYAN, true)
+	pause.add_theme_font_size_override("font_size", 14)
 	pause.pressed.connect(open_pause)
 	pause.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(pause)
 	_blocks.append(pause)
 
 	# Vague
+	# Vague : « VAGUE 3/10 · 12 s » + barre fine, le détail en petit dessous.
 	var wave := Ui.panel(Vector2(0, 0))
 	_wave_panel = wave
-	wave.add_theme_stylebox_override("panel", Ui.box(Color(Ui.PANEL, 0.88), Color(Ui.RED, 0.45), 2, 8, 0.12))
-	var wv := Ui.vbox(4)
-	var wt := Ui.hbox(10)
+	wave.add_theme_stylebox_override("panel", _compact_box(Color(Ui.RED, 0.45)))
+	var wv := Ui.vbox(2)
+	var wt := Ui.hbox(6)
 	var wicon := CurrencyIcon.new()
 	wicon.kind = "wave"
+	wicon.custom_minimum_size = Vector2(16, 16)
 	wt.add_child(wicon)
-	_wave_title = Ui.title("VAGUE 0/10", 17)
+	_wave_title = Ui.title("VAGUE 0/10", 13)
 	_wave_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	wt.add_child(_wave_title)
-	_next_btn = Ui.button("▶▶", false, Vector2(56, 32))
-	_next_btn.add_theme_font_size_override("font_size", 16)
+	_next_btn = Ui.button("▶▶", false, Vector2(34, 22))
+	_next_btn.add_theme_font_size_override("font_size", 11)
+	Ui.compact_button(_next_btn, Ui.RED)
 	_next_btn.tooltip_text = "Lancer la vague suivante"
 	_next_btn.pressed.connect(func() -> void: game.issue({"t": "next_wave"}))
 	wt.add_child(_next_btn)
 	wv.add_child(wt)
 	_wave_bar = ProgressBar.new()
 	_wave_bar.show_percentage = false
-	_wave_bar.custom_minimum_size = Vector2(0, 8)
-	_wave_bar.add_theme_stylebox_override("fill", Ui.box(Ui.RED, Ui.RED, 0, 4))
+	Ui.thin_bar(_wave_bar, 4, Ui.RED)
 	wv.add_child(_wave_bar)
-	_wave_detail = Ui.label("", 15, Ui.MUTED)
+	_wave_detail = Ui.label("", 11, Ui.MUTED)
 	wv.add_child(_wave_detail)
 	wave.add_child(wv)
 	wave.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	right.add_child(wave)
 	_obj_panel = Ui.panel(Vector2(0, 0))
-	_obj_panel.add_theme_stylebox_override("panel", Ui.box(Color(Ui.PANEL, 0.85), Color(Ui.GOLD, 0.5), 2, 6, 0.12))
-	_obj_box = Ui.vbox(2)
+	_obj_panel.add_theme_stylebox_override("panel", _compact_box(Color(Ui.GOLD, 0.45)))
+	_obj_box = Ui.vbox(1)
 	_obj_panel.add_child(_obj_box)
 	_obj_panel.visible = false
 	_obj_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right.add_child(_obj_panel)
 	_blocks.append(wave)
 
+
+
+## Fond de panneau compact du HUD (petites marges, bord fin).
+func _compact_box(border: Color, pad := 8) -> StyleBoxFlat:
+	var sb := Ui.box(Color(Ui.PANEL, 0.82), border, 1, 6, 0.0)
+	sb.content_margin_left = pad
+	sb.content_margin_right = pad
+	sb.content_margin_top = maxi(2, pad - 4)
+	sb.content_margin_bottom = maxi(2, pad - 4)
+	return sb
 
 
 func _build_boss_bar() -> void:
@@ -568,13 +588,13 @@ var _alert_time := 0.0
 func _show_message(speaker: String, text: String, seconds: float) -> void:
 	if _msg_panel == null:
 		_msg_panel = Ui.panel()
-		_msg_panel.add_theme_stylebox_override("panel", Ui.box(Color(Ui.PANEL, 0.94), Color(Ui.CYAN, 0.6), 2, 10, 0.2))
+		_msg_panel.add_theme_stylebox_override("panel", _compact_box(Color(Ui.CYAN, 0.6), 10))
 		_msg_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var v := Ui.vbox(4)
-		_msg_speaker = Ui.label("", 16, Ui.CYAN, true)
-		_msg_text = Ui.label("", 20, Ui.TEXT)
+		var v := Ui.vbox(1)
+		_msg_speaker = Ui.label("", 11, Ui.CYAN, true)
+		_msg_text = Ui.label("", 14, Ui.TEXT)
 		_msg_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_msg_text.custom_minimum_size.x = 620
+		_msg_text.custom_minimum_size.x = 380
 		v.add_child(_msg_speaker)
 		v.add_child(_msg_text)
 		_msg_panel.add_child(v)
@@ -583,7 +603,8 @@ func _show_message(speaker: String, text: String, seconds: float) -> void:
 	_msg_speaker.visible = speaker != ""
 	_msg_text.text = text
 	_msg_panel.reset_size()
-	_msg_panel.position = Vector2((size.x - _msg_panel.size.x) * 0.5, size.y - _msg_panel.size.y - 150)
+	# En haut au centre, entre les ressources et la base : ne cache ni la carte ni la console.
+	_msg_panel.position = Vector2((size.x - _msg_panel.size.x) * 0.5, 8 + Ui.safe_margins()[1])
 	_msg_panel.visible = true
 	_msg_time = seconds
 	Sfx.play("click", -4.0)
@@ -638,7 +659,7 @@ func _update_objectives(w: GameWorld) -> void:
 			var list := sc.objectives.filter(func(o: Dictionary) -> bool: return o.def.get("kind", "main") == g[0] and o.state != "hidden")
 			if list.is_empty():
 				continue
-			_obj_box.add_child(Ui.label(g[1], 13, g[2], true))
+			_obj_box.add_child(Ui.label(g[1], 10, g[2], true))
 			for o in list:
 				var txt := str(o.def.name)
 				var col := Ui.TEXT
@@ -652,20 +673,19 @@ func _update_objectives(w: GameWorld) -> void:
 					_:
 						if str(o.text) != "":
 							txt += "  ·  " + str(o.text)
-				var l := Ui.label(txt, 14, col)
+				var l := Ui.label(txt, 12, col)
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				l.custom_minimum_size.x = 300
+				l.custom_minimum_size.x = 220
+				# La description complète reste au survol.
+				if str(o.def.get("desc", "")) != "":
+					l.tooltip_text = str(o.def.desc)
+					l.mouse_filter = Control.MOUSE_FILTER_PASS
 				_obj_box.add_child(l)
-				if o.state == "active" and str(o.def.get("desc", "")) != "":
-					var dl := Ui.label(str(o.def.desc), 12, Ui.MUTED)
-					dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-					dl.custom_minimum_size.x = 300
-					_obj_box.add_child(dl)
 		for t in sc.shown_timers():
 			var left := int(ceilf(float(t[1])))
-			_obj_box.add_child(Ui.label("⏱ %s  %d:%02d" % [t[0], left / 60, left % 60], 15, Ui.GOLD, true))
+			_obj_box.add_child(Ui.label("⏱ %s  %d:%02d" % [t[0], left / 60, left % 60], 12, Ui.GOLD, true))
 	if not bonus.is_empty():
-		_obj_box.add_child(Ui.label("★ OBJECTIFS BONUS", 13, Ui.GOLD, true))
+		_obj_box.add_child(Ui.label("★ OBJECTIFS BONUS", 10, Ui.GOLD, true))
 	for o in bonus:
 		var def: Dictionary = Balance.OBJECTIVES[o.type]
 		var txt: String = def.name
@@ -682,7 +702,7 @@ func _update_objectives(w: GameWorld) -> void:
 			"failed":
 				txt = "✖ " + txt
 				col = Ui.RED
-		_obj_box.add_child(Ui.label(txt, 13, col))
+		_obj_box.add_child(Ui.label(txt, 12, col))
 
 
 ## Annonce des changements d'état des véhicules (bonus, et convois de la mission « Attaque de convois »).
@@ -728,16 +748,16 @@ func _process(delta: float) -> void:
 	if counting:
 		_wave_bar.max_value = maxf(wv.span, 0.1)
 		_wave_bar.value = wv.span - wv.timer
-		_wave_detail.text = "%s dans %d s  ·  %d restants" % ["En pause" if wv.paused else "Prochaine", ceili(wv.timer), wv.left]
+		_wave_detail.text = "%s dans %d s · %d restants" % ["En pause" if wv.paused else "Suivante", ceili(wv.timer), wv.left]
 	else:
 		_wave_bar.max_value = 1
 		_wave_bar.value = 1
-		_wave_detail.text = ("Dernière vague  ·  %d restants" if not wv.has_more_waves() else "Vagues sur événement  ·  %d restants") % wv.left
+		_wave_detail.text = ("Dernière vague · %d restants" if not wv.has_more_waves() else "Sur événement · %d restants") % wv.left
 
 	_base_bar.max_value = w.max_base_hp
 	_base_bar.value = w.base_hp
 	var low := float(w.base_hp) / w.max_base_hp < 0.35
-	_base_bar.add_theme_stylebox_override("fill", Ui.box(Ui.RED if low else Ui.CYAN, Ui.RED if low else Ui.CYAN, 0, 4))
+	(_base_bar.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = Ui.RED if low else Ui.CYAN
 	_base_label.text = str(w.base_hp)
 
 	# Bandeau boss : affiché 3 s à l'apparition, puis la barre de PV suit le boss sur la carte.

@@ -179,6 +179,46 @@ func button(text: String, primary := false, min_size := Vector2(240, 64)) -> But
 	return b
 
 
+## Bouton compact du HUD : petites marges dans tous les états (la taille ne saute pas au survol).
+func compact_button(b: Button, accent: Color = CYAN, filled := false) -> Button:
+	var states := {"normal": 0.0, "hover": 0.12, "pressed": 0.3, "disabled": -0.4}
+	for st: String in states:
+		var k: float = states[st]
+		var bg := Color(accent, 0.9 + k * 0.3) if filled else Color(PANEL, 0.82)
+		if not filled and k > 0.0:
+			bg = Color(accent, k)
+		var sb := box(bg, Color(accent, 0.55 if k >= 0.0 else 0.2), 1, 5)
+		sb.content_margin_left = 4
+		sb.content_margin_right = 4
+		sb.content_margin_top = 2
+		sb.content_margin_bottom = 2
+		b.add_theme_stylebox_override(st, sb)
+	if filled:
+		for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(c, BG)
+	return b
+
+
+## Barre de progression fine : la hauteur demandée est respectée (pas de marges du thème).
+func thin_bar(bar: ProgressBar, h: float, fill: Color) -> ProgressBar:
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(1, 1, 1, 0.08)
+	bg.set_corner_radius_all(int(h / 2.0))
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = fill
+	fg.set_corner_radius_all(int(h / 2.0))
+	for sb: StyleBoxFlat in [bg, fg]:
+		sb.content_margin_left = 0
+		sb.content_margin_right = 0
+		sb.content_margin_top = 0
+		sb.content_margin_bottom = 0
+	bar.add_theme_stylebox_override("background", bg)
+	bar.add_theme_stylebox_override("fill", fg)
+	bar.show_percentage = false
+	bar.custom_minimum_size.y = h
+	return bar
+
+
 func panel(min_size := Vector2.ZERO, glow := false) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.custom_minimum_size = min_size
