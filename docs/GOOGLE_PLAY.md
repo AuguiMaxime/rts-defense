@@ -1,75 +1,86 @@
-# Tester RTS Defense via Google Play (test interne)
+# RTS Defense sur Google Play (test interne) — plan d'installation
 
-Le projet contient deux presets d'export Android :
+Ce plan reprend la méthode qui a fonctionné pour Build-it, avec les pièges rencontrés déjà réglés dans le projet.
 
-- **Android** : APK de debug, pour brancher le téléphone en USB (voir `docs/ANDROID.md`).
-- **Google Play (AAB)** : build Gradle au format AAB, signé avec ta clé d'importation, à envoyer sur la Play Console. Les outils de dev (éditeur, toutes les missions ouvertes) y sont coupés automatiquement grâce à la fonctionnalité `play`.
+## Ce qui est déjà prêt dans le dépôt
 
-Google Play exige que les nouvelles applis et les mises à jour ciblent **Android 16 (API 36)**. Godot 4.7 cible l'API 36 par défaut avec le template Gradle.
+| Piège rencontré sur Build-it | Réglé dans RTS Defense |
+|---|---|
+| Export refusé sans compression de textures ETC2/ASTC | `textures/vram_compression/import_etc2_astc=true` dans `project.godot` |
+| Play exige l'API 36 | Preset **Google Play (AAB)** : Gradle, AAB, `min_sdk 24`, `target_sdk 36` |
+| La Play Console refuse deux envois avec le même numéro de version | `tools/build_android.ps1` augmente `version/code` à chaque build (preset Play uniquement) |
+| Le Godot « fenêtré » rend la main tout de suite à PowerShell, l'export semble ne rien faire | Le script attend la fin de Godot (tube) et écrit le journal dans `build\export.log` |
+| `--install-android-build-template` ne marche qu'avec `--export-release` | Le script installe le modèle Android pendant le premier export |
+| Accents illisibles dans la console | Script en UTF-8 avec BOM + console en UTF-8 |
+| `export_presets.cfg` abîmé par un BOM | Le script le réécrit sans BOM |
+| Mot de passe de la clé dans Git | Clé dans `%USERPROFILE%\.android-keys\`, mots de passe dans `tools\signing.local.ps1` (ignoré par Git) |
+| Plantage au lancement sur le téléphone | Rendu **Compatibility** (OpenGL, le plus compatible) au lieu de Mobile/Vulkan ; tester d'abord en USB (étape 3) pour voir l'erreur exacte |
+| Fichiers non importés absents du paquet | Missions de campagne incluses (`include_filter = maps/campaign/*.json`) ; tests, docs, serveur et outils exclus |
+| Outils de dev visibles par les testeurs | Le preset Play ajoute la fonctionnalité `play` : pas d'éditeur, missions débloquées au fil de la progression |
 
----
+## Étape 1 — Ce qui est déjà fait grâce à Build-it
 
-## Étape 1 — Outils sur le PC (une seule fois)
+Les modèles d'export Godot 4.7, le JDK 17, le SDK Android (API 36, Build-Tools 36) et les chemins dans *Éditeur → Paramètres de l'éditeur → Export → Android* sont réglés **pour tout Godot sur ton PC**. Rien à refaire, à condition d'utiliser la **même version de Godot** (4.7.x) pour les deux jeux.
 
-Si tu as déjà suivi `docs/ANDROID.md`, il ne manque que les deux derniers points.
+## Étape 2 — Créer la clé d'importation de RTS Defense (une fois)
 
-1. **Modèles d'export Godot** : *Éditeur → Gérer les modèles d'export → Télécharger et installer*.
-2. **JDK 17** (Temurin 17) et **Android Studio**. Dans *Éditeur → Paramètres de l'éditeur → Export → Android*, renseigne **Java SDK Path** et **Android SDK Path**.
-3. Dans Android Studio → *SDK Manager*, coche :
-   - l'onglet *SDK Platforms* : **Android 16 (API 36)** ;
-   - l'onglet *SDK Tools* : **Build-Tools 36**, **Platform-Tools** et **Command-line Tools**.
-4. Dans Godot : **Projet → Installer le modèle de build Android**. Ça crée le dossier `android/` dans le projet. Il est ignoré par Git : chaque PC installe le sien.
-
-## Étape 2 — Créer ta clé d'importation (une seule fois)
-
-Ouvre un terminal (PowerShell) dans un dossier **hors du projet**, par exemple `D:\RTS DEFENSE\cles` :
+Chaque appli a sa propre clé. Dans PowerShell, à la racine du projet :
 
 ```
-keytool -genkeypair -v -keystore rts-defense-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+cd "D:\RTS DEFENSE\rts-defense"
+git pull
+.\tools\build_android.ps1 -CreateKeystore
 ```
 
-`keytool` se trouve dans le dossier `bin` du JDK 17, par exemple `C:\Program Files\Eclipse Adoptium\jdk-17...\bin\keytool.exe`. Choisis un mot de passe et réponds aux questions : nom, ville… n'importe quelle valeur raisonnable convient.
+La clé est créée dans `%USERPROFILE%\.android-keys\rts-defense-upload.keystore`, à côté de celle de Build-it. **Sauvegarde-la avec son mot de passe.**
 
-**Sauvegarde ce fichier `.jks` et son mot de passe** à un endroit sûr (clé USB, gestionnaire de mots de passe). Ne le mets jamais dans Git : `.gitignore` bloque déjà les `.jks` et `.keystore`. Si tu le perds, Google peut réinitialiser la clé d'importation, mais c'est une démarche manuelle.
+> Si PowerShell refuse de lancer le script (« l'exécution de scripts est désactivée ») : `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, puis relance.
 
-## Étape 3 — Exporter le fichier AAB
+## Étape 3 — Tester d'abord en USB (5 min, évite un aller-retour Play Console)
 
-1. *Projet → Exporter…* puis sélectionne le preset **Google Play (AAB)**.
-2. Dans la partie *Keystore*, remplis les champs **Release** :
-   - **Release** : le chemin du `.jks` ;
-   - **Release User** : `upload` ;
-   - **Release Password** : ton mot de passe.
+C'est l'étape qui permet de voir pourquoi le jeu plante, au lieu de le découvrir sur le Play Store.
 
-   Godot les garde dans `.godot/export_credentials.cfg`, qui n'est pas versionné.
-3. Vérifie **Version → Code** (`10` pour le premier envoi) et **Version → Nom** (`0.10`).
-4. Clique sur **Exporter le projet**, **décoche « Exporter avec le débogage »**, et enregistre dans `build/rts-defense.aab`. La première build Gradle prend quelques minutes.
+1. Branche le téléphone (débogage USB activé). Dans Godot, clique sur l'icône Android en haut à droite. Le preset **Android** (APK de debug) s'installe et se lance.
+2. Si ça plante, lance dans PowerShell :
+   ```
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" logcat -s godot
+   ```
+   Relance le jeu sur le téléphone et envoie-moi les lignes rouges (`ERROR` / `SCRIPT ERROR`).
 
-> À chaque nouvel envoi sur la Play Console, **augmente Version → Code** (11, 12, 13…). Google refuse deux fois le même code.
+## Étape 4 — Construire l'AAB
 
-## Étape 4 — Play Console
+```
+.\tools\build_android.ps1
+```
 
-1. **Créer l'appli** : *Toutes les applications → Créer une application*.
-   - Nom : `RTS Defense` ;
-   - langue par défaut : Français ;
+- Le script augmente le numéro de version, installe le modèle Android au premier passage, exporte `build\rts-defense-v0.10-11.aab` et ouvre le dossier.
+- Le premier export Gradle prend plusieurs minutes. Ne ferme pas la fenêtre.
+- Si Godot n'est pas trouvé : `.\tools\build_android.ps1 -Godot "C:\chemin\Godot_v4.7.2-stable_win64_console.exe"`. Le script accepte aussi le dossier de Godot.
+- En cas d'échec, tout le journal est dans `build\export.log`.
+
+## Étape 5 — Play Console
+
+1. **Créer l'application** : *Toutes les applications → Créer une application*.
+   - Nom : RTS Defense ;
+   - langue : Français ;
    - type : **Jeu** ;
    - prix : **Gratuit** ;
    - coche les déclarations.
-2. **Testeurs** : *Tester et publier → Tests → Test interne → onglet Testeurs → Créer une liste de diffusion*. Ajoute ton adresse Gmail, celle du compte Google de ton téléphone, plus celles des autres testeurs (100 maximum). Enregistre et coche la liste.
-3. **Release** : onglet *Versions → Créer une version*.
-   - Première fois : accepte **la signature d'application par Google Play**. Google garde la clé de signature finale, toi tu gardes la clé d'importation.
-   - Importe `build/rts-defense.aab`.
-   - Nom de version : `0.10`. Notes de version : quelques lignes sur ce qu'il faut tester.
-   - *Suivant* → *Enregistrer et publier*, ou *Lancer le déploiement auprès des testeurs internes*.
-4. **Installer sur le téléphone** : dans l'onglet *Testeurs*, copie le **lien d'inscription** (« Rejoindre sur le Web »). Ouvre-le sur le téléphone avec un compte de la liste, accepte de devenir testeur, puis installe depuis le Play Store. La toute première fois, l'appli peut mettre quelques heures à apparaître ; les mises à jour suivantes arrivent en quelques minutes.
 
-Le test interne peut démarrer avant d'avoir rempli toute la fiche du Play Store. Le tableau de bord listera les autres tâches (fiche, classification du contenu, sécurité des données, politique de confidentialité…). Elles ne sont obligatoires que pour les tests fermés ou ouverts et la production.
+   C'est une nouvelle appli, distincte de Build-it : le nom de paquet est `com.auguimaxime.rtsdefense`.
+2. **Testeurs** : *Tester et publier → Tests → Test interne → Testeurs*. Ta liste d'adresses de Build-it est réutilisable : coche-la simplement.
+3. **Version** : *Créer une version* → accepte **la signature d'application par Google Play** → importe l'AAB → *Suivant* → *Enregistrer* → *Lancer le déploiement*.
+4. **Sur le téléphone** : ouvre le lien d'inscription de l'onglet *Testeurs* avec ton compte Google, accepte, puis installe depuis le Play Store. La toute première fois, l'appli peut mettre quelques heures à apparaître.
 
-## Bon à savoir
+## Mises à jour suivantes
 
-- **Compte développeur personnel créé après novembre 2023** : avant de pouvoir publier en production, Google demande un **test fermé avec au moins 12 testeurs pendant 14 jours**. Le test interne ne compte pas pour ça, mais il reste le plus rapide pour tester soi-même.
-- **Outils de dev** : la build Play n'a pas le bouton « ÉDITEUR », et les missions s'ouvrent au fil de la progression. Pour les garder dans un test, retire `play` dans *Fonctionnalités personnalisées* du preset.
-- **Coop en ligne** : elle a besoin du serveur relais déployé (`render.yaml`). La coop en Wi-Fi local fonctionne sans lui.
-- **En cas d'erreur à l'export** :
-  - « Android build template not installed » : refais l'étape 1.4 ;
-  - « SDK path » : vérifie les chemins dans les paramètres de l'éditeur ;
-  - erreur Gradle qui parle de `compileSdk 36` : installe *Android 16 (API 36)* dans le SDK Manager.
+`git pull`, puis `.\tools\build_android.ps1`, puis *Test interne → Créer une version* et importer le nouvel AAB. Les testeurs reçoivent la mise à jour par le Play Store en quelques minutes.
+
+## Erreurs possibles et solutions
+
+- **« Pas de clé de signature »** : fais l'étape 2.
+- **« SDK path » / « Java SDK »** : les paramètres de l'éditeur ne sont pas réglés pour cette version de Godot (une autre 4.7.x a ses propres paramètres) : refais *Éditeur → Paramètres → Export → Android*.
+- **Erreur Gradle `compileSdk 36`** : dans Android Studio → SDK Manager, installe *Android 16 (API 36)* et *Build-Tools 36*.
+- **La Play Console refuse le code de version** : relance le script (il augmente le numéro).
+- **« Version signed with the wrong key »** : tu as importé un AAB signé avec la clé de Build-it, ou une nouvelle clé. Garde toujours `rts-defense-upload.keystore` pour ce jeu.
+- **Coop en ligne** : elle a besoin du serveur relais déployé (`render.yaml`). La coop en Wi-Fi local marche sans lui.
