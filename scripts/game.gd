@@ -917,6 +917,8 @@ func _exit_tree() -> void:
 	# Retour à l'éditeur : il affiche le rapport du test.
 	if Ui.testing and level != null and level.id == 0 and world != null and not coop:
 		Ui.test_report = world.test_report()
+	if world != null:
+		world.dispose()
 
 
 func _notification(what: int) -> void:

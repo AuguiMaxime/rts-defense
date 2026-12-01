@@ -114,6 +114,12 @@ func _apply_scale() -> void:
 		_msg_panel.scale = Vector2(hud_scale, hud_scale)
 	if console != null:
 		console.ui_scale = hud_scale
+	for o in _scaled_layers:
+		if is_instance_valid(o):
+			Ui.scale_layer(o, Ui.menu_scale())
+
+
+var _scaled_layers: Array[Control] = []
 
 
 # --- Construction de l'interface --------------------------------------------------------
@@ -523,8 +529,9 @@ var _folded := false
 ## Écran de briefing au début d'une mission (met le jeu en pause jusqu'à « COMMENCER »).
 func show_briefing(title: String, kind: String, text: String, objective: String) -> void:
 	var layer := Control.new()
-	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(layer)
+	Ui.scale_layer(layer, Ui.menu_scale())
+	_scaled_layers.append(layer)
 	var dim := ColorRect.new()
 	dim.color = Color(Ui.BG, 0.82)
 	layer.add_child(dim)

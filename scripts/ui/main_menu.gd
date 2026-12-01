@@ -23,7 +23,7 @@ func _ready() -> void:
 	left.alignment = BoxContainer.ALIGNMENT_CENTER
 	body.add_child(left)
 
-	var tag := Ui.label("// SECTEUR 7 — DÉFENSE AUTONOME", 20, Ui.CYAN, true)
+	var tag := Ui.label("// AVANT-POSTE KHARON — ALERTE ROUGE", 20, Ui.CYAN, true)
 	left.add_child(tag)
 	var t1 := Ui.title("RTS", 76, Ui.TEXT)
 	var t2 := Ui.title("DEFENSE", 76, Ui.CYAN)

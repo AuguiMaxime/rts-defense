@@ -110,7 +110,7 @@ func _host_panel(tab: String) -> PanelContainer:
 		var b := Ui.button("CRÉER UN SALON" if tab == "online" else "CRÉER UNE PARTIE", true, Vector2(0, 62))
 		b.pressed.connect(func() -> void: _host(tab))
 		v.add_child(b)
-	v.add_child(Ui.label("Secteur à jouer :", 20))
+	v.add_child(Ui.label("Mission à jouer :", 20))
 	_maps_box = Ui.hbox(8)
 	v.add_child(_maps_box)
 	_build_maps()
@@ -251,5 +251,5 @@ func _on_partner_joined() -> void:
 	if Net.is_host:
 		Sfx.play("built", -4.0)
 		_status.add_theme_color_override("font_color", Ui.GREEN)
-		_status.text = "Ton ami est connecté ! Choisis le secteur et lance."
+		_status.text = "Ton ami est connecté ! Choisis la mission et lance."
 		_update_start()

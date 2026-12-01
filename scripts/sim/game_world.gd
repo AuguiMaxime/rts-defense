@@ -1468,6 +1468,31 @@ func _enemy_attack(e: Enemy) -> void:
 	_emit({"type": "hit", "from": e.pos, "to": to, "ranged": e.attack_range > 1.5})
 
 
+## Fin de partie : casse toutes les références croisées (unités ↔ ennemis, scénario ↔ monde…)
+## pour que le monde soit libéré. Sans ça, chaque partie jouée restait en mémoire.
+func dispose() -> void:
+	for e in enemies:
+		e.target_ref = null
+	for u in units:
+		u.target = null
+	for s in sites:
+		s.target = null
+		s.beam_target = null
+		s.producer = null
+	for wk in workers:
+		wk.target_site = null
+	enemies.clear()
+	units.clear()
+	sites.clear()
+	workers.clear()
+	hq_site = null
+	if mission != null:
+		mission.vip = null
+	if scenario != null:
+		scenario.w = null
+	scenario = null
+
+
 func _remove_dead() -> void:
 	for e in enemies:
 		if e.hp <= 0:
@@ -1476,14 +1501,19 @@ func _remove_dead() -> void:
 					for c in _structure_cells(x):
 						pathfinder.set_solid(c, false)
 					_flow_dirty = true
+			for x in enemies:
+				if x.hp <= 0:
+					x.target_ref = null # casse les références croisées (sinon fuite mémoire)
 			enemies = enemies.filter(func(x: Enemy) -> bool: return x.hp > 0)
 			break
 	for w in workers.filter(func(x: Worker) -> bool: return x.hp <= 0):
 		w.alive = false
+		w.target_site = null
 		workers.erase(w)
 		_emit({"type": "death", "pos": w.pos, "big": false})
 	for u in units.filter(func(x: Unit) -> bool: return x.hp <= 0):
 		u.alive = false
+		u.target = null
 		units.erase(u)
 		_emit({"type": "death", "pos": u.pos, "big": u.type == "tank"})
 	for s in sites.filter(func(x: BuildSite) -> bool: return x.hp <= 0):
@@ -1493,6 +1523,8 @@ func _remove_dead() -> void:
 
 func _remove_site(s: BuildSite) -> void:
 	s.alive = false
+	s.target = null
+	s.beam_target = null
 	sites.erase(s)
 	if s.built and s.kind == "house":
 		pop_cap -= Content.HOUSE.pop

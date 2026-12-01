@@ -71,9 +71,33 @@ func _ready() -> void:
 	_fade.modulate.a = 0.0
 	layer.add_child(_fade)
 	_toast_layer = layer
+	hud_scale_changed.connect(_apply_menu_scale)
+	get_tree().scene_changed.connect(_apply_menu_scale)
+	_apply_menu_scale.call_deferred()
 
 
 # --- Navigation -------------------------------------------------------------------
+
+## Bouton « retour » d'Android : en partie, ouvre ou ferme la pause ; dans un menu, revient au
+## menu principal ; au menu principal, quitte. (Par défaut, Godot quittait l'appli d'un coup.)
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	var sc := get_tree().current_scene
+	if sc == null or _fade.mouse_filter == Control.MOUSE_FILTER_STOP:
+		return
+	if sc.scene_file_path == SCREENS.game:
+		if sc.get("_ended"):
+			goto("levels")
+		elif sc.hud._pause_layer.visible:
+			sc.hud.close_pause()
+		else:
+			sc.hud.open_pause()
+	elif sc.scene_file_path == SCREENS.menu:
+		get_tree().quit()
+	elif sc.scene_file_path != SCREENS.editor:
+		goto("menu")
+
 
 func goto(screen: String) -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -136,6 +160,31 @@ func hud_scale() -> float:
 	if k == "auto":
 		k = "l" if OS.has_feature("mobile") else "s"
 	return {"s": 1.0, "m": 1.25, "l": 1.5, "xl": 1.75}.get(k, 1.0)
+
+
+## Agrandissement des menus et du briefing : la moitié de celui du HUD, leurs textes étant déjà
+## plus gros. (Pause et fin de partie remplissent déjà l'écran : pas agrandies.)
+func menu_scale() -> float:
+	return 1.0 + (hud_scale() - 1.0) * 0.5
+
+
+## Écrans de menu : toute l'interface est agrandie via la fenêtre (pas en partie ni dans l'éditeur,
+## où la carte ne doit pas être zoomée).
+func _apply_menu_scale() -> void:
+	var sc := get_tree().current_scene
+	if sc == null:
+		return
+	# Le menu principal remplit déjà l'écran en hauteur : il garde sa taille.
+	var fixed := sc.scene_file_path in [SCREENS.game, SCREENS.editor, SCREENS.menu]
+	get_tree().root.content_scale_factor = 1.0 if fixed else menu_scale()
+
+
+## Agrandit un calque plein écran (fenêtre de pause, de fin…) en gardant son ancrage.
+func scale_layer(c: Control, s: float) -> void:
+	c.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	c.position = Vector2.ZERO
+	c.scale = Vector2(s, s)
+	c.size = c.get_viewport_rect().size / s
 
 
 ## Rectangle d'un contrôle à l'écran, agrandissement des parents compris.

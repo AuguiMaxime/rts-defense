@@ -51,7 +51,7 @@ func _level_card(l: Dictionary) -> PanelContainer:
 	card.add_child(v)
 
 	var top := Ui.hbox(8)
-	top.add_child(Ui.label("SECTEUR %02d" % l.id, 18, Ui.CYAN, true))
+	top.add_child(Ui.label("MISSION %02d" % l.id, 18, Ui.CYAN, true))
 	top.add_child(Ui.spacer())
 	var mtype := str(map.mission.get("type", "waves"))
 	top.add_child(Ui.label(str(Mission.TYPE_NAMES.get(mtype, "Défense")).to_upper(), 18, Ui.GOLD, true))
@@ -106,7 +106,7 @@ func _level_card(l: Dictionary) -> PanelContainer:
 		var lock := Ui.button("VERROUILLÉ", false, Vector2(0, 62))
 		lock.disabled = true
 		v.add_child(lock)
-		v.add_child(Ui.label("Termine le secteur %02d pour débloquer" % (l.id - 1), 18, Ui.MUTED))
+		v.add_child(Ui.label("Termine la mission %02d pour la débloquer" % (l.id - 1), 18, Ui.MUTED))
 	return card
 
 

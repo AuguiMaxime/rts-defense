@@ -32,18 +32,33 @@ func defaults() -> Dictionary:
 
 func load_data() -> void:
 	data = defaults()
-	if not FileAccess.file_exists(PATH):
-		return
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-	if parsed is Dictionary:
-		for k in parsed:
-			data[k] = parsed[k]
+	# Sauvegarde principale, sinon la copie de secours (appli tuée pendant une écriture).
+	for path in [PATH, PATH + ".bak"]:
+		if not FileAccess.file_exists(path):
+			continue
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if parsed is Dictionary:
+			for k in parsed:
+				data[k] = parsed[k]
+			# Réglages ajoutés depuis l'ancienne sauvegarde : valeurs par défaut.
+			var st: Dictionary = defaults().settings
+			st.merge(data.get("settings", {}), true)
+			data.settings = st
+			return
 
 
+## Écriture sûre : fichier temporaire puis renommage, l'ancienne version gardée en secours.
+## Une coupure (batterie, appli tuée) ne peut plus effacer la progression.
 func save_data() -> void:
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data, "\t"))
+	var tmp := PATH + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify(data, "\t"))
+	f.close()
+	if FileAccess.file_exists(PATH):
+		DirAccess.rename_absolute(PATH, PATH + ".bak")
+	DirAccess.rename_absolute(tmp, PATH)
 	changed.emit()
 
 
