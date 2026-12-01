@@ -499,14 +499,14 @@ func _order_selection(p: Vector2, c: Vector2i, site: BuildSite, on_base: bool) -
 	if site != null:
 		if not site.built:
 			issue({"t": "build", "w": wids, "s": site.id})
-		elif site.hp < site.max_hp:
+		elif Balance.REPAIR_ENABLED and site.hp < site.max_hp:
 			issue({"t": "repair", "w": wids, "s": site.id})
 			hud.flash("Réparation en cours", Ui.GREEN)
 		else:
 			focus_site(site) # rien à faire dessus : on passe à la sélection du bâtiment
 		return
 	if on_base:
-		if world.base_hp < world.max_base_hp:
+		if Balance.REPAIR_ENABLED and world.base_hp < world.max_base_hp:
 			issue({"t": "repair_base", "w": wids})
 			hud.flash("Réparation de la base", Ui.GREEN)
 		else:
@@ -661,7 +661,7 @@ func card_actions() -> Array:
 				elif s.is_tower():
 					out.append({"id": "upgrade", "icon": "#★", "label": "NIVEAU", "cost": "MAX", "cost_color": Ui.GOLD,
 							"call": func() -> void: hud.flash("Tourelle déjà au niveau maximum", Ui.GOLD)})
-				if sel_sites.any(func(x: BuildSite) -> bool: return x.hp < x.max_hp):
+				if Balance.REPAIR_ENABLED and sel_sites.any(func(x: BuildSite) -> bool: return x.hp < x.max_hp):
 					out.append({"id": "repair", "icon": Sprites.SITE, "label": "RÉPARER", "call": repair_focused})
 				if s.kind == "hq":
 					return out.slice(0, Console.CARD_COLS * Console.CARD_ROWS)
@@ -681,12 +681,13 @@ func card_actions() -> Array:
 					out.append({"id": "buildings", "icon": "pop", "label": "BÂTIMENTS", "cost": "%d" % Content.BUILDING_ORDER.size(),
 							"cost_color": Ui.CYAN, "call": func() -> void: build_menu = "buildings"})
 					var all_auto := selected.all(func(x: Worker) -> bool: return x.auto_repair)
-					out.append({"id": "auto_repair", "icon": Sprites.SITE, "label": "AUTO-RÉPAR.",
-							"cost": "ACTIVE" if all_auto else "INACTIVE", "cost_color": Ui.GREEN if all_auto else Ui.MUTED,
-							"active": all_auto,
-							"call": func() -> void:
-								issue({"t": "auto_repair", "w": Commands.ids(selected), "on": not all_auto})
-								hud.flash("Réparation automatique %s" % ("désactivée" if all_auto else "activée"), Ui.GREEN)})
+					if Balance.REPAIR_ENABLED:
+						out.append({"id": "auto_repair", "icon": Sprites.SITE, "label": "AUTO-RÉPAR.",
+								"cost": "ACTIVE" if all_auto else "INACTIVE", "cost_color": Ui.GREEN if all_auto else Ui.MUTED,
+								"active": all_auto,
+								"call": func() -> void:
+									issue({"t": "auto_repair", "w": Commands.ids(selected), "on": not all_auto})
+									hud.flash("Réparation automatique %s" % ("désactivée" if all_auto else "activée"), Ui.GREEN)})
 				else:
 					out.append({"id": "back", "icon": "#‹", "label": "RETOUR",
 							"call": func() -> void:

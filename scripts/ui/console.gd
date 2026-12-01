@@ -616,7 +616,7 @@ func _update_info() -> void:
 				_info_hp.max_value = Balance.WORKER_HP
 				_info_hp.value = x.hp
 				var job: String = {Worker.Job.HARVEST: "récolte", Worker.Job.BUILD: "construit", Worker.Job.REPAIR: "répare"}.get(x.job, "en attente")
-				_info_detail.text = "%d/%d PV  ·  %s%s" % [x.hp, Balance.WORKER_HP, job, "  ·  réparation auto" if x.auto_repair else ""]
+				_info_detail.text = "%d/%d PV  ·  %s%s" % [x.hp, Balance.WORKER_HP, job, "  ·  réparation auto" if x.auto_repair and Balance.REPAIR_ENABLED else ""]
 			else:
 				var u: Unit = us[0]
 				var st := u.stats()
@@ -626,7 +626,7 @@ func _update_info() -> void:
 				_info_detail.text = "%d/%d PV  ·  %d dégâts  ·  portée %.1f  ·  armure %d  ·  %s" % [u.hp, u.max_hp, st.damage, st.range, st.armor, targets]
 		else:
 			var auto := ws.filter(func(x: Worker) -> bool: return x.auto_repair).size()
-			_info_detail.text = "Réparation auto : %d/%d ouvriers" % [auto, ws.size()] if not ws.is_empty() else "Touche un ennemi pour l'attaquer, le sol pour te déplacer"
+			_info_detail.text = "Réparation auto : %d/%d ouvriers" % [auto, ws.size()] if not ws.is_empty() and Balance.REPAIR_ENABLED else "Touche un ennemi pour l'attaquer, le sol pour te déplacer"
 
 
 func _rally_text(p: Producer) -> String:

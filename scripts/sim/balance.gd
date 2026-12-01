@@ -76,6 +76,7 @@ const OBJECTIVES := {
 ## Ennemis considérés comme boss (barre de PV, bandeau, étourdissement réduit…).
 const BOSSES: Array[String] = ["boss", "mothership"]
 
+const REPAIR_ENABLED := false # la base et les bâtiments ne se réparent plus : chaque dégât compte
 const REPAIR_RATE := 12.0 # PV rendus par seconde et par ouvrier
 const HOUSE_BUILD_WORK := 6.0
 const AUTO_REPAIR_RADIUS := 8.0 # cases autour de l'ouvrier

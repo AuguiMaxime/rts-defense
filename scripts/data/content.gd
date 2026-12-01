@@ -122,7 +122,7 @@ const BASE_PRODUCES: Array[String] = ["worker", "soldier"]
 ## targets : "ground", "air", "both" ("none" = ne combat pas) ; splash = rayon de zone en cases.
 ## ability : pouvoir activable (id dans ABILITIES) ; passive : effet permanent.
 const UNITS := {
-	"worker": {"name": "Ouvrier", "desc": "Récolte, construit et répare.", "metal": 50, "essence": 0, "time": 4.0, "pop": 1},
+	"worker": {"name": "Ouvrier", "desc": "Récolte et construit.", "metal": 50, "essence": 0, "time": 4.0, "pop": 1},
 	"soldier": {
 		"name": "Soldat", "desc": "Infanterie polyvalente, sol et air.", "metal": 50, "essence": 0, "time": 5.0, "pop": 1,
 		"hp": 60, "speed": 2.2, "damage": 7, "range": 3.5, "delay": 0.6, "armor": 0, "targets": "both", "splash": 0.0,

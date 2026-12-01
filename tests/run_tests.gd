@@ -33,7 +33,6 @@ func _init() -> void:
 	_test_rally()
 	_test_units_combat()
 	_test_buildings_2x2()
-	_test_auto_repair()
 	_test_map_data()
 	_test_idle_assist()
 	_test_abilities()
@@ -339,10 +338,14 @@ func _test_repair() -> void:
 	world.waves.timer = 9999
 	var s := _built(world, "gun", Vector2i(6, 1))
 	s.hp = 50
+	world.base_hp = 500
 	world.command_repair([world.workers[0]], s)
+	world.command_repair_base([world.workers[1]])
+	world.set_auto_repair([world.workers[2]], true)
 	_run(world, 20.0)
-	_check(s.hp == s.max_hp, "l'ouvrier répare la tourelle jusqu'au max")
-	_check(world.workers[0].state == Worker.State.IDLE, "puis il s'arrête")
+	_check(s.hp == 50, "réparation désactivée : la tourelle garde ses dégâts")
+	_check(world.base_hp == 500, "réparation désactivée : la base garde ses dégâts")
+	_check(world.workers.all(func(x: Worker) -> bool: return x.job != Worker.Job.REPAIR), "aucun ouvrier ne part réparer")
 
 
 func _test_orbital() -> void:
@@ -522,23 +525,6 @@ func _test_buildings_2x2() -> void:
 	_check(world.pathfinder.is_free(Vector2i(2, 2)), "vendue : ses 4 cases se libèrent")
 
 
-func _test_auto_repair() -> void:
-	print("Réparation automatique")
-	var world := GameWorld.new(MapLoader.from_layout(TEST_MAP))
-	world.waves.timer = 9999
-	var s := _built(world, "gun", Vector2i(6, 1))
-	s.hp = 40
-	var w := world.workers[0]
-	world.command_harvest([w], Vector2i(1, 5))
-	world.set_auto_repair([w], true)
-	_run(world, 25.0)
-	_check(s.hp == s.max_hp, "l'ouvrier en réparation auto répare la tourelle abîmée")
-	_check(w.job == Worker.Job.HARVEST, "puis il retourne récolter")
-	world.base_hp = 500
-	_run(world, 60.0)
-	_check(world.base_hp > 900, "il répare aussi la base (%d PV)" % world.base_hp)
-
-
 func _test_map_data() -> void:
 	print("Cartes de l'éditeur")
 	for l in Content.LEVELS:
@@ -576,10 +562,10 @@ func _test_idle_assist() -> void:
 	_check(site.built, "les inactifs construisent seuls le chantier en attente")
 	site.hp = 30
 	_run(world, 20.0)
-	_check(site.hp == site.max_hp, "puis réparent seuls le bâtiment endommagé")
+	_check(site.hp == 30, "mais ne réparent pas le bâtiment endommagé")
 	world.base_hp = 700
 	_run(world, 30.0)
-	_check(world.base_hp > 700, "et la base aussi")
+	_check(world.base_hp == 700, "ni la base")
 	world.command_harvest(world.workers, Vector2i(1, 5))
 	_run(world, 2.0)
 	_check(world.idle_workers().is_empty(), "un ouvrier qui récolte n'est pas inactif")

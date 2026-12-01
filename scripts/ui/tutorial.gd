@@ -15,7 +15,7 @@ const STEPS := [
 	{"title": "RÉCOLTE DU MÉTAL", "text": "Touche un gisement bleu : tes ouvriers font les allers-retours tout seuls."},
 	{"title": "CONSTRUIS UNE DÉFENSE", "text": "Avec un ouvrier sélectionné, touche MITRAILLEUSE en bas à droite, puis une case libre entre la base et les ennemis."},
 	{"title": "FORME DES UNITÉS", "text": "Touche la base, puis OUVRIER ou SOLDAT. Touche ensuite un minerai : les nouveaux ouvriers iront y récolter tout seuls."},
-	{"title": "PRÊT AU COMBAT", "text": "Les ennemis sortent des cercles rouges. Construis une caserne ou une usine pour une armée, et touche un bâtiment pour l'améliorer, le réparer ou le vendre."},
+	{"title": "PRÊT AU COMBAT", "text": "Les ennemis sortent des cercles rouges. Construis une caserne ou une usine pour une armée, et touche un bâtiment pour l'améliorer ou le vendre. Attention : rien ne se répare, chaque dégât compte !"},
 ]
 
 

@@ -1678,7 +1678,7 @@ func _auto_repair_scan() -> void:
 		if w.job == Worker.Job.BUILD or w.job == Worker.Job.REPAIR:
 			continue
 		var idle := is_idle(w)
-		if not idle and not w.auto_repair:
+		if not idle and not (w.auto_repair and Balance.REPAIR_ENABLED):
 			continue
 		# Un ouvrier inactif termine d'abord les chantiers en attente.
 		if idle:
@@ -1693,6 +1693,8 @@ func _auto_repair_scan() -> void:
 			if site != null:
 				command_build([w], site)
 				continue
+		if not Balance.REPAIR_ENABLED:
+			continue
 		var radius := Balance.IDLE_ASSIST_RADIUS if idle else Balance.AUTO_REPAIR_RADIUS
 		var best: BuildSite = null
 		var best_d := radius
@@ -1765,6 +1767,8 @@ func command_build(ws: Array, site: BuildSite) -> void:
 
 
 func command_repair(ws: Array, site: BuildSite) -> void:
+	if not Balance.REPAIR_ENABLED:
+		return
 	for w: Worker in ws:
 		if w == null:
 			continue
@@ -1775,6 +1779,8 @@ func command_repair(ws: Array, site: BuildSite) -> void:
 
 
 func command_repair_base(ws: Array) -> void:
+	if not Balance.REPAIR_ENABLED:
+		return
 	for w: Worker in ws:
 		if w == null:
 			continue

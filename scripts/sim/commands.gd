@@ -55,6 +55,8 @@ static func apply(world: GameWorld, cmd: Dictionary, by := "p1") -> String:
 				return "Bâtiment introuvable"
 			world.command_repair(ws, site)
 		"repair_auto":
+			if not Balance.REPAIR_ENABLED:
+				return "Les bâtiments ne se réparent pas"
 			if site == null:
 				return "Bâtiment introuvable"
 			var n := 0
