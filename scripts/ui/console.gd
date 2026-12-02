@@ -125,7 +125,7 @@ func _make_army_button() -> Button:
 	return b
 
 
-## Bouton « ouvriers inactifs » (au-dessus de la minimap) : touche = suivant, double touche = tous.
+## Bouton « ouvriers inactifs » (au-dessus de la minimap) : sélectionne tous les inactifs.
 func _make_idle_button() -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
@@ -151,7 +151,7 @@ func _make_idle_button() -> Button:
 	_idle_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(_idle_label)
 	b.pressed.connect(func() -> void: game.select_idle_worker())
-	b.tooltip_text = "Ouvriers inactifs (double touche : tous)"
+	b.tooltip_text = "Sélectionne tous les ouvriers inactifs"
 	return b
 
 

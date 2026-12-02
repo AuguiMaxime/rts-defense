@@ -81,8 +81,10 @@ func _play(w: GameWorld, secs: float) -> String:
 				var free := w.workers.filter(func(x: Worker) -> bool: return x.job != Worker.Job.BUILD)
 				w.command_build(free.slice(0, 2), s)
 				built += 1
-		elif w.metal > 220 and w.can_queue(GameWorld.BASE_ID, "soldier") == "":
-			w.queue_unit(GameWorld.BASE_ID, "soldier")
+		else:
+			for s in w.sites:
+				if s.built and s.kind == "barracks" and w.metal > 220 and w.can_queue(s.id, "soldier") == "":
+					w.queue_unit(s.id, "soldier")
 	var st: String = {GameWorld.State.WON: "GAGNÉ", GameWorld.State.LOST: "PERDU"}.get(w.state, "en cours")
 	return "%s à %d s · base %d/%d · vague %d · %d tourelles · %d soldats · %d ennemis" % [
 			st, int(w.time), w.base_hp, w.max_base_hp, w.waves.wave, built, w.units.size(), w.enemies.size()]

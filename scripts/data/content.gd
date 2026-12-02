@@ -76,9 +76,9 @@ const PRODUCTION := {
 		"produces": ["buggy", "tank", "aa_mech", "heavy_tank"],
 	},
 	"hq": {
-		"name": "Base du joueur 2", "desc": "Deuxième base (coop) : forme ouvriers et soldats, reçoit les ressources.",
+		"name": "Base du joueur 2", "desc": "Deuxième base (coop) : forme des ouvriers, reçoit les ressources.",
 		"metal": 0, "essence": 0, "hp": 1000, "size": 3, "build": 1.0,
-		"produces": ["worker", "soldier"],
+		"produces": ["worker"],
 	},
 	"forge": {
 		"name": "Forge", "desc": "Recherche des améliorations pour l'infanterie de la caserne.",
@@ -116,7 +116,7 @@ const RESEARCH_TIME: Array[float] = [25.0, 35.0, 45.0]
 const BUILD_ORDER: Array[String] = TOWER_ORDER + BUILDING_ORDER
 
 ## Ce que forme la base.
-const BASE_PRODUCES: Array[String] = ["worker", "soldier"]
+const BASE_PRODUCES: Array[String] = ["worker"] # les soldats sortent uniquement de la caserne
 
 ## Unités du joueur. time = secondes de formation ; pop = place occupée ;
 ## targets : "ground", "air", "both" ("none" = ne combat pas) ; splash = rayon de zone en cases.

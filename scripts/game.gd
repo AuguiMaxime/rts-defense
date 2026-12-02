@@ -316,7 +316,7 @@ func _clear_selection() -> void:
 func select_army() -> void:
 	var army: Array = world.units.filter(func(x: Unit) -> bool: return x.alive and x.controllable())
 	if army.is_empty():
-		hud.flash("Aucune unité de combat : forme-en à la base ou à la caserne", Ui.MUTED)
+		hud.flash("Aucune unité de combat : forme-en à la caserne ou à l'usine", Ui.MUTED)
 		return
 	_set_selection([], army)
 	var c := Vector2.ZERO
@@ -328,24 +328,20 @@ func select_army() -> void:
 
 var _depleted_seen := 0
 var _idle_index := 0
-var _idle_last_tap := -10.0
 
 
-## Bouton « ouvriers inactifs » : sélectionne le suivant et centre la caméra ;
-## une double touche rapide sélectionne tous les inactifs.
+## Bouton « ouvriers inactifs » : sélectionne tous les inactifs. La caméra se centre sur l'un
+## d'eux ; chaque nouvelle touche passe au suivant (la sélection reste sur tout le groupe).
 func select_idle_worker() -> void:
 	var idle := world.idle_workers()
 	if idle.is_empty():
+		hud.flash("Aucun ouvrier inactif", Ui.MUTED)
 		return
-	var now := Time.get_ticks_msec() / 1000.0
-	if now - _idle_last_tap < 0.4:
-		_set_selection(idle)
-		hud.flash("%d ouvrier(s) inactif(s) sélectionné(s)" % idle.size(), Ui.GOLD)
-	else:
-		_idle_index = (_idle_index + 1) % idle.size()
-		_set_selection([idle[_idle_index]])
-		camera.center_on(idle[_idle_index].pos * TILE)
-	_idle_last_tap = now
+	_idle_index = (_idle_index + 1) % idle.size()
+	_set_selection(idle)
+	camera.center_on(idle[_idle_index].pos * TILE)
+	var pl := "s" if idle.size() > 1 else ""
+	hud.flash("%d ouvrier%s inactif%s sélectionné%s" % [idle.size(), pl, pl, pl], Ui.GOLD)
 	Sfx.play("click", -6.0)
 
 

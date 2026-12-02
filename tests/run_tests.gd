@@ -461,9 +461,11 @@ func _test_production_queue() -> void:
 	var n := world.workers.size()
 	_run(world, 4.0 * 4 + 0.5)
 	_check(world.workers.size() == n + 4 and world.train_queue == 0, "les 4 ouvriers sortent l'un après l'autre")
-	world.queue_unit(GameWorld.BASE_ID, "soldier")
+	_check(world.can_queue(GameWorld.BASE_ID, "soldier") != "", "la base ne forme pas de soldats")
+	var bk := _built(world, "barracks", Vector2i(0, 2))
+	world.queue_unit(bk.id, "soldier")
 	_run(world, 5.2)
-	_check(world.units.size() == 1 and world.units[0].type == "soldier", "la base forme un soldat")
+	_check(world.units.size() == 1 and world.units[0].type == "soldier", "la caserne forme un soldat")
 
 
 func _test_rally() -> void:
@@ -476,9 +478,9 @@ func _test_rally() -> void:
 	var w := world.workers.back() as Worker
 	_check(w.job == Worker.Job.HARVEST and w.target_deposit == Vector2i(1, 5), "ralliement sur un minerai : le nouvel ouvrier récolte")
 	world.set_rally(GameWorld.BASE_ID, Vector2i(2, 1))
-	world.queue_unit(GameWorld.BASE_ID, "soldier")
+	world.queue_unit(GameWorld.BASE_ID, "worker")
 	_run(world, 12.0)
-	_check(world.units[0].pos.distance_to(Vector2(2.5, 1.5)) < 1.0, "ralliement sur le sol : le soldat y va")
+	_check((world.workers.back() as Worker).pos.distance_to(Vector2(2.5, 1.5)) < 1.0, "ralliement sur le sol : l'ouvrier y va")
 
 
 func _test_units_combat() -> void:
@@ -487,9 +489,8 @@ func _test_units_combat() -> void:
 	world.waves.timer = 9999
 	world.workers.clear()
 	world.metal = 1000
-	world.queue_unit(GameWorld.BASE_ID, "soldier")
-	world.queue_unit(GameWorld.BASE_ID, "soldier")
-	_run(world, 10.5)
+	_add_unit(world, "soldier", world.base_center())
+	_add_unit(world, "soldier", world.base_center() + Vector2(0.3, 0.0))
 	world.command_units_move(world.units, Vector2i(4, 2))
 	_run(world, 4.0)
 	world.spawn_enemy("normal", Vector2i(0, 0), 1.0)
@@ -1836,12 +1837,25 @@ func _test_infight_and_armies() -> void:
 	cw.metal = 5000
 	cw.essence = 5000
 	var hq_id := cw.hq_site.id
-	_check(Commands.apply(cw, {"t": "queue", "p": hq_id, "u": "soldier"}, "p1") != "", "J1 ne produit pas dans la base de J2")
-	_check(Commands.apply(cw, {"t": "queue", "p": hq_id, "u": "soldier"}, "p2") == "" or cw.can_queue(hq_id, "soldier") != "", "J2 produit dans sa base")
+	_check(cw.can_queue(hq_id, "soldier") != "", "la base J2 ne forme pas de soldats non plus")
+	# Caserne de J2 : construite par J2, elle produit pour lui seul.
+	cw.cmd_by = "p2"
+	var bk: BuildSite = null
+	var hc := cw.hq_site.cell
+	for r in range(3, 12):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if bk == null and cw.can_place("barracks", hc + Vector2i(dx, dy)) == "":
+					bk = cw.place("barracks", hc + Vector2i(dx, dy))
+	cw.cmd_by = "p1"
+	bk.work_done = bk.work_needed
+	cw._finish_site(bk)
+	_check(Commands.apply(cw, {"t": "queue", "p": bk.id, "u": "soldier"}, "p1") != "", "J1 ne produit pas dans la caserne de J2")
+	_check(Commands.apply(cw, {"t": "queue", "p": bk.id, "u": "soldier"}, "p2") == "", "J2 produit dans sa caserne")
 	var before := cw.units.size()
 	_run(cw, 40.0)
 	var made := cw.units.slice(before)
-	_check(not made.is_empty() and made.all(func(x: Unit) -> bool: return x.faction == "p2"), "les unités sorties de la base J2 sont à J2 (%d)" % made.size())
+	_check(not made.is_empty() and made.all(func(x: Unit) -> bool: return x.faction == "p2"), "les unités sorties de la caserne J2 sont à J2 (%d)" % made.size())
 	cw.units.clear()
 	var u1 := Unit.create("soldier", Vector2(10.5, 10.5))
 	u1.id = 900
