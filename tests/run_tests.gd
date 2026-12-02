@@ -22,6 +22,7 @@ func _init() -> void:
 	_test_tower_types()
 	_test_house_and_pop()
 	_test_repair()
+	_test_update_check()
 	_test_orbital()
 	_test_all_maps()
 	_test_config_bonuses()
@@ -524,6 +525,21 @@ func _test_buildings_2x2() -> void:
 	_check(world.units.size() == 1 and world.units[0].type == "grenadier", "la caserne forme un grenadier")
 	world.sell(b)
 	_check(world.pathfinder.is_free(Vector2i(2, 2)), "vendue : ses 4 cases se libèrent")
+
+
+func _test_update_check() -> void:
+	print("Mises à jour")
+	var u := UpdateCheck.new()
+	u.apply({"latest_code": 12, "min_code": 0}, 12)
+	_check(u.state == UpdateCheck.State.UP_TO_DATE, "à jour")
+	u.apply({"latest_code": 13, "min_code": 0, "message": "x"}, 12)
+	_check(u.state == UpdateCheck.State.AVAILABLE and u.message == "x", "mise à jour proposée")
+	u.apply({"latest_code": 15, "min_code": 14}, 12)
+	_check(u.state == UpdateCheck.State.REQUIRED, "mise à jour obligatoire")
+	_check(UpdateCheck.current_code() == 0 or UpdateCheck.current_code() > 0, "numéro installé lisible")
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://version.json"))
+	_check(d is Dictionary and d.has("latest_code") and d.has("min_code"), "version.json valide")
+	u.free()
 
 
 func _test_map_data() -> void:

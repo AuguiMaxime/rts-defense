@@ -52,6 +52,8 @@ var test_report := {}
 var debug_view := {}
 
 var _fade: ColorRect
+## Vérification des mises à jour (Play Store), lancée une fois au démarrage.
+var updates: UpdateCheck
 var _toast_layer: CanvasLayer
 
 
@@ -71,6 +73,8 @@ func _ready() -> void:
 	_fade.modulate.a = 0.0
 	layer.add_child(_fade)
 	_toast_layer = layer
+	updates = UpdateCheck.new()
+	add_child(updates)
 	hud_scale_changed.connect(_apply_menu_scale)
 	get_tree().scene_changed.connect(_apply_menu_scale)
 	_apply_menu_scale.call_deferred()

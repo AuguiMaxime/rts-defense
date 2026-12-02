@@ -121,6 +121,11 @@ if (-not $NoBump) {
 	[IO.File]::WriteAllText($presets, $cfg, (New-Object System.Text.UTF8Encoding $false))
 }
 
+# --- Numéro de version lu par le jeu (vérification des mises à jour) ---------------------------
+$info = Join-Path $root "scripts\data\build_info.gd"
+$infoText = "## Écrit par tools/build_android.ps1 : numéro de la version exportée (ne pas versionner).`nconst CODE := $code`nconst NAME := `"$name`"`n"
+[IO.File]::WriteAllText($info, $infoText, (New-Object System.Text.UTF8Encoding $false))
+
 # --- Export ------------------------------------------------------------------------------------
 New-Item -ItemType Directory -Force -Path (Join-Path $root "build") | Out-Null
 $out = Join-Path $root "build\rts-defense-v$name-$code.aab"
@@ -141,4 +146,6 @@ if (-not (Test-Path $out)) {
 }
 Write-Host "OK : $out" -ForegroundColor Green
 Write-Host "Envoie ce fichier dans Play Console > Tests > Tests internes > Créer une version."
+Write-Host "Quand cette version est EN LIGNE sur le Play Store, mets `"latest_code`": $code dans version.json" -ForegroundColor Yellow
+Write-Host "(sur GitHub, ou demande à Claude) : les joueurs verront alors le bouton « Mise à jour disponible »."
 Invoke-Item (Split-Path $out)

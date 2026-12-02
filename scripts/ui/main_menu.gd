@@ -2,12 +2,16 @@ extends Control
 ## Écran titre.
 
 var _emblem: Control
+var _top: HBoxContainer
+var _update_btn: Button
+var _update_overlay: Control
 
 
 func _ready() -> void:
 	var root := Ui.screen_root(self)
 
 	var top := Ui.hbox(14)
+	_top = top
 	top.add_child(Ui.spacer())
 	top.add_child(Ui.currency_chip("credits"))
 	top.add_child(Ui.currency_chip("gold"))
@@ -86,9 +90,53 @@ func _ready() -> void:
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	root.add_child(version)
 
+	_show_update()
+	Ui.updates.checked.connect(_show_update)
+
 	# Petite animation d'entrée
 	left.modulate.a = 0.0
 	left.position.x -= 40
 	var tw := create_tween().set_parallel()
 	tw.tween_property(left, "modulate:a", 1.0, 0.5)
 	tw.tween_property(left, "position:x", left.position.x + 40, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+## Mise à jour disponible : bouton doré en haut à gauche. Mise à jour obligatoire : écran bloquant.
+func _show_update() -> void:
+	var st := Ui.updates.state
+	if st == UpdateCheck.State.AVAILABLE and _update_btn == null:
+		_update_btn = Ui.button("MISE À JOUR DISPONIBLE", false, Vector2(0, 52))
+		_update_btn.add_theme_color_override("font_color", Ui.GOLD)
+		_update_btn.tooltip_text = Ui.updates.message if Ui.updates.message != "" else "Une nouvelle version est sur le Play Store"
+		_update_btn.pressed.connect(UpdateCheck.open_store)
+		_top.add_child(_update_btn)
+		_top.move_child(_update_btn, 0)
+		var tw := create_tween().set_loops(4)
+		tw.tween_property(_update_btn, "modulate", Color(1.3, 1.2, 0.8), 0.4)
+		tw.tween_property(_update_btn, "modulate", Color.WHITE, 0.4)
+	elif st == UpdateCheck.State.REQUIRED and _update_overlay == null:
+		var ov := ColorRect.new()
+		ov.color = Color(0.02, 0.03, 0.06, 0.94)
+		ov.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ov.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(ov)
+		var cc := CenterContainer.new()
+		cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ov.add_child(cc)
+		var pan := Ui.panel(Vector2(560, 0), true)
+		cc.add_child(pan)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 18)
+		pan.add_child(box)
+		var t := Ui.label("MISE À JOUR NÉCESSAIRE", 30, Ui.GOLD, true)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(t)
+		var txt := Ui.label(Ui.updates.message if Ui.updates.message != "" else "Cette version n'est plus compatible. Installe la dernière version depuis le Play Store pour continuer à jouer.", 20, Ui.TEXT)
+		txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(txt)
+		var b := Ui.button("METTRE À JOUR", true)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		b.pressed.connect(UpdateCheck.open_store)
+		box.add_child(b)
+		_update_overlay = ov

@@ -6,3 +6,5 @@
 *.jks
 /build/
 tools/signing.local.ps1
+scripts/data/build_info.gd
+scripts/data/build_info.gd.uid
