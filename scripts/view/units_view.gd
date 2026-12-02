@@ -520,7 +520,17 @@ func _draw_unit(u: Unit) -> void:
 		draw_arc(p, ring - 2, 0, TAU, 24, Color(fc, 0.85), 2.5)
 	else:
 		draw_arc(p, ring - 2, 0, TAU, 24, Color(0.4, 1.0, 0.45, 0.35), 2.0)
-	if look.get("upright", false):
+	if look.has("dirs"):
+		# Sprite par direction : on prend la direction la plus proche de la cible ou du déplacement.
+		var dirs: Array = look.dirs
+		var ang := (u.target.pos - u.pos).angle() if u.target != null else u.facing.angle()
+		var idx := posmod(roundi(ang / (TAU / dirs.size())), dirs.size())
+		var bob := absf(sin(_anim * 9.0 + u.id)) * 2.0 if not u.path.is_empty() else 0.0
+		draw_set_transform(p + Vector2(0, size * 0.32), 0.0, Vector2(1.0, 0.45))
+		draw_circle(Vector2.ZERO, size * 0.26, Color(0, 0, 0, 0.3))
+		draw_set_transform(p + Vector2(0, -bob))
+		draw_texture_rect(dirs[idx], Rect2(-size / 2, -size * 0.6, size, size), false, look.tint)
+	elif look.get("upright", false):
 		# Sprite vu de face : pas de rotation, retourné quand l'unité va (ou vise) vers la gauche.
 		var dir_x := (u.target.pos.x - u.pos.x) if u.target != null else u.facing.x
 		var flip := -1.0 if dir_x < -0.05 else 1.0

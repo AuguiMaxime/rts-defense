@@ -321,8 +321,8 @@ def m01():
     m.obj("o2", "Construire 4 tourelles", "condition", kind="secondary",
           desc="Bonus : 100 métal.", reward={"metal": 100, "essence": 0},
           cond={"op": "and", "items": [var_is("tours", ">=", 4)]})
-    m.obj("o3", "Former 3 soldats à la base", "condition", kind="secondary",
-          desc="Bonus : 60 métal.", reward={"metal": 60, "essence": 0},
+    m.obj("o3", "Former 3 soldats à la caserne", "condition", kind="secondary",
+          desc="Construis une caserne, puis forme 3 soldats. Bonus : 60 métal.", reward={"metal": 60, "essence": 0},
           cond={"op": "and", "items": [var_is("unites", ">=", 3)]})
     m.trig("Compter les tourelles", {"type": "building_built", "kind": "tower"},
            [{"type": "var_add", "var": "tours", "value": 1}], once=False)
@@ -477,7 +477,7 @@ def m04():
     m.obj("o4", "Détruire le laser du mirador", "destroy", kind="secondary", desc="Bonus : 120 essence.",
           reward={"metal": 0, "essence": 120}, what="targets", targets=[laser], count=0)
     m.trig("Repérage", {"type": "time", "seconds": 3.0},
-           [msg("Le terminal est au nord-ouest de l'enceinte. Il faut des soldats : forme-les à la base."), marker(term, "Terminal", 15.0)])
+           [msg("Le terminal est au nord-ouest de l'enceinte. Il faut des soldats : construis une caserne pour les former."), marker(term, "Terminal", 15.0)])
     m.trig("Porte ouverte", {"type": "interaction", "obj": term},
            [alert("Porte ouverte ! L'alarme retentit."), {"type": "wave_launch", "wave": "alarme"}])
     m.trig("Évacuation", {"type": "objective_done", "objective": "o2"},

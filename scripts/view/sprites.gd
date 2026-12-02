@@ -44,8 +44,12 @@ const FLAME := preload("res://assets/gen/fx_flame.png")
 ## Unités du joueur : corps, tourelle éventuelle (qui vise), taille en pixels, teinte.
 ## Unités (sprites générés). upright = dessin de face, non tourné (retourné gauche/droite) ;
 ## sinon le sprite pointe vers le haut et tourne avec l'unité (rot = décalage d'angle).
+## dirs = sprites par direction (vue de trois quarts, PixelLab) : 4 ou 8 images dans le sens horaire
+## en partant de l'est (est, sud, ouest, nord / est, sud-est, sud, ...). Le jeu choisit la plus proche.
 const UNIT_LOOK := {
-	"soldier": {"tex": preload("res://assets/gen/u_soldier.png"), "size": 56, "tint": Color(1, 1, 1), "rot": PI / 2.0},
+	"soldier": {"tex": preload("res://assets/gen/px_soldier_s.png"), "size": 74, "tint": Color(1, 1, 1),
+			"dirs": [preload("res://assets/gen/px_soldier_e.png"), preload("res://assets/gen/px_soldier_s.png"),
+					preload("res://assets/gen/px_soldier_w.png"), preload("res://assets/gen/px_soldier_n.png")]},
 	"warrior": {"tex": preload("res://assets/gen/u_warrior.png"), "size": 56, "tint": Color(1, 1, 1), "rot": PI / 2.0},
 	"grenadier": {"tex": preload("res://assets/gen/u_grenadier.png"), "size": 64, "tint": Color(1, 1, 1), "rot": PI / 2.0},
 	"sniper": {"tex": preload("res://assets/gen/u_sniper.png"), "size": 62, "tint": Color(1, 1, 1), "rot": PI / 2.0},

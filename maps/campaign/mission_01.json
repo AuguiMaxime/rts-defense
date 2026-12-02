@@ -309,8 +309,8 @@
 			},
 			{
 				"id": "o3",
-				"name": "Former 3 soldats à la base",
-				"desc": "Bonus : 60 métal.",
+				"name": "Former 3 soldats à la caserne",
+				"desc": "Construis une caserne, puis forme 3 soldats. Bonus : 60 métal.",
 				"kind": "secondary",
 				"start": "visible",
 				"after": [],
