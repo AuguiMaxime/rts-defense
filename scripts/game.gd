@@ -294,6 +294,7 @@ func _set_selection(ws: Array, us: Array = []) -> void:
 
 
 func _clear_selection() -> void:
+	amove_mode = false
 	selected.clear()
 	sel_units.clear()
 	focused_site = null
@@ -481,6 +482,17 @@ func _order_selection(p: Vector2, c: Vector2i, site: BuildSite, on_base: bool) -
 	var wids := Commands.ids(selected)
 	var uids := sel_units.map(func(x: Unit) -> int: return x.id)
 	var enemy := world.enemy_at(p)
+	if amove_mode and not uids.is_empty():
+		# Attaque-déplacement armé : la prochaine touche donne la destination.
+		amove_mode = false
+		if enemy != null:
+			issue({"t": "unit_attack", "u": uids, "e": enemy.id})
+		elif world.grid.is_inside(c):
+			issue({"t": "unit_amove", "u": uids, "c": c})
+			units_view.move_marker(p, true)
+		hud.flash("Attaque-déplacement !", Ui.RED)
+		Sfx.play("click", -4.0)
+		return
 	if enemy != null and not uids.is_empty():
 		issue({"t": "unit_attack", "u": uids, "e": enemy.id})
 		if not wids.is_empty():
@@ -704,6 +716,15 @@ func card_actions() -> Array:
 					seen[passive] = true
 					out.append({"id": passive, "icon": "#✦", "label": "CRITIQUE", "cost": "PASSIF", "cost_color": Ui.GOLD,
 							"call": func() -> void: hud.flash("Passif : le premier tir sur chaque cible est critique (x3)", Ui.GOLD)})
+			var movers := sel_units.filter(func(x: Unit) -> bool: return not x.sieged and x.stats().get("speed", 0.0) > 0.0)
+			if not movers.is_empty():
+				out.append({"id": "amove", "icon": "#⚔", "label": "ATTAQUER", "active": amove_mode,
+						"cost": "CHOISIS" if amove_mode else "", "cost_color": Ui.RED,
+						"call": func() -> void:
+							amove_mode = not amove_mode
+							Sfx.play("click", -6.0)
+							if amove_mode:
+								hud.flash("Touche la destination : les unités attaqueront tout ce qu'elles croisent", Ui.RED)})
 			if not sel_units.is_empty():
 				var holding := sel_units.all(func(x: Unit) -> bool: return x.order == Unit.Order.HOLD)
 				out.append({"id": "hold", "icon": "#◉", "label": "TENIR", "active": holding,
@@ -718,6 +739,7 @@ func card_actions() -> Array:
 	return out.slice(0, Console.CARD_COLS * Console.CARD_ROWS)
 
 
+var amove_mode := false # bouton ATTAQUER armé : la prochaine touche au sol = attaque-déplacement
 var build_menu := "" # menu de l'ouvrier : "", "towers" ou "buildings"
 
 

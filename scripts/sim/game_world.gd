@@ -1818,6 +1818,21 @@ func command_units_move(us: Array, c: Vector2i) -> void:
 			i += 1
 
 
+## Attaque-déplacement : les unités marchent vers la case et engagent tout ennemi croisé en route,
+## puis reprennent leur chemin. Arrivées, elles gardent la position.
+func command_units_amove(us: Array, c: Vector2i) -> void:
+	var spots := _formation_cells(c, us.size(), us)
+	var i := 0
+	for u: Unit in us:
+		if u == null or u.sieged:
+			continue
+		_unit_go(u, spots[mini(i, spots.size() - 1)])
+		i += 1
+		if u.order == Unit.Order.MOVE:
+			u.order = Unit.Order.AMOVE
+			u.repath_timer = 0.0
+
+
 func _formation_cells(c: Vector2i, n: int, movers: Array = []) -> Array[Vector2i]:
 	# Cases déjà tenues par des unités qui ne font pas partie du groupe : on les évite.
 	var held := {}

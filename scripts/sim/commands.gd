@@ -112,6 +112,8 @@ static func apply(world: GameWorld, cmd: Dictionary, by := "p1") -> String:
 			world.set_rally(int(cmd.p), cmd.c)
 		"unit_move":
 			world.command_units_move(us, cmd.c)
+		"unit_amove":
+			world.command_units_amove(us, cmd.c)
 		"ability":
 			world.use_ability(us, str(cmd.a))
 		"unit_attack":

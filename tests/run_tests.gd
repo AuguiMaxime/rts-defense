@@ -23,6 +23,7 @@ func _init() -> void:
 	_test_house_and_pop()
 	_test_repair()
 	_test_update_check()
+	_test_amove_order()
 	_test_orbital()
 	_test_all_maps()
 	_test_config_bonuses()
@@ -525,6 +526,31 @@ func _test_buildings_2x2() -> void:
 	_check(world.units.size() == 1 and world.units[0].type == "grenadier", "la caserne forme un grenadier")
 	world.sell(b)
 	_check(world.pathfinder.is_free(Vector2i(2, 2)), "vendue : ses 4 cases se libèrent")
+
+
+func _test_amove_order() -> void:
+	print("Attaque-déplacement")
+	for amove in [false, true]:
+		var world := GameWorld.new(MapLoader.from_layout(TEST_MAP))
+		world.waves.timer = 9999
+		world.workers.clear()
+		var u := _add_unit(world, "soldier", Vector2(0.5, 2.5))
+		world.spawn_enemy("normal", Vector2i(3, 0), 1.0)
+		var foe := world.enemies[0]
+		foe.hp = 99999
+		foe.speed = 0.0
+		if amove:
+			Commands.apply(world, {"t": "unit_amove", "u": [u.id], "c": Vector2i(4, 2)}, "p1")
+		else:
+			Commands.apply(world, {"t": "unit_move", "u": [u.id], "c": Vector2i(4, 2)}, "p1")
+		_run(world, 1.5)
+		if amove:
+			_check(u.target == foe, "en attaque-déplacement, l'unité engage l'ennemi croisé")
+			_check(foe.hp < 99999, "et lui tire dessus")
+			_check(u.order == Unit.Order.AMOVE, "sans abandonner sa destination")
+		else:
+			_check(u.target == null, "en déplacement simple, elle l'ignore")
+		world.dispose()
 
 
 func _test_update_check() -> void:
