@@ -86,7 +86,11 @@ func _ready() -> void:
 	_emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	body.add_child(_emblem)
 
-	var version := Ui.label("v%s" % ProjectSettings.get_setting("application/config/version", ""), 16, Ui.MUTED)
+	# Numéro de build (écrit par build_android.ps1) : permet de vérifier quelle version tourne sur le téléphone.
+	var vtxt := "v%s" % ProjectSettings.get_setting("application/config/version", "")
+	var code := UpdateCheck.current_code()
+	vtxt += " (build %d)" % code if code > 0 else " (dev)"
+	var version := Ui.label(vtxt, 16, Ui.MUTED)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	root.add_child(version)
 
