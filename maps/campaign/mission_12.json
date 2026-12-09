@@ -1,0 +1,637 @@
+{
+	"version": 2,
+	"name": "Le pont de fer",
+	"ground": "sand",
+	"waves": 10,
+	"difficulty": 1.05,
+	"interval": 34.0,
+	"objectives": [],
+	"mission": {
+		"type": "waves",
+		"briefing": "Deux ponts franchissent le fleuve. Prends-les, puis tiens le pont nord pendant 90 secondes le temps que le génie le mine.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "zone",
+			"cell": [
+				22,
+				7
+			],
+			"role": "capture",
+			"name": "Pont nord",
+			"radius": 2.5,
+			"time": 15.0
+		},
+		{
+			"id": 2,
+			"kind": "zone",
+			"cell": [
+				22,
+				22
+			],
+			"role": "capture",
+			"name": "Pont sud",
+			"radius": 2.5,
+			"time": 15.0
+		},
+		{
+			"id": 3,
+			"kind": "enemy",
+			"cell": [
+				24,
+				6
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 4,
+			"kind": "enemy",
+			"cell": [
+				24,
+				8
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 5,
+			"kind": "enemy",
+			"cell": [
+				25,
+				6
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 6,
+			"kind": "enemy",
+			"cell": [
+				25,
+				8
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				27,
+				21
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				27,
+				23
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				28,
+				21
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				28,
+				23
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 11,
+			"kind": "structure",
+			"cell": [
+				27,
+				7
+			],
+			"type": "e_tower_gun",
+			"name": "Tourelle du pont nord",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				41,
+				27
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				15,
+				4
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				1,
+				28
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				33,
+				2
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				33,
+				6
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				13,
+				8
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				12,
+				26
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				34,
+				17
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				35,
+				17
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				42,
+				4
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				43,
+				20
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				24,
+				26
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				2,
+				7
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				10,
+				8
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				3,
+				9
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				46,
+				1
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				5,
+				4
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				42,
+				10
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				26,
+				11
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				19,
+				16
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				38,
+				6
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				45,
+				15
+			],
+			"sprite": "rocher_petit_4",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				41,
+				13
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				29,
+				6
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				9,
+				11
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				41,
+				16
+			],
+			"sprite": "os_creature_2",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				11,
+				19
+			],
+			"sprite": "cratere_petit_2",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				46,
+				16
+			],
+			"sprite": "rocher",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Prendre les deux ponts",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "capture",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"zones": [
+					1,
+					2
+				],
+				"need": 0,
+				"time": 0.0,
+				"obj": -1
+			},
+			{
+				"id": "o2",
+				"name": "Tenir le pont nord 90 secondes",
+				"desc": "Garde des unités sur le pont : le génie pose les charges.",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o1"
+				],
+				"type": "hold",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"zone": 1,
+				"time": 90.0
+			},
+			{
+				"id": "o3",
+				"name": "Survivre aux vagues",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_waves",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"waves": 0
+			},
+			{
+				"id": "o4",
+				"name": "Perdre moins de 5 unités",
+				"desc": "Bonus : 150 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 150,
+					"essence": 0
+				},
+				"at_end": true,
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "var",
+							"var": "pertes",
+							"cmp": "<",
+							"value": 5
+						}
+					]
+				}
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Compter les pertes",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "player",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "var_add",
+						"var": "pertes",
+						"value": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Pont pris",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "zone_captured",
+					"zone": 1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Pont nord pris"
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 80
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Charges posées",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "objective_done",
+					"objective": "o2"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Génie",
+						"text": "Charges posées ! Le pont est à nous.",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": [
+			{
+				"name": "pertes",
+				"type": "int",
+				"value": 0
+			}
+		]
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		".....................~~~........................",
+		".....................~~~........................",
+		".....................~~~........................",
+		".....................~~~........................",
+		"....................~~~~......###..............S",
+		"....................~~~~......##....###.........",
+		"....................~~~~......#.....##..........",
+		"...........###..====HHH=======......#...........",
+		"......MM...##.......~~~.................###.....",
+		"......MM...#........~~~.................##......",
+		"....................~~~.................#.......",
+		"....................~~~~........................",
+		"....................~~~~........................",
+		"...BBB..............~~~~........................",
+		"...BBB....EE.........~~~........................",
+		"...BBB....E..........~~~~.......................",
+		".....................~~~~.......................",
+		".....................~~~~.......................",
+		"......................~~~.......................",
+		"......MM..............~~~..........##...........",
+		"......MM..............~~~..........##...........",
+		"......................~~~.......................",
+		"................=====HHHH=====..................",
+		".....................~~~~.......................",
+		".....................~~~~.......................",
+		".....................~~~.......................S",
+		".....................~~~........................",
+		".....................~~~........................",
+		".....................~~~........................",
+		".....................~~~........................"
+	]
+}

@@ -1,0 +1,510 @@
+{
+	"version": 2,
+	"name": "Champs de cristaux",
+	"ground": "mars",
+	"waves": 12,
+	"difficulty": 1.15,
+	"interval": 30.0,
+	"objectives": [],
+	"mission": {
+		"type": "waves",
+		"briefing": "Les cristaux d'essence nourrissent la Ruche. Contrôle les trois champs en même temps pendant une minute pour poser les brouilleurs.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "zone",
+			"cell": [
+				24,
+				6
+			],
+			"role": "capture",
+			"name": "Champ nord",
+			"radius": 2.5,
+			"time": 15.0
+		},
+		{
+			"id": 2,
+			"kind": "zone",
+			"cell": [
+				24,
+				25
+			],
+			"role": "capture",
+			"name": "Champ sud",
+			"radius": 2.5,
+			"time": 15.0
+		},
+		{
+			"id": 3,
+			"kind": "zone",
+			"cell": [
+				36,
+				15
+			],
+			"role": "capture",
+			"name": "Champ est",
+			"radius": 2.5,
+			"time": 15.0
+		},
+		{
+			"id": 4,
+			"kind": "enemy",
+			"cell": [
+				26,
+				5
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 5,
+			"kind": "enemy",
+			"cell": [
+				27,
+				5
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 6,
+			"kind": "enemy",
+			"cell": [
+				26,
+				26
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				27,
+				26
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				38,
+				14
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				39,
+				14
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 10,
+			"kind": "deco",
+			"cell": [
+				47,
+				13
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				8,
+				5
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				44,
+				22
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				4,
+				5
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				3,
+				11
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				38,
+				21
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				45,
+				27
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				31,
+				12
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				39,
+				4
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				44,
+				4
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				44,
+				27
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				33,
+				30
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				14,
+				14
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				6,
+				24
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				37,
+				21
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				43,
+				21
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				44,
+				6
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				10,
+				17
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				22,
+				19
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				7,
+				7
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				32,
+				2
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				31,
+				1
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				17,
+				10
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				1,
+				24
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				9,
+				16
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				15,
+				9
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				18,
+				30
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				18,
+				7
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Contrôler les 3 champs ensemble pendant 60 s",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "control",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"zones": [
+					1,
+					2,
+					3
+				],
+				"time": 60.0
+			},
+			{
+				"id": "o2",
+				"name": "Survivre aux vagues",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_waves",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"waves": 0
+			},
+			{
+				"id": "o3",
+				"name": "Garder 400 essence",
+				"desc": "Bonus : 200 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 200,
+					"essence": 0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "resources",
+							"res": "essence",
+							"cmp": ">=",
+							"value": 400
+						}
+					]
+				}
+			}
+		],
+		"triggers": [],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		".................................................S",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"..........................EE......................",
+		"........MM........................................",
+		"........MM........................................",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"...BBB...###....##................................",
+		"...BBB...##.EE..#.................................",
+		"...BBB......E.....###.............................",
+		"..................##..................EE..........",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"........MM........................................",
+		"........MM.........................##.............",
+		"...................................#..............",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"......###.................EE......................",
+		"......##.........................................S",
+		"......#...........................................",
+		"..................................................",
+		".................................................."
+	]
+}

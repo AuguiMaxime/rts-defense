@@ -1,0 +1,599 @@
+{
+	"version": 2,
+	"name": "Nids profonds",
+	"ground": "mars",
+	"waves": 8,
+	"difficulty": 1.15,
+	"interval": 45.0,
+	"objectives": [],
+	"mission": {
+		"type": "destroy_base",
+		"briefing": "Cinq nids creusés dans la roche alimentent les vagues. Détruis-les tous.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "structure",
+			"cell": [
+				30,
+				3
+			],
+			"type": "e_barracks",
+			"name": "Nid 1",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 2,
+			"kind": "structure",
+			"cell": [
+				44,
+				6
+			],
+			"type": "e_barracks",
+			"name": "Nid 2",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 3,
+			"kind": "structure",
+			"cell": [
+				48,
+				16
+			],
+			"type": "e_barracks",
+			"name": "Nid 3",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 4,
+			"kind": "structure",
+			"cell": [
+				44,
+				26
+			],
+			"type": "e_barracks",
+			"name": "Nid 4",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 5,
+			"kind": "structure",
+			"cell": [
+				30,
+				29
+			],
+			"type": "e_barracks",
+			"name": "Nid 5",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 6,
+			"kind": "enemy",
+			"cell": [
+				29,
+				6
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				30,
+				6
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				42,
+				9
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				43,
+				9
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				46,
+				19
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				47,
+				19
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 12,
+			"kind": "enemy",
+			"cell": [
+				42,
+				24
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 13,
+			"kind": "enemy",
+			"cell": [
+				43,
+				24
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 14,
+			"kind": "enemy",
+			"cell": [
+				29,
+				27
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 15,
+			"kind": "enemy",
+			"cell": [
+				30,
+				27
+			],
+			"type": "armored",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 16,
+			"kind": "structure",
+			"cell": [
+				40,
+				16
+			],
+			"type": "e_tower_laser",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				3,
+				6
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				7,
+				24
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				1,
+				24
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				12,
+				9
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				25,
+				19
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				38,
+				8
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				44,
+				2
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				52,
+				2
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				16,
+				10
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				23,
+				30
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				36,
+				28
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				5,
+				25
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				47,
+				25
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				14,
+				3
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				20,
+				27
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				34,
+				6
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				3,
+				5
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				9,
+				32
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				28,
+				30
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				5,
+				32
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				35,
+				11
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				16,
+				27
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				32,
+				9
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				15,
+				20
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				49,
+				10
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				14,
+				7
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 43,
+			"kind": "deco",
+			"cell": [
+				17,
+				19
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 44,
+			"kind": "deco",
+			"cell": [
+				2,
+				22
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Détruire les 5 nids",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "targets",
+				"targets": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "En moins de 12 minutes",
+				"desc": "Bonus : 250 essence.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 720.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 250
+				},
+				"what": "targets",
+				"targets": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Nid détruit",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "enemy",
+					"obj": 1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Premier nid détruit"
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		"........MM............####............................",
+		"........MM............####............................",
+		"......................####............................",
+		"......................####............................",
+		"..........###.........................................",
+		"...BBB....##..........................................",
+		"...BBB....#.EE.......................................S",
+		"...BBB......E................###......................",
+		".............................##.......................",
+		"......................................................",
+		"......................####............................",
+		"......................####............................",
+		"........MM............####............................",
+		"........MM............####............................",
+		"......................................................",
+		"......................................................",
+		"...............................................###....",
+		".....................##........................##.....",
+		".....................#................................",
+		"........................................##............",
+		"........................................#.............",
+		"......................................................",
+		"......................................................",
+		"......................................................"
+	]
+}

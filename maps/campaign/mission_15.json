@@ -1,0 +1,538 @@
+{
+	"version": 2,
+	"name": "Le siège de l'hôpital",
+	"ground": "grass",
+	"waves": 40,
+	"difficulty": 1.1,
+	"interval": 26.0,
+	"objectives": [],
+	"mission": {
+		"type": "survive",
+		"briefing": "L'hôpital de campagne soigne les blessés de la contre-offensive. Il doit tenir 8 minutes, le temps d'évacuer tout le monde.",
+		"params": {},
+		"waves_enabled": true,
+		"time": 480.0
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "defend",
+			"cell": [
+				22,
+				13
+			],
+			"type": "barracks",
+			"name": "Hôpital de campagne",
+			"hp_mul": 2.5
+		},
+		{
+			"id": 2,
+			"kind": "ally_tower",
+			"cell": [
+				20,
+				11
+			],
+			"type": "gun",
+			"level": 1
+		},
+		{
+			"id": 3,
+			"kind": "ally_tower",
+			"cell": [
+				26,
+				16
+			],
+			"type": "cannon",
+			"level": 1
+		},
+		{
+			"id": 4,
+			"kind": "deco",
+			"cell": [
+				46,
+				8
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 5,
+			"kind": "deco",
+			"cell": [
+				3,
+				8
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 6,
+			"kind": "deco",
+			"cell": [
+				38,
+				4
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 7,
+			"kind": "deco",
+			"cell": [
+				19,
+				19
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 8,
+			"kind": "deco",
+			"cell": [
+				36,
+				19
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 9,
+			"kind": "deco",
+			"cell": [
+				22,
+				19
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 10,
+			"kind": "deco",
+			"cell": [
+				27,
+				5
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				1,
+				6
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				26,
+				13
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				6,
+				8
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				16,
+				2
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				9,
+				3
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				14,
+				13
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				25,
+				19
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				9,
+				18
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				34,
+				20
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				43,
+				24
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				4,
+				1
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				36,
+				5
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				28,
+				24
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				11,
+				5
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				12,
+				9
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				1,
+				18
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				43,
+				26
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				3,
+				21
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				43,
+				23
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				29,
+				16
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				18,
+				5
+			],
+			"sprite": "plante",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Tenir 8 minutes",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_time",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"time": 480.0
+			},
+			{
+				"id": "o2",
+				"name": "Protéger l'hôpital",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "protect",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"targets": [],
+				"time": 0.0
+			},
+			{
+				"id": "o3",
+				"name": "Construire 8 tourelles",
+				"desc": "Bonus : 150 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 150,
+					"essence": 0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "var",
+							"var": "tours",
+							"cmp": ">=",
+							"value": 8
+						}
+					]
+				}
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Compter les tourelles",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "building_built",
+					"kind": "tower"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "var_add",
+						"var": "tours",
+						"value": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Évacuation 1",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 160.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Premier groupe évacué"
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 100
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Évacuation 2",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 320.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "notify",
+						"text": "Deuxième groupe évacué"
+					},
+					{
+						"type": "give",
+						"res": "metal",
+						"amount": 100
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t4",
+				"name": "Dernière minute",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 420.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Dernier groupe ! Encore une minute !"
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": [
+			{
+				"name": "tours",
+				"type": "int",
+				"value": 0
+			}
+		]
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"........................S.......................",
+		"................................................",
+		"...............................................S",
+		".............###................................",
+		"...EE........###................................",
+		"...E.........###................................",
+		".............###................................",
+		".............###................................",
+		"........MM......................................",
+		"........MM......................................",
+		"................................................",
+		"................................................",
+		"....................................##..........",
+		"....BBB.............................##..........",
+		"....BBB.........EE..................##..........",
+		"....BBB.............................##.........S",
+		"....................................##..........",
+		"................................###.##..........",
+		"................................##..............",
+		"........MM......................#...............",
+		"........MM......................................",
+		".........................................##.....",
+		".............###.........................##.....",
+		".............###................................",
+		".............###...............##.....##........",
+		".......###...###...............#......#.........",
+		".......##....###................................",
+		"...............................................S",
+		"................................................",
+		"........................S......................."
+	]
+}

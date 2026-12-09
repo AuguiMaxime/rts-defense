@@ -1,0 +1,500 @@
+{
+	"version": 2,
+	"name": "Le nid qui grandit",
+	"ground": "grass",
+	"waves": 0,
+	"difficulty": 1.0,
+	"interval": 30.0,
+	"objectives": [],
+	"mission": {
+		"type": "destroy_base",
+		"briefing": "Pour la première fois, la Ruche ne se contente plus d'attaquer : elle construit. Un nid s'installe à l'est, récolte le métal et forme ses propres armées. Frappe avant qu'il ne grandisse.",
+		"params": {},
+		"waves_enabled": false
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "bot_start",
+			"cell": [
+				44,
+				12
+			],
+			"team": 1,
+			"faction_bot": "ruche",
+			"level": "easy",
+			"name": "Nid de l'est",
+			"first_attack": 300.0
+		},
+		{
+			"id": 2,
+			"kind": "deco",
+			"cell": [
+				23,
+				7
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 3,
+			"kind": "deco",
+			"cell": [
+				28,
+				27
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 4,
+			"kind": "deco",
+			"cell": [
+				31,
+				1
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 5,
+			"kind": "deco",
+			"cell": [
+				11,
+				18
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 6,
+			"kind": "deco",
+			"cell": [
+				44,
+				9
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 7,
+			"kind": "deco",
+			"cell": [
+				46,
+				24
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 8,
+			"kind": "deco",
+			"cell": [
+				17,
+				15
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 9,
+			"kind": "deco",
+			"cell": [
+				17,
+				28
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 10,
+			"kind": "deco",
+			"cell": [
+				9,
+				16
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				10,
+				14
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				17,
+				10
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				43,
+				16
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				4,
+				6
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				24,
+				5
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				10,
+				12
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				3,
+				7
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				37,
+				7
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				47,
+				2
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				29,
+				3
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				13,
+				25
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				11,
+				5
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				32,
+				15
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				29,
+				11
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				22,
+				15
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				46,
+				3
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				40,
+				5
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				14,
+				24
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				33,
+				19
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Détruire le nid de l'est",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "bases",
+				"targets": [],
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "Le détruire en moins de 10 minutes",
+				"desc": "Avant qu'il ne devienne trop gros. Bonus : 200 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 600.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 200,
+					"essence": 0
+				},
+				"what": "targets",
+				"targets": [
+					1
+				],
+				"count": 0
+			},
+			{
+				"id": "o3",
+				"name": "Éliminer 40 ennemis",
+				"desc": "Bonus : 100 essence.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 100
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "var",
+							"var": "batiments",
+							"cmp": ">=",
+							"value": 40
+						}
+					]
+				}
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Compter les pertes ennemies",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "killed",
+					"who": "enemy",
+					"obj": -1
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "var_add",
+						"var": "batiments",
+						"value": 1
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Ordres",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "QG",
+						"text": "Le nid est à l'est. Ses ouvriers récoltent : chaque minute, il devient plus fort.",
+						"seconds": 7.0
+					},
+					{
+						"type": "marker",
+						"obj": 1,
+						"text": "Nid",
+						"seconds": 15.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t3",
+				"name": "Première attaque",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 290.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Le nid lance sa première attaque !"
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": [
+			{
+				"name": "batiments",
+				"type": "int",
+				"value": 0
+			}
+		]
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"................................###...............",
+		"................................###...............",
+		"................................###...............",
+		"........................MM......###...............",
+		"........................MM......###...............",
+		"..................................................",
+		"...........................###....................",
+		"...........................##...............MMM...",
+		".......MM..................#................MMM...",
+		".......MM...............##.......##...............",
+		"....................#####........##...............",
+		"....................####..........................",
+		"....................####..........................",
+		"...BBB..............####..........................",
+		"...BBB.....EE.....................................",
+		"...BBB.....E......................................",
+		"..................................................",
+		"....................####..........................",
+		"....................####..........................",
+		".......MM...........####..........................",
+		".......MM...........####.##.................MMM...",
+		".........................#..................MMM...",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"................................###...............",
+		"..........................###...###...............",
+		"..........................##....###...............",
+		"..........................#.....###...............",
+		"................................###..............."
+	]
+}

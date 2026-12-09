@@ -920,6 +920,9 @@ func _progress(o: Dictionary, delta: float) -> String:
 			return "done" if o.cur >= need else ""
 		"condition":
 			o.text = ""
+			if bool(d.get("at_end", false)):
+				# Jugé à la victoire (ex. « perdre moins de 5 unités ») : échoue dès que la condition est fausse.
+				return "" if eval_cond(d.get("cond", {})) else "failed"
 			return "done" if eval_cond(d.get("cond", {})) else ""
 		"compound":
 			var ch: Array = d.get("children", [])
@@ -977,8 +980,20 @@ func result() -> String:
 		return ""
 	if str(_rules().get("victory", "objectives")) == "objectives" and main.any(func(o: Dictionary) -> bool: return o.state == "done") \
 			and main.all(func(o: Dictionary) -> bool: return _satisfied(o)):
+		_close_secondaries()
 		return "won"
 	return ""
+
+
+## À la victoire : les objectifs secondaires « jusqu'à la fin » encore tenus sont réussis
+## (condition marquée at_end, ou « défendre » sans durée).
+func _close_secondaries() -> void:
+	for o in objectives:
+		if o.state != "active" or o.def.get("kind", "main") == "main":
+			continue
+		var d: Dictionary = o.def
+		if (str(d.type) == "condition" and bool(d.get("at_end", false))) or (str(d.type) == "protect" and float(d.get("time", 0.0)) <= 0.0):
+			set_objective(str(d.id), "done")
 
 
 ## Un objectif principal compte pour la victoire s'il est réussi, ou s'il s'agit de « défendre » ou

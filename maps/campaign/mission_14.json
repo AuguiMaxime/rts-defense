@@ -1,0 +1,625 @@
+{
+	"version": 2,
+	"name": "Évasion",
+	"ground": "metal",
+	"waves": 10,
+	"difficulty": 1.05,
+	"interval": 40.0,
+	"objectives": [],
+	"mission": {
+		"type": "escort",
+		"briefing": "L'ingénieure Okafor est piégée dans le complexe. Rejoins-la, pirate le terminal qui ouvre la porte est, puis escorte-la jusqu'à l'hélicoptère.",
+		"params": {},
+		"waves_enabled": false
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "vip",
+			"cell": [
+				27,
+				15
+			],
+			"type": "medic",
+			"name": "Ingénieure Okafor",
+			"hp_mul": 3.0
+		},
+		{
+			"id": 2,
+			"kind": "terminal",
+			"cell": [
+				31,
+				12
+			],
+			"time": 7.0,
+			"name": "Terminal du complexe"
+		},
+		{
+			"id": 3,
+			"kind": "door",
+			"cell": [
+				34,
+				14
+			],
+			"len": 2,
+			"vertical": true,
+			"link": 2,
+			"name": "Porte est"
+		},
+		{
+			"id": 4,
+			"kind": "zone",
+			"cell": [
+				49,
+				15
+			],
+			"role": "goal",
+			"name": "Hélicoptère",
+			"radius": 2.5
+		},
+		{
+			"id": 5,
+			"kind": "enemy",
+			"cell": [
+				22,
+				12
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 6,
+			"kind": "enemy",
+			"cell": [
+				22,
+				18
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 7,
+			"kind": "enemy",
+			"cell": [
+				29,
+				18
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 8,
+			"kind": "enemy",
+			"cell": [
+				23,
+				12
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				23,
+				18
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				30,
+				18
+			],
+			"type": "normal",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				38,
+				12
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 12,
+			"kind": "enemy",
+			"cell": [
+				38,
+				18
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 13,
+			"kind": "enemy",
+			"cell": [
+				39,
+				12
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 14,
+			"kind": "enemy",
+			"cell": [
+				39,
+				18
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 15,
+			"kind": "structure",
+			"cell": [
+				45,
+				13
+			],
+			"type": "e_barracks",
+			"name": "Nid du col",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				50,
+				18
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				12,
+				8
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				49,
+				9
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				28,
+				3
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				22,
+				26
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				38,
+				8
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				47,
+				4
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				35,
+				17
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				5,
+				28
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				47,
+				24
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				26,
+				4
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				14,
+				27
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				38,
+				25
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				52,
+				22
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				43,
+				1
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				5,
+				13
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				23,
+				2
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				7,
+				25
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				3,
+				18
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				1,
+				24
+			],
+			"sprite": "barils_3",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				36,
+				1
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				23,
+				21
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				48,
+				6
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				23,
+				8
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				2,
+				21
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				50,
+				25
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				45,
+				16
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 43,
+			"kind": "deco",
+			"cell": [
+				31,
+				5
+			],
+			"sprite": "debris_metal",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Pirater le terminal du complexe",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "interact",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"targets": [
+					2
+				],
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "Escorter l'ingénieure jusqu'à l'hélicoptère",
+				"desc": "Si elle meurt, la mission est perdue.",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o1"
+				],
+				"type": "escort",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"obj": 1,
+				"zone": 4
+			},
+			{
+				"id": "o3",
+				"name": "Détruire le nid du col",
+				"desc": "Bonus : 150 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 150,
+					"essence": 0
+				},
+				"what": "targets",
+				"targets": [
+					15
+				],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Contact",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "time",
+					"seconds": 3.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "message",
+						"speaker": "Okafor",
+						"text": "Je suis coincée au centre ! Le terminal ouvre la porte est.",
+						"seconds": 7.0
+					}
+				],
+				"else": []
+			},
+			{
+				"id": "t2",
+				"name": "Porte",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "interaction",
+					"obj": 2
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Porte ouverte : en route vers l'hélicoptère !"
+					},
+					{
+						"type": "marker",
+						"obj": 4,
+						"text": "Hélicoptère",
+						"seconds": 15.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"......................................................",
+		".................................##...................",
+		"........MM.......###.............##.....#####........S",
+		"...BBB..MM.......##.....................#####.........",
+		"...BBB...........#......................#####.........",
+		"...BBB..................................#####.........",
+		"........................................#####.........",
+		"........................................#####.........",
+		"......................................................",
+		"..MM.....EE...........................................",
+		"..MM.....E..........WWWWWWWWWWWWWWW...................",
+		"....................W.............W...................",
+		"....................W.............W...................",
+		"....................W.............W...................",
+		"..................................W...................",
+		"..................................W...................",
+		"....................W.............W...................",
+		"................##..W.............W...................",
+		"............######..W.............W...................",
+		"............####....W.............W...................",
+		"............####....WWWWWWWWWWWWWWW...................",
+		"............####......................................",
+		"............####............##..........#####.........",
+		"............####............##..........#####.........",
+		"............####........................#####.........",
+		"........................................#####.........",
+		".................###....................#####.........",
+		".................##.....................#####.........",
+		".................#....................................",
+		"..............................S......................."
+	]
+}

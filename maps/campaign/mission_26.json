@@ -1,0 +1,846 @@
+{
+	"version": 2,
+	"name": "La marée",
+	"ground": "mars",
+	"waves": 15,
+	"difficulty": 1.25,
+	"interval": 28.0,
+	"objectives": [],
+	"mission": {
+		"type": "waves",
+		"briefing": "La Ruche jette tout ce qu'elle a. Quinze vagues, et un monstre à la fin.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "deco",
+			"cell": [
+				46,
+				9
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 2,
+			"kind": "deco",
+			"cell": [
+				1,
+				30
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 3,
+			"kind": "deco",
+			"cell": [
+				43,
+				22
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 4,
+			"kind": "deco",
+			"cell": [
+				22,
+				29
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 5,
+			"kind": "deco",
+			"cell": [
+				45,
+				15
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 6,
+			"kind": "deco",
+			"cell": [
+				11,
+				7
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 7,
+			"kind": "deco",
+			"cell": [
+				23,
+				7
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 8,
+			"kind": "deco",
+			"cell": [
+				48,
+				11
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 9,
+			"kind": "deco",
+			"cell": [
+				22,
+				9
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 10,
+			"kind": "deco",
+			"cell": [
+				25,
+				6
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				12,
+				3
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				23,
+				10
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				48,
+				20
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				26,
+				3
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				37,
+				18
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				45,
+				27
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				2,
+				19
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				10,
+				6
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				29,
+				22
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				46,
+				23
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				4,
+				26
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				48,
+				9
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				21,
+				2
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				15,
+				12
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				7,
+				30
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				19,
+				19
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				37,
+				24
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				17,
+				15
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Survivre aux 15 vagues",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_waves",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"waves": 0
+			},
+			{
+				"id": "o2",
+				"name": "Abattre le monstre de la dernière vague",
+				"desc": "Bonus : 300 essence.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 300
+				},
+				"what": "boss",
+				"targets": [],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Monstre",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "wave_started",
+					"wave": "",
+					"n": 15
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Le monstre de la Ruche arrive !"
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {
+		"mode": "custom",
+		"list": [
+			{
+				"id": "w1",
+				"name": "Marée 1",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.06,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "normal",
+						"count": 10,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w2",
+				"name": "Marée 2",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.12,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "fast",
+						"count": 12,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w3",
+				"name": "Marée 3",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.18,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "spitter",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "normal",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w4",
+				"name": "Marée 4",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.24,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "armored",
+						"count": 4,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "swarmer",
+						"count": 12,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w5",
+				"name": "Marée 5",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.3,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "flying",
+						"count": 8,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w6",
+				"name": "Marée 6",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.3599999999999999,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "shell",
+						"count": 5,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "normal",
+						"count": 10,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w7",
+				"name": "Marée 7",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.42,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "brute",
+						"count": 3,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "fast",
+						"count": 10,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w8",
+				"name": "Marée 8",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.48,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "siege",
+						"count": 3,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "spitter",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w9",
+				"name": "Marée 9",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.54,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "swarmer",
+						"count": 24,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w10",
+				"name": "Marée 10",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.6,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "armored",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "flying",
+						"count": 8,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w11",
+				"name": "Marée 11",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.66,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "brute",
+						"count": 5,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "shell",
+						"count": 5,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w12",
+				"name": "Marée 12",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.72,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "normal",
+						"count": 20,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "siege",
+						"count": 3,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w13",
+				"name": "Marée 13",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.78,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "flying",
+						"count": 14,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "fast",
+						"count": 14,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w14",
+				"name": "Marée 14",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.8399999999999999,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "brute",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "armored",
+						"count": 6,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "spitter",
+						"count": 8,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			},
+			{
+				"id": "w15",
+				"name": "Marée 15",
+				"start": "auto",
+				"delay": 40.0,
+				"objective": "",
+				"order": "progressive",
+				"spacing": 0.9,
+				"hp": 1.9,
+				"behavior": "base",
+				"target": -1,
+				"zone": -1,
+				"repeat": 0,
+				"every": 30.0,
+				"groups": [
+					{
+						"type": "boss",
+						"count": 1,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					},
+					{
+						"type": "normal",
+						"count": 16,
+						"spawn": "",
+						"escort": 0,
+						"escort_type": "normal"
+					}
+				]
+			}
+		]
+	},
+	"factions": {},
+	"layout": [
+		".........................S........................",
+		"..................................................",
+		".................................................S",
+		"..................................................",
+		"................###...............................",
+		"................###...............................",
+		"................###...............................",
+		"................###...............................",
+		"................###...............................",
+		"........MM........................................",
+		"........MM........................................",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"...BBB............................................",
+		"...BBB......EE...................................S",
+		"...BBB......E.....................................",
+		"..................................................",
+		"..................................................",
+		"...............###................................",
+		"...............##..##.............................",
+		"........MM.....#...##.............................",
+		"........MM........................................",
+		".........................###......................",
+		"................###......##..###...##.............",
+		"................###..........##....#..............",
+		"................###...............................",
+		"................###...............................",
+		"................###...............................",
+		".................................................S",
+		"..................................................",
+		".........................S........................"
+	]
+}

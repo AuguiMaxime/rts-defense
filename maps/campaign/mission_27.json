@@ -1,0 +1,587 @@
+{
+	"version": 2,
+	"name": "Sabotage",
+	"ground": "metal",
+	"waves": 10,
+	"difficulty": 1.2,
+	"interval": 40.0,
+	"objectives": [],
+	"mission": {
+		"type": "destroy_base",
+		"briefing": "La forteresse de la Ruche est protégée par un bouclier. Sabote les trois terminaux de contrôle : le générateur deviendra vulnérable. Détruis-le, puis la forteresse.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "terminal",
+			"cell": [
+				22,
+				4
+			],
+			"time": 6.0,
+			"name": "Terminal 1"
+		},
+		{
+			"id": 2,
+			"kind": "terminal",
+			"cell": [
+				30,
+				15
+			],
+			"time": 6.0,
+			"name": "Terminal 2"
+		},
+		{
+			"id": 3,
+			"kind": "terminal",
+			"cell": [
+				22,
+				27
+			],
+			"time": 6.0,
+			"name": "Terminal 3"
+		},
+		{
+			"id": 4,
+			"kind": "structure",
+			"cell": [
+				34,
+				26
+			],
+			"type": "e_generator",
+			"name": "Générateur",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 5,
+			"kind": "structure",
+			"cell": [
+				45,
+				14
+			],
+			"type": "e_hq",
+			"name": "Forteresse",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 6,
+			"kind": "shield",
+			"cell": [
+				46,
+				15
+			],
+			"radius": 7.0,
+			"link": 4,
+			"name": "Bouclier"
+		},
+		{
+			"id": 7,
+			"kind": "structure",
+			"cell": [
+				41,
+				12
+			],
+			"type": "e_tower_laser",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 8,
+			"kind": "structure",
+			"cell": [
+				41,
+				19
+			],
+			"type": "e_tower_laser",
+			"hp_mul": 1.35
+		},
+		{
+			"id": 9,
+			"kind": "enemy",
+			"cell": [
+				21,
+				6
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 10,
+			"kind": "enemy",
+			"cell": [
+				22,
+				6
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 11,
+			"kind": "enemy",
+			"cell": [
+				31,
+				13
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 12,
+			"kind": "enemy",
+			"cell": [
+				32,
+				13
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 13,
+			"kind": "enemy",
+			"cell": [
+				21,
+				25
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 14,
+			"kind": "enemy",
+			"cell": [
+				22,
+				25
+			],
+			"type": "spitter",
+			"behavior": "guard",
+			"hp_mul": 1.4,
+			"dmg_mul": 1.2
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				18,
+				29
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				44,
+				2
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				45,
+				3
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				18,
+				19
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				26,
+				16
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				27,
+				15
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				48,
+				4
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				49,
+				5
+			],
+			"sprite": "lampadaire_2",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				19,
+				18
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				10,
+				13
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				50,
+				26
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				7,
+				29
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				41,
+				20
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				44,
+				24
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				29,
+				29
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				10,
+				4
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				31,
+				19
+			],
+			"sprite": "plaque_egout_2",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				31,
+				2
+			],
+			"sprite": "debris_metal_2",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				47,
+				3
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				17,
+				5
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 35,
+			"kind": "deco",
+			"cell": [
+				17,
+				11
+			],
+			"sprite": "generateur_2",
+			"block": false
+		},
+		{
+			"id": 36,
+			"kind": "deco",
+			"cell": [
+				31,
+				18
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 37,
+			"kind": "deco",
+			"cell": [
+				34,
+				1
+			],
+			"sprite": "barils_3",
+			"block": false
+		},
+		{
+			"id": 38,
+			"kind": "deco",
+			"cell": [
+				26,
+				21
+			],
+			"sprite": "debris_metal",
+			"block": false
+		},
+		{
+			"id": 39,
+			"kind": "deco",
+			"cell": [
+				3,
+				21
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 40,
+			"kind": "deco",
+			"cell": [
+				12,
+				3
+			],
+			"sprite": "caisses",
+			"block": false
+		},
+		{
+			"id": 41,
+			"kind": "deco",
+			"cell": [
+				5,
+				5
+			],
+			"sprite": "plaque_egout",
+			"block": false
+		},
+		{
+			"id": 42,
+			"kind": "deco",
+			"cell": [
+				12,
+				7
+			],
+			"sprite": "barils_3",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Saboter les 3 terminaux",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "interact",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"targets": [
+					1,
+					2,
+					3
+				],
+				"count": 0
+			},
+			{
+				"id": "o2",
+				"name": "Détruire le générateur",
+				"desc": "",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o1"
+				],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "targets",
+				"targets": [
+					4
+				],
+				"count": 0
+			},
+			{
+				"id": "o3",
+				"name": "Raser la forteresse",
+				"desc": "",
+				"kind": "main",
+				"start": "after",
+				"after": [
+					"o2"
+				],
+				"type": "destroy",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"what": "bases",
+				"targets": [],
+				"count": 0
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Sabotage complet",
+				"enabled": true,
+				"once": true,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "objective_done",
+					"objective": "o1"
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "alert",
+						"text": "Les défenses du générateur sont tombées : détruis-le !"
+					},
+					{
+						"type": "marker",
+						"obj": 4,
+						"text": "Générateur",
+						"seconds": 15.0
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"......................................................",
+		"...............###....................................",
+		"...............##....................................S",
+		"...............#......................................",
+		"..##..................................................",
+		"..#...................................................",
+		"......................................................",
+		"......................................................",
+		"......................................WWWWWWWWWWWWWWW.",
+		"........MM............................W.............W.",
+		"........MM............................W.............W.",
+		"......................................W.............W.",
+		"......................................W.............W.",
+		"......................................W.............W.",
+		"...BBB................................W.............W.",
+		"...BBB......EE......................................W.",
+		"...BBB......E.......................................W.",
+		"......................................W..##.........W.",
+		"......................................W..#..........W.",
+		"......................................W......###....W.",
+		"......................................W......##.....W.",
+		"........MM............................W.............W.",
+		"........MM............................W.............W.",
+		"......................................WWWWWWWWWWWWWWW.",
+		"......................................................",
+		"......................................................",
+		"......................................................",
+		".................................##...................",
+		".................................#....................",
+		".....................................................S",
+		"......................................................",
+		"......................................................"
+	]
+}

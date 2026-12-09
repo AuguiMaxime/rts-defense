@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Génère les 10 missions de la campagne (maps/campaign/*.json).
+"""Génère les 30 missions de la campagne (maps/campaign/mission_XX.json) : acte 1 ici, actes 2 et 3
+dans campaign_acts.py.
 
 Chaque mission est décrite ici (carte, objets, objectifs, déclencheurs, vagues) puis écrite au format
 de l'éditeur : on peut ensuite l'ouvrir et la retoucher dans l'éditeur de missions.
@@ -834,11 +835,14 @@ MISSIONS = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10]
 
 
 def main():
+    import campaign_acts  # actes 2 et 3 (missions 11 à 30)
     os.makedirs(OUT, exist_ok=True)
     levels = []
-    for i, build in enumerate(MISSIONS, 1):
+    dress_all = dict(DRESS)
+    dress_all.update(campaign_acts.DRESS)
+    for i, build in enumerate(MISSIONS + campaign_acts.MISSIONS, 1):
         m = build()
-        dress(m, 1000 + i, **DRESS.get(i, {}))
+        dress(m, 1000 + i, **dress_all.get(i, {}))
         # Déclencheurs vides (gardés pour la lisibilité dans l'éditeur) : retirés.
         m.triggers = [t for t in m.triggers if t["actions"] or t["else"]]
         d = m.to_dict()

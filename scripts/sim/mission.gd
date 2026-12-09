@@ -153,7 +153,7 @@ func _spawn(w: GameWorld, ent: Dictionary, waypoints: Array) -> void:
 	var at := Vector2(c) + Vector2(0.5, 0.5)
 	match str(ent.get("kind", "")):
 		"bot_start":
-			w.add_bot(c, int(ent.get("team", 1)))
+			w.add_bot(c, int(ent.get("team", 1)), ent)
 		"structure":
 			if not Balance.ENEMY_STRUCTURES.has(ent.type):
 				return

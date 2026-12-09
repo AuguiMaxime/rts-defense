@@ -1,0 +1,485 @@
+{
+	"version": 2,
+	"name": "Tempête d'essence",
+	"ground": "mars",
+	"waves": 12,
+	"difficulty": 0.95,
+	"interval": 36.0,
+	"objectives": [],
+	"mission": {
+		"type": "waves",
+		"briefing": "Deux extracteurs pompent l'essence dont la contre-offensive a besoin. La Ruche le sait. Protège-les jusqu'à la fin des vagues.",
+		"params": {},
+		"waves_enabled": true
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "defend",
+			"cell": [
+				15,
+				7
+			],
+			"type": "forge",
+			"name": "Extracteur 1",
+			"hp_mul": 3.5
+		},
+		{
+			"id": 2,
+			"kind": "ally_tower",
+			"cell": [
+				18,
+				7
+			],
+			"type": "gun",
+			"level": 1
+		},
+		{
+			"id": 3,
+			"kind": "ally_tower",
+			"cell": [
+				18,
+				9
+			],
+			"type": "cannon",
+			"level": 1
+		},
+		{
+			"id": 4,
+			"kind": "defend",
+			"cell": [
+				15,
+				22
+			],
+			"type": "forge",
+			"name": "Extracteur 2",
+			"hp_mul": 3.5
+		},
+		{
+			"id": 5,
+			"kind": "ally_tower",
+			"cell": [
+				18,
+				22
+			],
+			"type": "gun",
+			"level": 1
+		},
+		{
+			"id": 6,
+			"kind": "ally_tower",
+			"cell": [
+				18,
+				24
+			],
+			"type": "cannon",
+			"level": 1
+		},
+		{
+			"id": 7,
+			"kind": "deco",
+			"cell": [
+				4,
+				11
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 8,
+			"kind": "deco",
+			"cell": [
+				32,
+				16
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 9,
+			"kind": "deco",
+			"cell": [
+				1,
+				30
+			],
+			"sprite": "flaque_acide_3",
+			"block": false
+		},
+		{
+			"id": 10,
+			"kind": "deco",
+			"cell": [
+				10,
+				29
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				22,
+				4
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				12,
+				19
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				44,
+				7
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				5,
+				29
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				26,
+				6
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				45,
+				8
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				32,
+				7
+			],
+			"sprite": "champignon_alien",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				37,
+				7
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				19,
+				16
+			],
+			"sprite": "plante_alien",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				2,
+				21
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				4,
+				24
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				14,
+				3
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				21,
+				9
+			],
+			"sprite": "os_creature_3",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				24,
+				8
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				13,
+				12
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				9,
+				3
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				43,
+				29
+			],
+			"sprite": "cristal_essence_3",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				46,
+				29
+			],
+			"sprite": "champignon_alien_2",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				7,
+				3
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				1,
+				26
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				25,
+				9
+			],
+			"sprite": "cratere",
+			"block": false
+		},
+		{
+			"id": 32,
+			"kind": "deco",
+			"cell": [
+				39,
+				28
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		},
+		{
+			"id": 33,
+			"kind": "deco",
+			"cell": [
+				14,
+				28
+			],
+			"sprite": "plante_alien_2",
+			"block": false
+		},
+		{
+			"id": 34,
+			"kind": "deco",
+			"cell": [
+				28,
+				13
+			],
+			"sprite": "plante_alien_3",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [
+			{
+				"id": "o1",
+				"name": "Survivre aux 12 vagues",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "survive_waves",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"waves": 0
+			},
+			{
+				"id": "o2",
+				"name": "Protéger les extracteurs",
+				"desc": "",
+				"kind": "main",
+				"start": "visible",
+				"after": [],
+				"type": "protect",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 0,
+					"essence": 0
+				},
+				"targets": [],
+				"time": 0.0
+			},
+			{
+				"id": "o3",
+				"name": "Avoir 600 essence en réserve",
+				"desc": "Bonus : 200 métal.",
+				"kind": "secondary",
+				"start": "visible",
+				"after": [],
+				"type": "condition",
+				"deadline": 0.0,
+				"fail_dead": [],
+				"reward": {
+					"metal": 200,
+					"essence": 0
+				},
+				"cond": {
+					"op": "and",
+					"items": [
+						{
+							"type": "resources",
+							"res": "essence",
+							"cmp": ">=",
+							"value": 600
+						}
+					]
+				}
+			}
+		],
+		"triggers": [
+			{
+				"id": "t1",
+				"name": "Débit",
+				"enabled": true,
+				"once": false,
+				"priority": 0,
+				"delay": 0.0,
+				"event": {
+					"type": "every",
+					"seconds": 30.0
+				},
+				"cond": {
+					"op": "and",
+					"items": []
+				},
+				"actions": [
+					{
+						"type": "give",
+						"res": "essence",
+						"amount": 30
+					}
+				],
+				"else": []
+			}
+		],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"..................................................",
+		"..................................................",
+		".................................................S",
+		"..................................................",
+		".............EE.........##........................",
+		".............E..........##........................",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"........MM........................................",
+		"........MM........................................",
+		"......................................##..........",
+		"......................................##..........",
+		"..................................................",
+		"...BBB............................................",
+		"...BBB......................EE....................",
+		"...BBB......................E....................S",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"..................................................",
+		"........MM................###.....................",
+		"........MM................##.......##.............",
+		"..........................#........##.........###.",
+		"..............................................##..",
+		"..............................................#...",
+		".............EE...................................",
+		".............E....................................",
+		"..................................................",
+		".................................................S",
+		"..................................................",
+		".................................................."
+	]
+}

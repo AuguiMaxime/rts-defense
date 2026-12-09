@@ -176,8 +176,8 @@ func _mission_type() -> void:
 	var m := {"tab": "mission"}
 	match str(doc.mission.get("type", "waves")):
 		"destroy_base":
-			if not kinds.has("structure:e_hq"):
-				_warn("Pose une BASE ENNEMIE (onglet Objets)", m)
+			if not kinds.has("structure:e_hq") and not kinds.has("bot_start") and not kinds.has("structure:e_barracks"):
+				_warn("Pose une BASE ENNEMIE ou un DÉPART DE BOT (onglet Objets)", m)
 		"skirmish":
 			if not kinds.has("bot_start"):
 				_warn("Pose le DÉPART DU BOT 1 (onglet Objets, catégorie Escarmouche)", m)

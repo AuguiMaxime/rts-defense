@@ -291,14 +291,25 @@ func take_events() -> Array[Dictionary]:
 
 ## Escarmouche : ajoute un bot dont le QG est posé sur la case `c`. L'armée et le niveau viennent
 ## de la configuration (skirmish.faction / skirmish.level, ou faction2 / level2 pour le second bot).
-func add_bot(c: Vector2i, team: int) -> void:
-	if team >= 2 and not bool(skirmish.get("two_bots", false)):
+## En campagne (pas de réglages d'escarmouche), l'objet de l'éditeur fixe l'armée et le niveau
+## ("faction", "level") ; ses champs name / hp_mul s'appliquent au QG et son id devient l'eid du QG.
+func add_bot(c: Vector2i, team: int, ent: Dictionary = {}) -> void:
+	var in_skirmish := not skirmish.is_empty()
+	if in_skirmish and team >= 2 and not bool(skirmish.get("two_bots", false)):
 		return # carte 2v2 jouée en 1v1 : le second QG reste vide
-	var fac := str(skirmish.get("faction2" if team >= 2 else "faction", "ruche"))
-	var lvl := str(skirmish.get("level", "medium"))
-	if fac == "random":
+	var fac := str(skirmish.get("faction2" if team >= 2 else "faction", "")) if in_skirmish else str(ent.get("faction_bot", "ruche"))
+	var lvl := str(skirmish.get("level", "medium")) if in_skirmish else str(ent.get("level", "medium"))
+	if fac == "random" or fac == "":
 		fac = BotAI.FACTIONS.keys()[_rng.randi() % BotAI.FACTIONS.size()]
-	bots.append(BotAI.create(self, bots.size(), c, fac, lvl))
+	var b := BotAI.create(self, bots.size(), c, fac, lvl)
+	b.hq.eid = int(ent.get("id", -1))
+	if ent.has("hp_mul"):
+		b.hq.max_hp = roundi(b.hq.max_hp * float(ent.hp_mul))
+		b.hq.hp = b.hq.max_hp
+	if ent.has("first_attack"):
+		b.lv = b.lv.duplicate()
+		b.lv.first_attack = float(ent.first_attack)
+	bots.append(b)
 
 
 func spawn_enemy(type_name: String, cell: Vector2i, hp_scale: float) -> Enemy:

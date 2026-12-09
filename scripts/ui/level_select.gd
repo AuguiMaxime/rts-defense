@@ -51,7 +51,7 @@ func _level_card(l: Dictionary) -> PanelContainer:
 	card.add_child(v)
 
 	var top := Ui.hbox(8)
-	top.add_child(Ui.label("MISSION %02d" % l.id, 18, Ui.CYAN, true))
+	top.add_child(Ui.label("ACTE %d · MISSION %02d" % [int(l.get("act", 1)), l.id], 18, Ui.CYAN, true))
 	top.add_child(Ui.spacer())
 	var mtype := str(map.mission.get("type", "waves"))
 	top.add_child(Ui.label(str(Mission.TYPE_NAMES.get(mtype, "Défense")).to_upper(), 18, Ui.GOLD, true))

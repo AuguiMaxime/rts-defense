@@ -4,7 +4,7 @@ extends SceneTree
 
 
 func _init() -> void:
-	for lvl in [1, 2, 3, 5, 9, 10]:
+	for lvl in [1, 2, 3, 5, 9, 10, 13, 15, 18, 26]:
 		var m := MapData.load_from("res://maps/campaign/mission_%02d.json" % lvl)
 		var cfg: Dictionary = load("res://tests/campaign_check.gd").config_of(m)
 		var w := GameWorld.new(MapLoader.from_layout(m.LAYOUT), cfg)
@@ -31,21 +31,25 @@ func _play(w: GameWorld, secs: float) -> String:
 		path = w.mission.route_cells.duplicate()
 		bc = Vector2(path[path.size() / 2])
 	elif not w.mission.defend_ids.is_empty():
-		var o: Variant = w.site_by_id(w.mission.defend_ids[0])
-		if o != null:
-			bc = GameWorld.obj_pos(o)
-			path.clear()
-			for a in 16:
-				path.append(Vector2i(bc + Vector2(cos(a * TAU / 16), sin(a * TAU / 16)) * 3.0))
+		# Tous les bâtiments à défendre : des tourelles autour de chacun, à tour de rôle.
+		path.clear()
+		for a in 16:
+			for sid in w.mission.defend_ids:
+				var o: Variant = w.site_by_id(sid)
+				if o != null:
+					var oc := GameWorld.obj_pos(o)
+					path.append(Vector2i(oc + Vector2(cos(a * TAU / 16), sin(a * TAU / 16)) * 3.0))
+		bc = Vector2(path[0])
 	# Cases candidates : à côté du chemin, entre 3 et 14 cases de la base, les plus proches d'abord.
 	var spots: Array[Vector2i] = []
 	for c in path:
 		for d in [Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2), Vector2i(2, 2), Vector2i(-2, -2)]:
 			var s: Vector2i = c + d
 			var dist := Vector2(s).distance_to(bc)
-			if dist >= 2.0 and dist <= 14.0 and not spots.has(s):
+			if (dist >= 2.0 and dist <= 14.0 or w.mission.defend_ids.size() > 1) and not spots.has(s):
 				spots.append(s)
-	spots.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return Vector2(a).distance_to(bc) < Vector2(b).distance_to(bc))
+	if w.mission.defend_ids.size() <= 1:
+		spots.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return Vector2(a).distance_to(bc) < Vector2(b).distance_to(bc))
 	var built := 0
 	var kinds := ["gun", "gun", "cannon", "gun", "missile", "cannon", "gun", "flame"]
 	if not w.mission.defend_ids.is_empty():

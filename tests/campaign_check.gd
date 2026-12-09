@@ -14,7 +14,7 @@ static func config_of(m: MapData) -> Dictionary:
 
 
 func _init() -> void:
-	for i in range(1, 11):
+	for i in range(1, Content.LEVELS.size() + 1):
 		var path := "res://maps/campaign/mission_%02d.json" % i
 		var m := MapData.load_from(path)
 		var d := EditorDoc.from_map(m)
@@ -38,7 +38,7 @@ func _init() -> void:
 		print("   déclencheurs " + ", ".join(fired))
 	print("== Parcours de victoire (unités téléportées, ennemis effacés)")
 	var fails := 0
-	for i in range(1, 11):
+	for i in range(1, Content.LEVELS.size() + 1):
 		var r := _win_path(i)
 		print("   %02d %s" % [i, r])
 		if not r.begins_with("GAGNÉ"):
@@ -182,5 +182,88 @@ func _win_path(i: int) -> String:
 			_run(3)
 			_kill(_eid_named(m, "Ruche-Mère"))
 			_run(3)
+		_:
+			_auto_win()
 	var st: String = {GameWorld.State.WON: "GAGNÉ", GameWorld.State.LOST: "PERDU"}.get(w.state, "EN COURS")
 	return "%s t=%d %s %s" % [st, int(w.time), _states(), w.scenario.end_text]
+
+
+func _zone(eid: int) -> Dictionary:
+	for z in w.mission.zones:
+		if int(z.eid) == eid:
+			return z
+	return {}
+
+
+func _units_at(p: Vector2, n: int) -> void:
+	for k in n:
+		_unit(p + Vector2((k % 3) * 0.35 - 0.35, (k / 3) * 0.35))
+
+
+## Parcours de victoire générique (missions 11 et plus) : remplit chaque objectif principal actif
+## selon son type (unités téléportées, cibles détruites), puis laisse le temps passer.
+func _auto_win() -> void:
+	_run(2) # laisse les objectifs compter leurs cibles une première fois
+	for loop in 60:
+		if w.state != GameWorld.State.PLAYING:
+			return
+		for o in w.scenario.objectives:
+			if o.state != "active" or o.def.get("kind", "main") != "main":
+				continue
+			var d: Dictionary = o.def
+			match str(d.type):
+				"destroy":
+					match str(d.get("what", "targets")):
+						"targets":
+							for id in d.get("targets", []):
+								_kill(int(id))
+						"bases", "structures":
+							for e in w.enemies:
+								if e.is_structure() and (str(d.what) == "structures" or Balance.BASE_TYPES.has(e.type)):
+									e.invulnerable = false
+									e.shielded = false
+									e.hp = 0
+						"boss":
+							for e in w.enemies:
+								if e.is_boss():
+									e.hp = 0
+				"capture", "control":
+					var zs: Array = d.get("zones", []).map(func(x: Variant) -> int: return int(x))
+					for z in w.mission.zones:
+						if (zs.is_empty() and z.role == "capture") or zs.has(int(z.eid)):
+							if loop % 3 == 0:
+								_units_at(z.pos, 3)
+				"hold":
+					if loop % 3 == 0:
+						_units_at(_zone(int(d.zone)).get("pos", Vector2.ZERO), 3)
+				"reach":
+					if loop % 2 == 0:
+						_units_at(_zone(int(d.zone)).get("pos", Vector2.ZERO), int(d.get("count", 1)))
+				"route":
+					var u := _unit(w.base_center() + Vector2(3, 0))
+					for zid in d.get("zones", []):
+						u.pos = _zone(int(zid)).get("pos", u.pos)
+						_run(1)
+				"interact":
+					for id in d.get("targets", []):
+						for t in w.mission.terminals + w.mission.prisoners:
+							if int(t.eid) == int(id) and loop % 3 == 0:
+								_units_at(Vector2(t.cell) + Vector2(0.5, 1.5), 2)
+				"collect":
+					for k in w.mission.pickups:
+						if not k.taken:
+							_unit(Vector2(k.cell) + Vector2(0.5, 0.5))
+				"escort":
+					var vip: Unit = w.mission.vip
+					if vip != null:
+						for z in w.mission.zones:
+							if z.role == "trigger":
+								vip.pos = z.pos
+								_run(1)
+						vip.pos = _zone(int(d.get("zone", -1))).get("pos", vip.pos)
+				"convoys_destroyed":
+					for e in w.enemies:
+						if e.neutral and e.hp > 0:
+							w._damage_enemy(e, 99999)
+		_run(20)
+

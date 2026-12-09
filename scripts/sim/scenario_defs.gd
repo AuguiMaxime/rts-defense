@@ -138,7 +138,8 @@ const OBJECTIVE_TYPES := {
 	"control": {"label": "Contrôler des secteurs ensemble", "params": [["zones", "zones", "Zones", []], ["time", "float", "Pendant (s)", 30.0]]},
 	"interact": {"label": "Interagir avec des objets", "params": [["targets", "objs", "Objets (terminal, prisonniers, objet…)", []], ["count", "int", "Nombre requis (0 = tous)", 0]]},
 	"collect": {"label": "Récupérer des objets", "params": [["count", "int", "Objets requis", 1]]},
-	"condition": {"label": "Condition personnalisée", "params": [["cond", "cond", "Condition", {}]]},
+	"condition": {"label": "Condition personnalisée", "params": [["cond", "cond", "Condition", {}],
+			["at_end", "bool", "Jugée à la fin (réussie à la victoire si toujours vraie, échouée dès qu'elle devient fausse)", false]]},
 	"compound": {"label": "Combinaison d'objectifs", "params": [["children", "objectives", "Objectifs", []], ["mode", "choice", "Règle", "all", [["all", "Tous (ET)"], ["any", "Un seul suffit (OU)"], ["atleast", "Au moins X"], ["none", "Aucun (NON)"]]], ["n", "int", "X", 1]]},
 }
 

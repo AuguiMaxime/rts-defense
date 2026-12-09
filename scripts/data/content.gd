@@ -239,17 +239,39 @@ const MISSIONS: Array[Dictionary] = [
 ]
 const DAILY_LOGIN_GOLD := 10
 
+## Actes de la campagne (titre affiché au-dessus des missions).
+const ACTS := {1: "ACTE 1 · ALERTE ROUGE", 2: "ACTE 2 · CONTRE-OFFENSIVE", 3: "ACTE 3 · LE CŒUR DE LA RUCHE"}
 const LEVELS: Array[Dictionary] = [
-	{"id": 1, "map": "res://maps/campaign/mission_01.json", "waves": 8, "difficulty": 0.9, "interval": 34.0},
-	{"id": 2, "map": "res://maps/campaign/mission_02.json", "waves": 9, "difficulty": 0.9, "interval": 32.0},
-	{"id": 3, "map": "res://maps/campaign/mission_03.json", "waves": 12, "difficulty": 1.0, "interval": 36.0},
-	{"id": 4, "map": "res://maps/campaign/mission_04.json", "waves": 6, "difficulty": 1.0, "interval": 40.0},
-	{"id": 5, "map": "res://maps/campaign/mission_05.json", "waves": 40, "difficulty": 1.1, "interval": 24.0},
-	{"id": 6, "map": "res://maps/campaign/mission_06.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
-	{"id": 7, "map": "res://maps/campaign/mission_07.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
-	{"id": 8, "map": "res://maps/campaign/mission_08.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
-	{"id": 9, "map": "res://maps/campaign/mission_09.json", "waves": 30, "difficulty": 0.95, "interval": 32.0},
-	{"id": 10, "map": "res://maps/campaign/mission_10.json", "waves": 8, "difficulty": 1.2, "interval": 45.0},
+	{"id": 1, "act": 1, "map": "res://maps/campaign/mission_01.json", "waves": 8, "difficulty": 0.9, "interval": 34.0},
+	{"id": 2, "act": 1, "map": "res://maps/campaign/mission_02.json", "waves": 9, "difficulty": 0.9, "interval": 32.0},
+	{"id": 3, "act": 1, "map": "res://maps/campaign/mission_03.json", "waves": 12, "difficulty": 1.0, "interval": 36.0},
+	{"id": 4, "act": 1, "map": "res://maps/campaign/mission_04.json", "waves": 6, "difficulty": 1.0, "interval": 40.0},
+	{"id": 5, "act": 1, "map": "res://maps/campaign/mission_05.json", "waves": 40, "difficulty": 1.1, "interval": 24.0},
+	{"id": 6, "act": 1, "map": "res://maps/campaign/mission_06.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
+	{"id": 7, "act": 1, "map": "res://maps/campaign/mission_07.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
+	{"id": 8, "act": 1, "map": "res://maps/campaign/mission_08.json", "waves": 10, "difficulty": 1.0, "interval": 40.0},
+	{"id": 9, "act": 1, "map": "res://maps/campaign/mission_09.json", "waves": 30, "difficulty": 0.95, "interval": 32.0},
+	{"id": 10, "act": 1, "map": "res://maps/campaign/mission_10.json", "waves": 8, "difficulty": 1.2, "interval": 45.0},
+	{"id": 11, "act": 2, "map": "res://maps/campaign/mission_11.json", "waves": 0, "difficulty": 1.0, "interval": 30.0},
+	{"id": 12, "act": 2, "map": "res://maps/campaign/mission_12.json", "waves": 10, "difficulty": 1.05, "interval": 34.0},
+	{"id": 13, "act": 2, "map": "res://maps/campaign/mission_13.json", "waves": 12, "difficulty": 1.05, "interval": 32.0},
+	{"id": 14, "act": 2, "map": "res://maps/campaign/mission_14.json", "waves": 10, "difficulty": 1.05, "interval": 40.0},
+	{"id": 15, "act": 2, "map": "res://maps/campaign/mission_15.json", "waves": 40, "difficulty": 1.1, "interval": 26.0},
+	{"id": 16, "act": 2, "map": "res://maps/campaign/mission_16.json", "waves": 8, "difficulty": 1.0, "interval": 40.0},
+	{"id": 17, "act": 2, "map": "res://maps/campaign/mission_17.json", "waves": 0, "difficulty": 1.0, "interval": 30.0},
+	{"id": 18, "act": 2, "map": "res://maps/campaign/mission_18.json", "waves": 12, "difficulty": 1.1, "interval": 30.0},
+	{"id": 19, "act": 2, "map": "res://maps/campaign/mission_19.json", "waves": 6, "difficulty": 1.0, "interval": 50.0},
+	{"id": 20, "act": 2, "map": "res://maps/campaign/mission_20.json", "waves": 0, "difficulty": 1.15, "interval": 30.0},
+	{"id": 21, "act": 3, "map": "res://maps/campaign/mission_21.json", "waves": 10, "difficulty": 1.15, "interval": 32.0},
+	{"id": 22, "act": 3, "map": "res://maps/campaign/mission_22.json", "waves": 12, "difficulty": 1.15, "interval": 30.0},
+	{"id": 23, "act": 3, "map": "res://maps/campaign/mission_23.json", "waves": 10, "difficulty": 1.1, "interval": 34.0},
+	{"id": 24, "act": 3, "map": "res://maps/campaign/mission_24.json", "waves": 8, "difficulty": 1.15, "interval": 45.0},
+	{"id": 25, "act": 3, "map": "res://maps/campaign/mission_25.json", "waves": 0, "difficulty": 1.2, "interval": 30.0},
+	{"id": 26, "act": 3, "map": "res://maps/campaign/mission_26.json", "waves": 15, "difficulty": 1.25, "interval": 28.0},
+	{"id": 27, "act": 3, "map": "res://maps/campaign/mission_27.json", "waves": 10, "difficulty": 1.2, "interval": 40.0},
+	{"id": 28, "act": 3, "map": "res://maps/campaign/mission_28.json", "waves": 12, "difficulty": 1.2, "interval": 34.0},
+	{"id": 29, "act": 3, "map": "res://maps/campaign/mission_29.json", "waves": 0, "difficulty": 1.25, "interval": 30.0},
+	{"id": 30, "act": 3, "map": "res://maps/campaign/mission_30.json", "waves": 8, "difficulty": 1.35, "interval": 45.0},
 ]
 
 
