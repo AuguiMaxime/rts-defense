@@ -17,7 +17,7 @@ const SKIRMISH_MAP := "res://maps/campaign/skirmish_04.json"
 
 static func skirmish_opts(level_id: int) -> Dictionary:
 	var lvl: String = BotAI.LEVEL_ORDER[clampi(level_id - SKIRMISH_ID, 0, BotAI.LEVEL_ORDER.size() - 1)]
-	return {"map": SKIRMISH_MAP, "faction": "random", "faction2": "random", "level": lvl, "two_bots": true}
+	return {"map": SKIRMISH_MAP, "faction": "random", "faction2": "random", "level": lvl, "style": "random", "bots": 2}
 
 
 func _ready() -> void:

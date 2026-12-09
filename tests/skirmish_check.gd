@@ -11,20 +11,21 @@ func _init() -> void:
 	var maps := ["res://maps/campaign/skirmish_01.json"] if quick else [
 			"res://maps/campaign/skirmish_01.json", "res://maps/campaign/skirmish_02.json",
 			"res://maps/campaign/skirmish_03.json", "res://maps/campaign/skirmish_04.json"]
-	var combos := [["ruche", "medium"], ["human", "hard"]] if quick else [
-			["ruche", "easy"], ["ruche", "medium"], ["human", "hard"], ["ruche", "titan"], ["human", "titan"]]
+	var combos := [["ruche", "medium", "normal"], ["human", "hard", "offensive"], ["ruche", "medium", "defensive"]] if quick else [
+			["ruche", "easy", "normal"], ["ruche", "medium", "offensive"], ["human", "medium", "defensive"], ["human", "hard", "normal"],
+			["ruche", "titan", "offensive"], ["human", "titan", "defensive"]]
 	for path in maps:
 		var m := MapData.load_from(path)
 		for cb in combos:
-			_run(m, cb[0], cb[1], 480.0)
+			_run(m, cb[0], cb[1], cb[2], 480.0)
 	_win_test()
 	print("RESULTAT ESCARMOUCHE : %s" % ("OK" if fails == 0 else "%d ÉCHEC(S)" % fails))
 	quit()
 
 
-func _config(m: MapData, faction: String, level: String) -> Dictionary:
+func _config(m: MapData, faction: String, level: String, style := "normal", bots := 1) -> Dictionary:
 	var cfg: Dictionary = load("res://tests/campaign_check.gd").config_of(m)
-	cfg.skirmish = {"faction": faction, "faction2": faction, "level": level}
+	cfg.skirmish = {"faction": faction, "faction2": faction, "level": level, "style": style, "bots": bots}
 	return cfg
 
 
@@ -34,8 +35,8 @@ func _check(ok: bool, what: String) -> void:
 		print("   ÉCHEC : " + what)
 
 
-func _run(m: MapData, faction: String, level: String, secs: float) -> void:
-	var w := GameWorld.new(MapLoader.from_layout(m.LAYOUT), _config(m, faction, level))
+func _run(m: MapData, faction: String, level: String, style: String, secs: float) -> void:
+	var w := GameWorld.new(MapLoader.from_layout(m.LAYOUT), _config(m, faction, level, style))
 	_check(w.bots.size() == 1, "%s : un bot créé (%d)" % [m.NAME, w.bots.size()])
 	if w.bots.is_empty():
 		w.dispose()
@@ -52,8 +53,8 @@ func _run(m: MapData, faction: String, level: String, secs: float) -> void:
 		if first_hit < 0.0 and w.base_hp < hp0:
 			first_hit = t
 	var st: String = {GameWorld.State.WON: "GAGNÉ", GameWorld.State.LOST: "PERDU"}.get(w.state, "en cours")
-	print("%-22s %-6s %-6s %s %3d s · bot : %d ouvriers, %d bâtiments, %d unités (%d formées), %d attaques, %d métal récolté · base joueur %d/%d (1er dégât %s)" % [
-			m.NAME, faction, level, st, int(w.time), b.workers.size(), b.structures.size(), b.army.size(), b.stats.units,
+	print("%-22s %-6s %-6s %-9s %s %3d s · bot : %d ouvriers, %d bâtiments, %d unités (%d formées), %d attaques, %d métal récolté · base joueur %d/%d (1er dégât %s)" % [
+			m.NAME, faction, level, style, st, int(w.time), b.workers.size(), b.structures.size(), b.army.size(), b.stats.units,
 			b.stats.attacks, b.stats.metal, w.base_hp, w.max_base_hp, "—" if first_hit < 0 else "%d s" % first_hit])
 	_check(b.stats.metal > 300, "%s %s %s : le bot récolte" % [m.NAME, faction, level])
 	_check(b.stats.built >= 2 or w.time < 300.0, "%s %s %s : le bot construit" % [m.NAME, faction, level])
@@ -109,8 +110,21 @@ func _win_test() -> void:
 	var w1 := GameWorld.new(MapLoader.from_layout(m4.LAYOUT), cfg)
 	_check(w1.bots.size() == 1, "carte 2v2 en solo : un seul bot")
 	w1.dispose()
-	cfg.skirmish.two_bots = true
+	cfg.skirmish.bots = 2
 	cfg.skirmish.faction2 = "human"
 	var w2 := GameWorld.new(MapLoader.from_layout(m4.LAYOUT), cfg)
 	_check(w2.bots.size() == 2 and w2.bots[1].faction == "human", "carte 2v2 : deux bots")
 	w2.dispose()
+	# 1 contre 3 : trois bots, styles aléatoires résolus.
+	for path in ["res://maps/campaign/skirmish_05.json", "res://maps/campaign/skirmish_06.json"]:
+		var m5 := MapData.load_from(path)
+		var w3 := GameWorld.new(MapLoader.from_layout(m5.LAYOUT), _config(m5, "random", "medium", "random", 3))
+		_check(w3.bots.size() == 3, "%s : trois bots (%d)" % [m5.NAME, w3.bots.size()])
+		_check(w3.bots.all(func(b: BotAI) -> bool: return BotAI.STYLES.has(b.style) and BotAI.FACTIONS.has(b.faction)), "styles et armées tirés au sort")
+		for k in 60 * 240:
+			w3.tick(1.0 / 60.0)
+		var ok := w3.bots.all(func(b: BotAI) -> bool: return b.stats.metal > 200 and b.stats.units >= 3)
+		_check(ok, "%s : les trois bots se développent" % m5.NAME)
+		print("%-22s 1 contre 3 · %s · base joueur %d/%d" % [m5.NAME, w3.bots.map(func(b: BotAI) -> String:
+			return "%s/%s %d unités" % [b.faction, b.style, b.army.size()]), w3.base_hp, w3.max_base_hp])
+		w3.dispose()

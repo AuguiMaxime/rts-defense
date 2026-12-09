@@ -103,7 +103,9 @@ func _ready() -> void:
 			var brief := str(world.mission.data.get("briefing", ""))
 			if not world.bots.is_empty():
 				var foes := world.bots.map(func(b: BotAI) -> String: return BotAI.faction_name(b.faction))
-				brief += "\n\nAdversaire%s : %s — niveau %s." % ["s" if foes.size() > 1 else "", " et ".join(foes), BotAI.level_name(world.bots[0].level)]
+				var styles := world.bots.map(func(b: BotAI) -> String: return BotAI.style_name(b.style).to_lower())
+				brief += "\n\nAdversaire%s : %s — niveau %s, style %s." % ["s" if foes.size() > 1 else "", ", ".join(foes),
+						BotAI.level_name(world.bots[0].level), ", ".join(styles)]
 			hud.show_briefing(map_script.NAME, Mission.TYPE_NAMES[world.mission.type], brief, world.scenario.brief_text())
 	if level.id == 1 and not survival and not coop and not Save.data.get("tutorial_done", false):
 		tutorial = Tutorial.new()

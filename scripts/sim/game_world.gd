@@ -295,13 +295,16 @@ func take_events() -> Array[Dictionary]:
 ## ("faction", "level") ; ses champs name / hp_mul s'appliquent au QG et son id devient l'eid du QG.
 func add_bot(c: Vector2i, team: int, ent: Dictionary = {}) -> void:
 	var in_skirmish := not skirmish.is_empty()
-	if in_skirmish and team >= 2 and not bool(skirmish.get("two_bots", false)):
-		return # carte 2v2 jouée en 1v1 : le second QG reste vide
+	if in_skirmish and team > skirmish_bot_count():
+		return # carte prévue pour plus de bots que demandé : ce QG reste vide
 	var fac := str(skirmish.get("faction2" if team >= 2 else "faction", "")) if in_skirmish else str(ent.get("faction_bot", "ruche"))
 	var lvl := str(skirmish.get("level", "medium")) if in_skirmish else str(ent.get("level", "medium"))
+	var sty := str(skirmish.get("style", "normal")) if in_skirmish else str(ent.get("style", "normal"))
 	if fac == "random" or fac == "":
 		fac = BotAI.FACTIONS.keys()[_rng.randi() % BotAI.FACTIONS.size()]
-	var b := BotAI.create(self, bots.size(), c, fac, lvl)
+	if sty == "random":
+		sty = BotAI.STYLE_ORDER[_rng.randi() % BotAI.STYLE_ORDER.size()]
+	var b := BotAI.create(self, bots.size(), c, fac, lvl, sty)
 	b.hq.eid = int(ent.get("id", -1))
 	if ent.has("hp_mul"):
 		b.hq.max_hp = roundi(b.hq.max_hp * float(ent.hp_mul))
@@ -310,6 +313,13 @@ func add_bot(c: Vector2i, team: int, ent: Dictionary = {}) -> void:
 		b.lv = b.lv.duplicate()
 		b.lv.first_attack = float(ent.first_attack)
 	bots.append(b)
+
+
+## Nombre de bots demandé en escarmouche (« bots », ou l'ancien réglage two_bots).
+func skirmish_bot_count() -> int:
+	if skirmish.has("bots"):
+		return clampi(int(skirmish.bots), 1, 3)
+	return 2 if bool(skirmish.get("two_bots", false)) else 1
 
 
 func spawn_enemy(type_name: String, cell: Vector2i, hp_scale: float) -> Enemy:

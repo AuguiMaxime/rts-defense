@@ -115,7 +115,54 @@ def s04():
     return m
 
 
-MAPS = [s01, s02, s03, s04]
+def s05():
+    """Encerclement : le joueur à l'ouest, jusqu'à 3 bots répartis à l'est (1 contre 1, 2 ou 3)."""
+    mp = Map(60, 40)
+    m = Mission("Encerclement", "mars", mp, mtype="skirmish", waves=0)
+    base_block(m, 5, 18)
+    mines(m, 2, 12, 6, essence=True)
+    mines(m, 2, 25, 6)
+    mines(m, 12, 30, 4)
+    bot(m, 52, 18, team=1)
+    mines(m, 56, 12, 6, essence=True)
+    bot(m, 46, 4, team=2)
+    mines(m, 52, 2, 6)
+    bot(m, 46, 32, team=3)
+    mines(m, 52, 35, 6)
+    mp.rect(24, 8, 28, 13, "#")
+    mp.rect(24, 26, 28, 31, "#")
+    mp.rect(34, 17, 37, 22, "#")
+    mines(m, 30, 19, 4, essence=True)
+    mines(m, 18, 6, 4)
+    mines(m, 18, 33, 4)
+    m.mission["briefing"] = "Jusqu'à trois adversaires t'encerclent depuis l'est. Ils sont alliés entre eux : tiens bon."
+    return m
+
+
+def s06():
+    """Le triangle : le joueur au sud, trois bots au nord, à l'est et à l'ouest."""
+    mp = Map(56, 44)
+    m = Mission("Le triangle", "grass", mp, mtype="skirmish", waves=0)
+    base_block(m, 26, 37)
+    mines(m, 20, 40, 6, essence=True)
+    mines(m, 33, 40, 6)
+    bot(m, 26, 3, team=1)
+    mines(m, 20, 1, 6, essence=True)
+    mines(m, 33, 1, 4)
+    bot(m, 4, 20, team=2)
+    mines(m, 1, 14, 6)
+    bot(m, 48, 20, team=3)
+    mines(m, 53, 14, 6)
+    mp.rect(14, 28, 18, 32, "#")
+    mp.rect(37, 28, 41, 32, "#")
+    mp.rect(25, 18, 30, 22, "#")
+    mines(m, 16, 22, 4, essence=True)
+    mines(m, 38, 22, 4)
+    m.mission["briefing"] = "Trois camps te regardent depuis le nord. Choisis bien ta première cible."
+    return m
+
+
+MAPS = [s01, s02, s03, s04, s05, s06]
 
 
 def main():

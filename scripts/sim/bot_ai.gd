@@ -34,6 +34,17 @@ const COST := {
 }
 ## Ordre de construction (rôles), rejoué en boucle après la fin avec des tourelles en plus.
 const BUILD_ORDER := ["barracks", "tower", "factory", "barracks", "cannon", "tower", "factory", "cannon", "tower", "barracks"]
+## Styles de jeu : ordre de construction, ce qu'on construit ensuite en boucle, et réglages du niveau
+## multipliés (attaque = taille de la première attaque, first_attack = heure de la première attaque).
+const STYLES := {
+	"normal": {"name": "Équilibré", "order": BUILD_ORDER, "after": ["tower", "cannon"],
+			"first_attack": 1.0, "attack": 1.0, "build_cap": 0, "garrison": 0.0, "harass": false},
+	"offensive": {"name": "Offensif", "order": ["barracks", "barracks", "factory", "tower", "barracks", "factory", "cannon", "barracks"],
+			"after": ["barracks", "factory", "tower"], "first_attack": 0.6, "attack": 0.7, "build_cap": 1, "garrison": 0.0, "harass": true},
+	"defensive": {"name": "Défensif", "order": ["tower", "barracks", "cannon", "tower", "factory", "cannon", "tower", "cannon", "barracks", "tower"],
+			"after": ["tower", "cannon", "cannon"], "first_attack": 1.5, "attack": 1.4, "build_cap": 4, "garrison": 0.4, "harass": false},
+}
+const STYLE_ORDER := ["normal", "offensive", "defensive"]
 const LEVELS := {
 	"easy": {"name": "Facile", "think": 3.0, "income": 0.6, "workers": 7, "first_attack": 420.0, "attack": 5, "growth": 2,
 			"army_cap": 12, "build_cap": 3, "build_speed": 0.6, "start": 0, "hp": 0.9},
@@ -50,6 +61,9 @@ var id := 0
 var faction := "ruche"
 var level := "medium"
 var lv: Dictionary
+var style := "normal"
+var st: Dictionary
+var _harass_t := 0.0
 var fd: Dictionary
 var metal := 0
 var hq: Enemy = null
@@ -69,12 +83,17 @@ var _deposits: Array[Vector2i] = []
 var stats := {"workers": 0, "units": 0, "built": 0, "attacks": 0, "metal": 0}
 
 
-static func create(w: GameWorld, bot_id: int, cell: Vector2i, faction_id: String, level_id: String) -> BotAI:
+static func create(w: GameWorld, bot_id: int, cell: Vector2i, faction_id: String, level_id: String, style_id := "normal") -> BotAI:
 	var b := BotAI.new()
 	b.id = bot_id
 	b.faction = faction_id if FACTIONS.has(faction_id) else "ruche"
 	b.level = level_id if LEVELS.has(level_id) else "medium"
-	b.lv = LEVELS[b.level]
+	b.style = style_id if STYLES.has(style_id) else "normal"
+	b.st = STYLES[b.style]
+	b.lv = LEVELS[b.level].duplicate()
+	b.lv.first_attack = float(b.lv.first_attack) * float(b.st.first_attack)
+	b.lv.attack = maxi(3, roundi(float(b.lv.attack) * float(b.st.attack)))
+	b.lv.build_cap = int(b.lv.build_cap) + int(b.st.build_cap)
 	b.fd = FACTIONS[b.faction]
 	b.metal = 200 + int(b.lv.start)
 	b.hq_cell = cell
@@ -162,9 +181,18 @@ func _decide(w: GameWorld) -> void:
 		_attacks += 1
 		stats.attacks += 1
 		var goal := _attack_goal(w)
-		for u in idle:
-			_send(u, goal)
-		w._emit({"type": "bot_attack", "bot": id, "pos": goal, "size": idle.size()})
+		# Style défensif : une partie de l'armée reste garder la base.
+		var keep := int(idle.size() * float(st.garrison))
+		for i in range(keep, idle.size()):
+			_send(idle[i], goal)
+		w._emit({"type": "bot_attack", "bot": id, "pos": goal, "size": idle.size() - keep})
+	elif not _attacking and bool(st.harass) and time >= 90.0 and time - _harass_t >= 70.0 and idle.size() >= 4:
+		# Style offensif : petits raids réguliers sur les ouvriers du joueur en attendant la grosse attaque.
+		_harass_t = time
+		var target := _harass_goal(w)
+		for i in mini(3, idle.size()):
+			_send(idle[i], target)
+		w._emit({"type": "bot_attack", "bot": id, "pos": target, "size": mini(3, idle.size())})
 	elif not _attacking:
 		# En attendant, l'armée se regroupe devant la base.
 		var rally := _rally(w)
@@ -174,9 +202,20 @@ func _decide(w: GameWorld) -> void:
 
 
 func _next_role() -> String:
-	if _order_i >= BUILD_ORDER.size():
-		return "tower" if _order_i % 2 == 0 else "cannon"
-	return BUILD_ORDER[_order_i]
+	var order: Array = st.order
+	if _order_i >= order.size():
+		var after: Array = st.after
+		return after[(_order_i - order.size()) % after.size()]
+	return order[_order_i]
+
+
+## Raid : le groupe d'ouvriers du joueur le plus proche (sinon sa base).
+func _harass_goal(w: GameWorld) -> Vector2:
+	var best := Vector2.INF
+	for wk in w.workers:
+		if wk.alive and (best == Vector2.INF or wk.pos.distance_to(hq.pos) < best.distance_to(hq.pos)):
+			best = wk.pos
+	return best if best != Vector2.INF else _attack_goal(w)
 
 
 func _send(u: Enemy, goal: Vector2) -> void:
@@ -367,7 +406,7 @@ func _tick_worker(w: GameWorld, e: Enemy, delta: float) -> void:
 			e.job = "harvest"
 			e.job_site = null
 		elif not _touches(e, e.job_site):
-			_walk(w, e, e.job_site.pos, delta)
+			_walk(w, e, _beside(w, e, e.job_site), delta)
 		return
 	e.job = "harvest"
 	if e.carry > 0:
@@ -378,7 +417,7 @@ func _tick_worker(w: GameWorld, e: Enemy, delta: float) -> void:
 			stats.metal += gain
 			e.carry = 0
 		else:
-			_walk(w, e, hq.pos, delta)
+			_walk(w, e, _beside(w, e, hq), delta)
 		return
 	if e.job_cell.x < 0 or not w.is_deposit(e.job_cell):
 		e.job_cell = _pick_deposit(w, e)
@@ -400,10 +439,24 @@ func _tick_worker(w: GameWorld, e: Enemy, delta: float) -> void:
 			w._deplete(e.job_cell)
 
 
+## Case libre au bord d'un bâtiment, la plus proche de l'ouvrier (le centre d'un bâtiment est
+## bloqué : on ne peut pas y tracer de chemin).
+func _beside(w: GameWorld, e: Enemy, s: Enemy) -> Vector2:
+	var best := s.pos
+	var bd := INF
+	for c in w.pathfinder.free_cells_around(w._structure_cells(s)):
+		var p := Vector2(c) + Vector2(0.5, 0.5)
+		var d := p.distance_to(e.pos)
+		if d < bd:
+			bd = d
+			best = p
+	return best
+
+
 ## L'ouvrier est collé au bâtiment (y compris en diagonale d'un coin).
 func _touches(e: Enemy, s: Enemy) -> bool:
 	var half := Vector2(s.size, s.size) * 0.5
-	return Rect2(s.pos - half, half * 2.0).grow(0.85).has_point(e.pos)
+	return Rect2(s.pos - half, half * 2.0).grow(1.05).has_point(e.pos)
 
 
 ## Marche vers un point ; si le chemin est vide (déjà à côté d'une case bloquée), on avance tout droit.
@@ -425,8 +478,8 @@ func _pick_deposit(w: GameWorld, e: Enemy) -> Vector2i:
 	var best := Vector2i(-1, -1)
 	var best_score := INF
 	for c in _deposits:
-		if not w.is_deposit(c):
-			continue
+		if not w.is_deposit(c) or w.pathfinder.free_cells_around([c]).is_empty():
+			continue # épuisé, ou enfermé au milieu du gisement : inaccessible
 		var n_load := workers.filter(func(x: Enemy) -> bool: return x.job_cell == c).size()
 		var score := Vector2(c).distance_to(e.pos) + n_load * 3.0
 		if score < best_score:
@@ -475,6 +528,10 @@ func dispose() -> void:
 
 static func level_name(level_id: String) -> String:
 	return str(LEVELS.get(level_id, LEVELS.medium).name)
+
+
+static func style_name(style_id: String) -> String:
+	return str(STYLES.get(style_id, STYLES.normal).name)
 
 
 static func faction_name(faction_id: String) -> String:
