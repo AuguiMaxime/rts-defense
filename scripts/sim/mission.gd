@@ -25,12 +25,13 @@ extends RefCounted
 ##   waypoint   {order, pause}            trajet des convois (alliés ou ennemis selon la mission), pause en secondes
 ##   zone       {role, radius, time}      "goal" (arrivée) ou "capture" (time = secondes à tenir)
 ##   deco       {sprite, block, rot}      décor ; taille lue dans le nom du fichier (nom_2x2) ; rot = quarts de tour
+##   bot_start  {team}                    escarmouche : QG d'un bot (team 1 = premier adversaire, 2 = second en 2v2)
 
-const TYPES := ["waves", "survive", "destroy_base", "convoy", "escort", "escort_defend", "capture"]
+const TYPES := ["waves", "survive", "destroy_base", "convoy", "escort", "escort_defend", "capture", "skirmish"]
 const TYPE_NAMES := {
 	"waves": "Défense", "survive": "Survie", "destroy_base": "Détruire la base",
 	"convoy": "Attaque de convois", "escort": "Escorte", "escort_defend": "Protéger le convoi",
-	"capture": "Prise de position",
+	"capture": "Prise de position", "skirmish": "Escarmouche",
 }
 const ESCORTEE_SPEED := 0.9
 
@@ -80,6 +81,8 @@ func param(key: String, default: Variant) -> Variant:
 
 ## Les vagues ennemies sont-elles actives pour cette mission ?
 func waves_enabled() -> bool:
+	if type == "skirmish":
+		return bool(data.get("waves_enabled", false))
 	return type == "waves" or bool(data.get("waves_enabled", type == "survive"))
 
 
@@ -149,6 +152,8 @@ func _spawn(w: GameWorld, ent: Dictionary, waypoints: Array) -> void:
 	var c := _cell_of(ent)
 	var at := Vector2(c) + Vector2(0.5, 0.5)
 	match str(ent.get("kind", "")):
+		"bot_start":
+			w.add_bot(c, int(ent.get("team", 1)))
 		"structure":
 			if not Balance.ENEMY_STRUCTURES.has(ent.type):
 				return

@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Génère les cartes d'escarmouche (maps/skirmish/*.json) : joueur(s) contre bot(s).
+
+Chaque carte contient la base du joueur (B), la base du joueur 2 en coop (b, cartes 2v2),
+et un objet « bot_start » par adversaire (team 1, team 2 en 2v2). On peut ensuite les ouvrir
+et les retoucher dans l'éditeur de missions (type de mission « Escarmouche »).
+Lancer : python3 tools/build_skirmish.py
+"""
+import json
+import os
+
+from build_campaign import Map, Mission, dress, ROOT
+
+OUT = os.path.join(ROOT, "maps", "skirmish")
+
+
+def base_block(m, x, y, ch="B"):
+    """Base 3x3 du joueur avec ses gisements de départ."""
+    m.map.base(x, y, ch)
+
+
+def mines(m, x, y, n=6, essence=False):
+    m.map.deposit(x, y, "M", n)
+    if essence:
+        m.map.deposit(x, y + 3, "E", 2)
+
+
+def bot(m, x, y, team=1):
+    # QG du bot (3x3) posé à partir de la case (x, y), plus ses gisements.
+    m.ent("bot_start", (x, y), team=team, name="QG du bot %d" % team)
+
+
+def s01():
+    """Plaine centrale : deux bases face à face, un passage central et deux contournements."""
+    mp = Map(50, 30)
+    m = Mission("Plaine de Kharon", "grass", mp, mtype="skirmish", waves=0)
+    base_block(m, 4, 13)
+    mines(m, 2, 8, 6, essence=True)
+    mines(m, 2, 19, 6)
+    bot(m, 43, 13)
+    mines(m, 45, 8, 6, essence=True)
+    mines(m, 45, 19, 6)
+    # Rochers au centre : trois couloirs.
+    mp.rect(22, 6, 27, 10, "#")
+    mp.rect(22, 19, 27, 23, "#")
+    mines(m, 24, 14, 4)
+    mines(m, 12, 2, 4)
+    mines(m, 36, 25, 4)
+    m.mission["briefing"] = "Un adversaire s'installe de l'autre côté de la plaine. Développe ton économie et rase son QG."
+    return m
+
+
+def s02():
+    """Canyon : une rivière coupe la carte, deux ponts seulement."""
+    mp = Map(46, 34)
+    m = Mission("Canyon rouge", "mars", mp, mtype="skirmish", waves=0)
+    base_block(m, 5, 5)
+    mines(m, 2, 10, 6, essence=True)
+    mines(m, 10, 2, 4)
+    bot(m, 38, 26)
+    mines(m, 42, 20, 6, essence=True)
+    mines(m, 33, 31, 4)
+    for y in range(mp.h):
+        x = 22 + (1 if y % 8 < 4 else 0)
+        mp.put(x, y, "~")
+        mp.put(x + 1, y, "~")
+    for y in (8, 9, 24, 25):
+        for x in range(21, 26):
+            if mp.get(x, y) == "~":
+                mp.put(x, y, ".")
+    mines(m, 14, 26, 4)
+    mines(m, 30, 5, 4)
+    m.mission["briefing"] = "La rivière ne se traverse que par deux ponts. Tiens-les et l'ennemi devra passer sous tes canons."
+    return m
+
+
+def s03():
+    """Plateaux : bases dans les coins, beaucoup de rochers, des richesses au centre."""
+    mp = Map(52, 36)
+    m = Mission("Plateaux de cendre", "dirt", mp, mtype="skirmish", waves=0)
+    base_block(m, 4, 28)
+    mines(m, 2, 23, 6, essence=True)
+    mines(m, 10, 32, 4)
+    bot(m, 45, 4)
+    mines(m, 47, 9, 6, essence=True)
+    mines(m, 39, 1, 4)
+    mp.rect(14, 12, 18, 16, "#")
+    mp.rect(33, 19, 37, 23, "#")
+    mp.rect(20, 26, 24, 29, "#")
+    mp.rect(28, 6, 32, 9, "#")
+    mines(m, 24, 16, 6, essence=True)
+    m.mission["briefing"] = "Le centre regorge de métal et d'essence. Celui qui le contrôle gagnera la course."
+    return m
+
+
+def s04():
+    """2v2 : deux joueurs à gauche (B et b), deux bots à droite."""
+    mp = Map(58, 40)
+    m = Mission("Front double (2v2)", "grass", mp, mtype="skirmish", waves=0)
+    base_block(m, 4, 7)
+    mines(m, 2, 2, 6, essence=True)
+    base_block(m, 4, 29, "b")
+    mines(m, 2, 35, 6, essence=True)
+    bot(m, 51, 7, team=1)
+    mines(m, 53, 2, 6, essence=True)
+    bot(m, 51, 29, team=2)
+    mines(m, 53, 35, 6, essence=True)
+    mp.rect(26, 15, 31, 24, "#")
+    mines(m, 20, 18, 4)
+    mines(m, 36, 18, 4)
+    mines(m, 28, 3, 4)
+    mines(m, 28, 34, 4)
+    m.mission["briefing"] = "En coop, chaque joueur tient sa base. Seul, la seconde base reste vide et tu affrontes un bot."
+    m.mission["params"] = {"armies": "separate"}
+    return m
+
+
+MAPS = [s01, s02, s03, s04]
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for i, build in enumerate(MAPS, 1):
+        m = build()
+        dress(m, 5000 + i, decos=30, rocks=8)
+        d = m.to_dict()
+        rows = d["layout"]
+        assert all(len(r) == len(rows[0]) for r in rows), m.name
+        path = os.path.join(OUT, "skirmish_%02d.json" % i)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent="\t")
+        print("skirmish_%02d.json  %-22s %dx%d" % (i, m.name, len(rows[0]), len(rows)))
+
+
+if __name__ == "__main__":
+    main()

@@ -36,6 +36,10 @@ static func build(mission: Dictionary, entities: Array) -> Dictionary:
 				trig.append(tr)
 		"destroy_base":
 			objs.append(_obj("Détruire la base ennemie", "destroy", {"what": "bases", "targets": [], "count": 0}))
+		"skirmish":
+			var o := _obj("Détruire le QG de chaque adversaire", "destroy", {"what": "bases", "targets": [], "count": 0})
+			o.desc = "Le bot récolte, construit et attaque comme toi. Protège ta base et rase la sienne."
+			objs.append(o)
 		"convoy":
 			objs.append(_obj("Détruire les convois ennemis", "convoys_destroyed", {"count": 0}))
 		"escort":

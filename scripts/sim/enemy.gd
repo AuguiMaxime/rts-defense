@@ -56,6 +56,17 @@ var retreating := false
 var faction := "enemy"
 var wave_no := 0 # numéro de la vague qui l'a fait apparaître (0 = posé ou produit)
 var visual_offset := Vector2.ZERO # petit décalage pour ne pas tous se superposer à l'écran
+## Escarmouche : appartient au bot n° bot_id (-1 = ennemi classique).
+var bot_id := -1
+var build_left := 0.0 # structure en construction : secondes de travail restantes (0 = terminée)
+var build_total := 0.0
+var job := "" # ouvrier du bot : "harvest", "build"
+var job_cell := Vector2i(-1, -1) # gisement visé
+var job_site: Enemy = null # chantier visé
+var carry := 0
+var work_t := 0.0
+var prod_queue: Array[String] = [] # bâtiment de production du bot
+var prod_t := 0.0
 
 
 func is_boss() -> bool:

@@ -48,6 +48,14 @@ const ENEMIES := {
 	"shell": {"hp": 100, "speed": 0.9, "damage": 10, "range": 0.8, "cooldown": 1.2, "armor": 6, "flying": false},
 	"siege": {"hp": 170, "speed": 0.6, "damage": 18, "range": 2.6, "cooldown": 2.8, "armor": 4, "flying": false},
 	"mothership": {"hp": 900, "speed": 0.45, "damage": 30, "range": 3.0, "cooldown": 1.4, "armor": 3, "flying": true},
+	# Escarmouche : ouvriers des bots (ne combattent pas) et armée humaine du bot.
+	"drone": {"hp": 35, "speed": 1.8, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 0, "flying": false},
+	"h_worker": {"hp": 40, "speed": 1.7, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 0, "flying": false},
+	"h_soldier": {"hp": 60, "speed": 1.5, "damage": 8, "range": 3.5, "cooldown": 0.8, "armor": 0, "flying": false},
+	"h_grenadier": {"hp": 140, "speed": 1.1, "damage": 20, "range": 3.5, "cooldown": 1.6, "armor": 2, "flying": false},
+	"h_buggy": {"hp": 90, "speed": 2.8, "damage": 6, "range": 3.0, "cooldown": 0.4, "armor": 1, "flying": false},
+	"h_tank": {"hp": 260, "speed": 1.2, "damage": 30, "range": 5.0, "cooldown": 2.0, "armor": 4, "flying": false},
+	"h_aa": {"hp": 160, "speed": 1.3, "damage": 14, "range": 5.5, "cooldown": 1.0, "armor": 2, "flying": false},
 }
 ## Structures et unités ennemies posées dans l'éditeur de missions.
 ## size = côté en cases (bloque le passage) ; spawn = type d'ennemi produit toutes les spawn_every secondes.
@@ -61,7 +69,20 @@ const ENEMY_STRUCTURES := {
 	"e_barracks": {"name": "Caserne ennemie", "hp": 800, "speed": 0.0, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 3, "flying": false, "size": 2, "look": "barracks", "spawn": "normal", "spawn_every": 30.0},
 	"e_generator": {"name": "Générateur ennemi", "hp": 600, "speed": 0.0, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 3, "flying": false, "size": 2, "look": "generator"},
 	"e_hq": {"name": "Base ennemie", "hp": 2500, "speed": 0.0, "damage": 20, "range": 4.5, "cooldown": 1.5, "armor": 4, "flying": false, "size": 3, "look": "hq", "spawn": "armored", "spawn_every": 45.0},
+	# Escarmouche : bâtiments des bots (pas de production automatique, c'est le bot qui décide).
+	"b_hq": {"name": "QG du bot", "hp": 2200, "speed": 0.0, "damage": 15, "range": 4.5, "cooldown": 1.5, "armor": 4, "flying": false, "size": 3, "look": "hq"},
+	"b_barracks": {"name": "Caserne du bot", "hp": 700, "speed": 0.0, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 3, "flying": false, "size": 2, "look": "barracks"},
+	"b_factory": {"name": "Usine du bot", "hp": 900, "speed": 0.0, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 3, "flying": false, "size": 2, "look": "factory"},
+	"b_tower": {"name": "Tourelle du bot", "hp": 300, "speed": 0.0, "damage": 10, "range": 4.5, "cooldown": 0.6, "armor": 2, "flying": false, "size": 1, "look": "gun"},
+	"b_cannon": {"name": "Canon du bot", "hp": 400, "speed": 0.0, "damage": 30, "range": 5.0, "cooldown": 1.8, "armor": 3, "flying": false, "size": 1, "look": "cannon"},
+	"r_hive": {"name": "Ruche-mère", "hp": 2400, "speed": 0.0, "damage": 12, "range": 4.0, "cooldown": 1.2, "armor": 3, "flying": false, "size": 3, "look": "hive"},
+	"r_nest": {"name": "Nid", "hp": 650, "speed": 0.0, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 2, "flying": false, "size": 2, "look": "nest"},
+	"r_den": {"name": "Antre", "hp": 850, "speed": 0.0, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 3, "flying": false, "size": 2, "look": "den"},
+	"r_spine": {"name": "Épine", "hp": 320, "speed": 0.0, "damage": 14, "range": 4.5, "cooldown": 0.9, "armor": 2, "flying": false, "size": 1, "look": "spine"},
+	"r_acid": {"name": "Cracheur d'acide", "hp": 380, "speed": 0.0, "damage": 28, "range": 5.5, "cooldown": 1.8, "armor": 2, "flying": false, "size": 1, "look": "acid"},
 }
+## Structures qui comptent comme « base ennemie » (objectif « détruire toutes les bases »).
+const BASE_TYPES: Array[String] = ["e_hq", "b_hq", "r_hive"]
 ## Objectifs bonus (neutres : ne combattent pas, suivent la voie ferrée / la route / l'eau).
 const OBJECTIVE_ENTITIES := {
 	"train": {"hp": 700, "speed": 1.7, "damage": 0, "range": 0.0, "cooldown": 1.0, "armor": 3, "flying": false},

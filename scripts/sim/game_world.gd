@@ -8,6 +8,9 @@ enum State { PLAYING, WON, LOST }
 ## Identifiant de producteur réservé à la base (les bâtiments utilisent leur id, toujours > 0).
 const BASE_ID := -1
 
+## Escarmouche : bots adverses et réglages (faction, level, faction2, two_bots).
+var bots: Array[BotAI] = []
+var skirmish := {}
 var grid: GameGrid
 var pathfinder: Pathfinder
 var flow: FlowField
@@ -127,6 +130,7 @@ func _init(g: GameGrid, config := {}) -> void:
 	for i in config.get("start_workers", Balance.START_WORKERS):
 		_spawn_worker()
 	local_faction = str(config.get("local_faction", "p1"))
+	skirmish = config.get("skirmish", {})
 	separate_armies = bool(config.get("coop", false)) and str(config.get("mission", {}).get("params", {}).get("armies", "shared")) == "separate"
 	mission = Mission.new(config.get("mission", {}), config.get("entities", []))
 	# Coop : la 2e base est posée là où la carte la prévoit, avec 3 ouvriers.
@@ -242,6 +246,8 @@ func tick(delta: float) -> void:
 	for u in units:
 		_tick_unit(u, delta)
 	_separate_units()
+	for b in bots:
+		b.tick(self, delta)
 	for e in enemies:
 		_tick_enemy(e, delta)
 	_remove_dead()
@@ -281,6 +287,18 @@ func take_events() -> Array[Dictionary]:
 	var e := events
 	events = []
 	return e
+
+
+## Escarmouche : ajoute un bot dont le QG est posé sur la case `c`. L'armée et le niveau viennent
+## de la configuration (skirmish.faction / skirmish.level, ou faction2 / level2 pour le second bot).
+func add_bot(c: Vector2i, team: int) -> void:
+	if team >= 2 and not bool(skirmish.get("two_bots", false)):
+		return # carte 2v2 jouée en 1v1 : le second QG reste vide
+	var fac := str(skirmish.get("faction2" if team >= 2 else "faction", "ruche"))
+	var lvl := str(skirmish.get("level", "medium"))
+	if fac == "random":
+		fac = BotAI.FACTIONS.keys()[_rng.randi() % BotAI.FACTIONS.size()]
+	bots.append(BotAI.create(self, bots.size(), c, fac, lvl))
 
 
 func spawn_enemy(type_name: String, cell: Vector2i, hp_scale: float) -> Enemy:
@@ -1144,6 +1162,8 @@ func _tick_enemy(e: Enemy, delta: float) -> void:
 	if e.neutral:
 		_tick_neutral(e, delta)
 		return
+	if e.mode == "bot":
+		return # ouvrier d'un bot : piloté par BotAI
 	if e.mode != "march":
 		_tick_placed_enemy(e, delta)
 		return
@@ -1178,6 +1198,8 @@ func _tick_enemy(e: Enemy, delta: float) -> void:
 
 ## Ennemi posé par l'éditeur de missions : structure fixe ("static") ou garde ("guard").
 func _tick_placed_enemy(e: Enemy, delta: float) -> void:
+	if e.build_left > 0.0:
+		return # bâtiment d'un bot encore en chantier
 	e.attack_timer -= delta
 	e.retarget_timer -= delta
 	e.repath_timer -= delta
@@ -1294,6 +1316,18 @@ func _enemy_walk(e: Enemy, goal: Vector2, delta: float) -> void:
 	if e.path.is_empty() or e.repath_timer <= 0.0:
 		e.repath_timer = 0.6
 		e.path = _path_toward(Vector2i(e.pos.floor()), Vector2i(goal.floor()))
+		if e.path.is_empty():
+			# But au milieu d'un bâtiment (base, chantier 2x2) : on vise une case au bord de celui-ci.
+			var gc := Vector2i(goal.floor())
+			var block: Array[Vector2i] = []
+			if is_base_cell(gc):
+				block.assign(grid.base_cells)
+			else:
+				var st := site_at(gc)
+				if st != null:
+					block.assign(st.cells())
+			if not block.is_empty():
+				e.path = pathfinder.find_path_to_adjacent(Vector2i(e.pos.floor()), block)
 	if e.path.is_empty():
 		return
 	var t := Vector2(e.path[0]) + Vector2(0.5, 0.5)
@@ -1473,6 +1507,7 @@ func _enemy_attack(e: Enemy) -> void:
 func dispose() -> void:
 	for e in enemies:
 		e.target_ref = null
+		e.job_site = null
 	for u in units:
 		u.target = null
 	for s in sites:
@@ -1481,6 +1516,9 @@ func dispose() -> void:
 		s.producer = null
 	for wk in workers:
 		wk.target_site = null
+	for b in bots:
+		b.dispose()
+	bots.clear()
 	enemies.clear()
 	units.clear()
 	sites.clear()

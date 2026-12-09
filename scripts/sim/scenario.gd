@@ -692,7 +692,7 @@ func _progress(o: Dictionary, delta: float) -> String:
 					return "done" if left == 0 and w.waves.finished() else ""
 				"structures", "bases":
 					for e in w.enemies:
-						if e.hp > 0 and e.is_structure() and (what == "structures" or e.type == "e_hq"):
+						if e.hp > 0 and e.is_structure() and (what == "structures" or Balance.BASE_TYPES.has(e.type)):
 							left += 1
 					o.ids["max"] = maxi(int(o.ids.get("max", 0)), left)
 					total = int(o.ids.max)

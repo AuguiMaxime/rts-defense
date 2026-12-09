@@ -1,0 +1,365 @@
+{
+	"version": 2,
+	"name": "Plaine de Kharon",
+	"ground": "grass",
+	"waves": 0,
+	"difficulty": 1.0,
+	"interval": 30.0,
+	"objectives": [],
+	"mission": {
+		"type": "skirmish",
+		"briefing": "Un adversaire s'installe de l'autre côté de la plaine. Développe ton économie et rase son QG.",
+		"params": {}
+	},
+	"entities": [
+		{
+			"id": 1,
+			"kind": "bot_start",
+			"cell": [
+				43,
+				13
+			],
+			"team": 1,
+			"name": "QG du bot 1"
+		},
+		{
+			"id": 2,
+			"kind": "deco",
+			"cell": [
+				24,
+				26
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 3,
+			"kind": "deco",
+			"cell": [
+				34,
+				26
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 4,
+			"kind": "deco",
+			"cell": [
+				6,
+				9
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 5,
+			"kind": "deco",
+			"cell": [
+				48,
+				16
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 6,
+			"kind": "deco",
+			"cell": [
+				44,
+				27
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 7,
+			"kind": "deco",
+			"cell": [
+				38,
+				12
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 8,
+			"kind": "deco",
+			"cell": [
+				42,
+				10
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 9,
+			"kind": "deco",
+			"cell": [
+				23,
+				12
+			],
+			"sprite": "rocher",
+			"block": false
+		},
+		{
+			"id": 10,
+			"kind": "deco",
+			"cell": [
+				48,
+				5
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 11,
+			"kind": "deco",
+			"cell": [
+				10,
+				21
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 12,
+			"kind": "deco",
+			"cell": [
+				20,
+				14
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 13,
+			"kind": "deco",
+			"cell": [
+				32,
+				3
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 14,
+			"kind": "deco",
+			"cell": [
+				23,
+				17
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 15,
+			"kind": "deco",
+			"cell": [
+				28,
+				19
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 16,
+			"kind": "deco",
+			"cell": [
+				30,
+				11
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 17,
+			"kind": "deco",
+			"cell": [
+				17,
+				15
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 18,
+			"kind": "deco",
+			"cell": [
+				29,
+				13
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 19,
+			"kind": "deco",
+			"cell": [
+				22,
+				13
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 20,
+			"kind": "deco",
+			"cell": [
+				17,
+				8
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 21,
+			"kind": "deco",
+			"cell": [
+				32,
+				8
+			],
+			"sprite": "buisson_sec",
+			"block": false
+		},
+		{
+			"id": 22,
+			"kind": "deco",
+			"cell": [
+				22,
+				14
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 23,
+			"kind": "deco",
+			"cell": [
+				1,
+				26
+			],
+			"sprite": "rocher_petit",
+			"block": false
+		},
+		{
+			"id": 24,
+			"kind": "deco",
+			"cell": [
+				25,
+				25
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 25,
+			"kind": "deco",
+			"cell": [
+				43,
+				27
+			],
+			"sprite": "rocher_petit_3",
+			"block": false
+		},
+		{
+			"id": 26,
+			"kind": "deco",
+			"cell": [
+				28,
+				23
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 27,
+			"kind": "deco",
+			"cell": [
+				43,
+				24
+			],
+			"sprite": "rocher_petit_2",
+			"block": false
+		},
+		{
+			"id": 28,
+			"kind": "deco",
+			"cell": [
+				10,
+				9
+			],
+			"sprite": "cratere_petit",
+			"block": false
+		},
+		{
+			"id": 29,
+			"kind": "deco",
+			"cell": [
+				1,
+				5
+			],
+			"sprite": "cailloux",
+			"block": false
+		},
+		{
+			"id": 30,
+			"kind": "deco",
+			"cell": [
+				2,
+				7
+			],
+			"sprite": "plante",
+			"block": false
+		},
+		{
+			"id": 31,
+			"kind": "deco",
+			"cell": [
+				19,
+				1
+			],
+			"sprite": "rocher",
+			"block": false
+		}
+	],
+	"scenario": {
+		"objectives": [],
+		"triggers": [],
+		"variables": []
+	},
+	"wave_plan": {},
+	"factions": {},
+	"layout": [
+		"..................................................",
+		"..................................................",
+		"............MM....................................",
+		"............MM....................................",
+		"..................................................",
+		"....##............................................",
+		"....##................######......................",
+		"......................######......................",
+		"..MMM.................######........###......MMM..",
+		"..MMM.................######........##.......MMM..",
+		"......................######.........###..........",
+		"..EE.................................##......EE...",
+		".....................................#............",
+		"....BBB...##.......................###............",
+		"....BBB...#.............MM.........##.............",
+		"....BBB.................MM.........#..............",
+		"..................................................",
+		"..................................................",
+		".....................................##...........",
+		"..MMM.................######.........#.......MMM..",
+		"..MMM.................######.................MMM..",
+		"......................######......................",
+		"......................######......................",
+		"......................######..##..................",
+		"..........................###.##..................",
+		"..........................##........MM............",
+		"..........................#.........MM............",
+		"..................................................",
+		"..................................................",
+		".................................................."
+	]
+}
