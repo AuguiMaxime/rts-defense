@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère les cartes d'escarmouche (maps/skirmish/*.json) : joueur(s) contre bot(s).
+"""Génère les cartes d'escarmouche (maps/campaign/skirmish_*.json) : joueur(s) contre bot(s).
 
 Chaque carte contient la base du joueur (B), la base du joueur 2 en coop (b, cartes 2v2),
 et un objet « bot_start » par adversaire (team 1, team 2 en 2v2). On peut ensuite les ouvrir
@@ -11,7 +11,7 @@ import os
 
 from build_campaign import Map, Mission, dress, ROOT
 
-OUT = os.path.join(ROOT, "maps", "skirmish")
+OUT = os.path.join(ROOT, "maps", "campaign")  # même dossier que la campagne : déjà inclus dans l'export Android
 
 
 def base_block(m, x, y, ch="B"):

@@ -8,9 +8,9 @@ var fails := 0
 
 func _init() -> void:
 	var quick := OS.get_cmdline_user_args().has("quick")
-	var maps := ["res://maps/skirmish/skirmish_01.json"] if quick else [
-			"res://maps/skirmish/skirmish_01.json", "res://maps/skirmish/skirmish_02.json",
-			"res://maps/skirmish/skirmish_03.json", "res://maps/skirmish/skirmish_04.json"]
+	var maps := ["res://maps/campaign/skirmish_01.json"] if quick else [
+			"res://maps/campaign/skirmish_01.json", "res://maps/campaign/skirmish_02.json",
+			"res://maps/campaign/skirmish_03.json", "res://maps/campaign/skirmish_04.json"]
 	var combos := [["ruche", "medium"], ["human", "hard"]] if quick else [
 			["ruche", "easy"], ["ruche", "medium"], ["human", "hard"], ["ruche", "titan"], ["human", "titan"]]
 	for path in maps:
@@ -90,7 +90,7 @@ func _defend(w: GameWorld, t: int) -> void:
 
 ## Le joueur gagne quand le QG du bot tombe ; le bot s'effondre.
 func _win_test() -> void:
-	var m := MapData.load_from("res://maps/skirmish/skirmish_01.json")
+	var m := MapData.load_from("res://maps/campaign/skirmish_01.json")
 	var w := GameWorld.new(MapLoader.from_layout(m.LAYOUT), _config(m, "human", "medium"))
 	for k in 60 * 30:
 		w.tick(1.0 / 60.0)
@@ -104,7 +104,7 @@ func _win_test() -> void:
 	_check(w.state == GameWorld.State.WON, "victoire du joueur (état %d)" % w.state)
 	w.dispose()
 	# 2v2 joué en 1v1 : un seul bot ; avec two_bots : deux.
-	var m4 := MapData.load_from("res://maps/skirmish/skirmish_04.json")
+	var m4 := MapData.load_from("res://maps/campaign/skirmish_04.json")
 	var cfg := _config(m4, "ruche", "medium")
 	var w1 := GameWorld.new(MapLoader.from_layout(m4.LAYOUT), cfg)
 	_check(w1.bots.size() == 1, "carte 2v2 en solo : un seul bot")

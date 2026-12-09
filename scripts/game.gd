@@ -35,7 +35,11 @@ var _last_wave := 0
 
 
 func _ready() -> void:
-	if Ui.custom_map != null:
+	if not Ui.skirmish.is_empty():
+		# Escarmouche : identifiant -1 (pas d'étoiles ni de niveau suivant).
+		map_script = MapData.load_from(str(Ui.skirmish.map))
+		level = {"id": -1, "waves": 0, "difficulty": 1.0, "interval": Balance.WAVE_INTERVAL}
+	elif Ui.custom_map != null:
 		map_script = Ui.custom_map
 		level = {"id": 0, "waves": map_script.waves, "difficulty": map_script.difficulty, "interval": map_script.interval}
 	else:
@@ -96,7 +100,11 @@ func _ready() -> void:
 	var skip_brief: bool = Ui.testing and bool(Ui.test_opts.get("skip_briefing", false))
 	if (world.mission.type != "waves" or str(world.mission.data.get("briefing", "")) != "") and not skip_brief:
 		if not coop:
-			hud.show_briefing(map_script.NAME, Mission.TYPE_NAMES[world.mission.type], str(world.mission.data.get("briefing", "")), world.scenario.brief_text())
+			var brief := str(world.mission.data.get("briefing", ""))
+			if not world.bots.is_empty():
+				var foes := world.bots.map(func(b: BotAI) -> String: return BotAI.faction_name(b.faction))
+				brief += "\n\nAdversaire%s : %s — niveau %s." % ["s" if foes.size() > 1 else "", " et ".join(foes), BotAI.level_name(world.bots[0].level)]
+			hud.show_briefing(map_script.NAME, Mission.TYPE_NAMES[world.mission.type], brief, world.scenario.brief_text())
 	if level.id == 1 and not survival and not coop and not Save.data.get("tutorial_done", false):
 		tutorial = Tutorial.new()
 		tutorial.theme = Ui.theme
@@ -126,6 +134,7 @@ func _build_config() -> Dictionary:
 		"scenario": {} if survival else map_script.scenario,
 		"wave_plan": {} if survival else map_script.wave_plan,
 		"factions": {} if survival else map_script.factions,
+		"skirmish": Ui.skirmish,
 	}
 	# Paramètres de la mission (éditeur) : remplacent les valeurs de base, les technos s'ajoutent.
 	var p: Dictionary = {} if survival else map_script.mission.get("params", {})
@@ -979,8 +988,8 @@ func grant_rewards() -> int:
 	st.waves = waves_done - prev_waves
 	st.wins = 1 if won and prev_waves == 0 else 0
 	Save.add_mission_progress(st)
-	if coop or level.id == 0:
-		pass # coop ou carte perso : crédits seulement, pas d'étoiles ni de record
+	if coop or level.id <= 0:
+		pass # coop, escarmouche ou carte perso : crédits seulement, pas d'étoiles ni de record
 	elif survival:
 		new_record = Save.record_survival(level.id, world.waves.wave)
 	elif won:
@@ -989,6 +998,9 @@ func grant_rewards() -> int:
 
 
 func restart() -> void:
+	if level.id == -1 and not coop:
+		Ui.play_skirmish(Ui.skirmish)
+		return
 	if level.id == 0:
 		Ui.play_custom(map_script)
 		return
@@ -999,7 +1011,7 @@ func restart() -> void:
 
 
 func next_level_id() -> int:
-	if level.id == 0:
+	if level.id <= 0:
 		return -1
 	for l in Content.LEVELS:
 		if l.id == level.id + 1:

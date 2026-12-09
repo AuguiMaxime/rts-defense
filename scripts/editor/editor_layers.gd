@@ -24,7 +24,7 @@ const CHAR_LAYER := {
 const KIND_LAYER := {
 	"structure": "units", "enemy": "units", "ally_tower": "units", "building": "units", "ally_unit": "units",
 	"vip": "mission", "escortee": "mission", "waypoint": "mission", "defend": "mission",
-	"zone": "zones", "deco": "deco",
+	"zone": "zones", "deco": "deco", "bot_start": "units",
 	"door": "mission", "shield": "mission", "terminal": "mission", "prisoners": "mission", "pickup": "mission",
 }
 

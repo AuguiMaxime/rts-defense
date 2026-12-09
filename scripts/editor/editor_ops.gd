@@ -152,6 +152,8 @@ static func make_entity(tool_id: String, c: Vector2i, opts: Dictionary) -> Dicti
 			e.type = parts[1]
 		"zone":
 			e.role = parts[1]
+		"bot_start":
+			e.team = int(parts[1])
 		"deco":
 			e.sprite = parts[1]
 		"door":

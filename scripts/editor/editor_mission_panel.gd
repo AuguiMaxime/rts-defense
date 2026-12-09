@@ -11,6 +11,7 @@ const HINTS := {
 	"convoy": ["Trace le trajet avec des POINTS DE PASSAGE (1 = départ) ; règle une PAUSE sur un point pour arrêter le convoi. Sans points : trajet automatique sur rails / route / eau.", "✚ Tracer le trajet", "waypoint:"],
 	"escort": ["Pose le VIP et la ZONE D'ARRIVÉE : le joueur le guide lui-même.", "✚ Poser le VIP", "vip:commander"],
 	"escort_defend": ["Convoi allié non contrôlable : il part du DÉPART (ou du point 1) et suit les POINTS DE PASSAGE avec leurs pauses. Les ennemis le visent en priorité.", "✚ Tracer le trajet", "waypoint:"],
+	"skirmish": ["Joueur contre bot : pose le DÉPART DU BOT 1 (son QG 3×3) près de ses gisements, et le BOT 2 pour une carte 2v2 (avec la base b du joueur 2). Le joueur choisit l'armée et la difficulté du bot au lancement.", "✚ Poser le départ du bot", "bot_start:1"],
 	"capture": ["Pose les ZONES DE PRISE : chacune a sa durée et son rayon. Unités dedans et aucun ennemi = la prise avance.", "✚ Poser une zone de prise", "zone:capture"],
 }
 

@@ -81,6 +81,18 @@ const ENEMY_LOOK := {
 	"shell": {"tex": preload("res://assets/gen/e_shell.png"), "size": 68, "tint": Color(1, 1, 1), "rot": PI / 2.0},
 	"siege": {"tex": preload("res://assets/gen/e_siege.png"), "size": 86, "tint": Color(1, 1, 1), "rot": PI / 2.0},
 	"mothership": {"tex": preload("res://assets/gen/e_mothership.png"), "size": 170, "tint": Color(1, 1, 1), "rot": PI / 2.0},
+	# Escarmouche : ouvriers des bots et armée humaine du bot (sprites du joueur teintés en rouge).
+	"drone": {"tex": preload("res://assets/gen/e_swarmer.png"), "size": 36, "tint": Color(0.75, 1.2, 0.8), "rot": PI / 2.0},
+	"h_worker": {"tex": preload("res://assets/gen/u_worker.png"), "size": 44, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0},
+	"h_soldier": {"tex": preload("res://assets/gen/px_soldier_s.png"), "size": 74, "tint": Color(1.25, 0.6, 0.55),
+			"dirs": [preload("res://assets/gen/px_soldier_e.png"), preload("res://assets/gen/px_soldier_s.png"),
+					preload("res://assets/gen/px_soldier_w.png"), preload("res://assets/gen/px_soldier_n.png")]},
+	"h_grenadier": {"tex": preload("res://assets/gen/u_grenadier.png"), "size": 64, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0},
+	"h_buggy": {"tex": preload("res://assets/gen/buggy_hull.png"), "size": 64, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0,
+			"turret": preload("res://assets/gen/buggy_turret.png"), "turret_size": 56},
+	"h_tank": {"tex": preload("res://assets/gen/tank_hull.png"), "size": 76, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0,
+			"turret": preload("res://assets/gen/tank_turret.png"), "turret_size": 88},
+	"h_aa": {"tex": preload("res://assets/gen/mech_turret.png"), "size": 70, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0},
 }
 
 ## Les unités du pack regardent vers la droite, les tourelles vers le haut.

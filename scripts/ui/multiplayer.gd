@@ -5,11 +5,19 @@ var _tab := "online"
 var _tabs := {}
 var _body: VBoxContainer
 var _status: Label
-var _maps_box: HBoxContainer
+var _maps_box: Container
 var _start_btn: Button
 var _hosts_box: VBoxContainer
 var _code_label: Label
 var _chosen_level := 1
+## Escarmouche 2v2 en coop : identifiant 1000 + niveau du bot (0 = facile … 3 = titanesque).
+const SKIRMISH_ID := 1000
+const SKIRMISH_MAP := "res://maps/campaign/skirmish_04.json"
+
+
+static func skirmish_opts(level_id: int) -> Dictionary:
+	var lvl: String = BotAI.LEVEL_ORDER[clampi(level_id - SKIRMISH_ID, 0, BotAI.LEVEL_ORDER.size() - 1)]
+	return {"map": SKIRMISH_MAP, "faction": "random", "faction2": "random", "level": lvl, "two_bots": true}
 
 
 func _ready() -> void:
@@ -57,7 +65,11 @@ func _ready() -> void:
 		_status.add_theme_color_override("font_color", Ui.CYAN)
 		_status.text = "Salon créé : donne le code %s à ton ami" % code
 		_show(_tab))
-	Net.game_started.connect(func(level_id: int) -> void: Ui.play_level(level_id))
+	Net.game_started.connect(func(level_id: int) -> void:
+		if level_id >= SKIRMISH_ID:
+			Ui.play_skirmish(skirmish_opts(level_id))
+		else:
+			Ui.play_level(level_id))
 
 	if Net.online:
 		_tab = Net.transport
@@ -111,7 +123,9 @@ func _host_panel(tab: String) -> PanelContainer:
 		b.pressed.connect(func() -> void: _host(tab))
 		v.add_child(b)
 	v.add_child(Ui.label("Mission à jouer :", 20))
-	_maps_box = Ui.hbox(8)
+	_maps_box = HFlowContainer.new()
+	_maps_box.add_theme_constant_override("h_separation", 8)
+	_maps_box.add_theme_constant_override("v_separation", 8)
 	v.add_child(_maps_box)
 	_build_maps()
 	_start_btn = Ui.button("LANCER LA PARTIE", true, Vector2(0, 62))
@@ -186,6 +200,17 @@ func _build_maps() -> void:
 		var b := Ui.button("%02d" % l.id, l.id == _chosen_level, Vector2(70, 50))
 		b.pressed.connect(func() -> void:
 			_chosen_level = l.id
+			_build_maps())
+		_maps_box.add_child(b)
+	# Escarmouche 2v2 contre deux bots, par niveau.
+	for i in BotAI.LEVEL_ORDER.size():
+		var lid := SKIRMISH_ID + i
+		var b := Ui.button("2v2 " + BotAI.level_name(BotAI.LEVEL_ORDER[i]).left(4).to_upper(), lid == _chosen_level, Vector2(110, 50))
+		b.add_theme_font_size_override("font_size", 15)
+		b.add_theme_color_override("font_color", Ui.GOLD)
+		b.tooltip_text = "Escarmouche : vous deux contre deux bots (%s)" % BotAI.level_name(BotAI.LEVEL_ORDER[i])
+		b.pressed.connect(func() -> void:
+			_chosen_level = lid
 			_build_maps())
 		_maps_box.add_child(b)
 

@@ -462,6 +462,17 @@ func _draw_interactive(m: Mission) -> void:
 		draw_string(font, c + Vector2(-60, -24), str(k.label), HORIZONTAL_ALIGNMENT_CENTER, 120, 14, Color(1.0, 0.9, 0.5))
 
 
+## Position visée par un ennemi (pour orienter un sprite à directions).
+func _target_pos_of(e: Enemy) -> Vector2:
+	match e.target_kind:
+		Enemy.Target.BASE:
+			return world.base_center()
+		Enemy.Target.SITE:
+			return (e.target_ref as BuildSite).center() if e.target_ref != null else e.pos
+		_:
+			return e.target_ref.pos if e.target_ref != null else e.pos
+
+
 ## Structures ennemies posées (tourelles, bunker, caserne, base).
 func _draw_structure(e: Enemy) -> void:
 	var def: Dictionary = Balance.ENEMY_STRUCTURES[e.type]
@@ -500,9 +511,59 @@ func _draw_structure(e: Enemy) -> void:
 		"hq":
 			draw_texture_rect(Sprites.W_BASE, Rect2(r.position + Vector2(6, 9), r.size), false, Color(0, 0, 0, 0.35))
 			draw_texture_rect(Sprites.W_BASE, r.grow(4), false, Color(1.0, 0.45, 0.4))
+		"factory":
+			draw_texture_rect(Sprites.W_FACTORY, Rect2(r.position + Vector2(5, 7), r.size), false, Color(0, 0, 0, 0.35))
+			draw_texture_rect(Sprites.W_FACTORY, r, false, red)
+		"hive", "nest", "den", "spine", "acid":
+			_draw_hive_structure(e, def, p, sz)
+	if e.build_left > 0.0:
+		# Chantier d'un bot : échafaudage hachuré et barre d'avancement.
+		draw_rect(r, Color(0.05, 0.05, 0.08, 0.45))
+		for k in int(sz / 12.0):
+			var x := r.position.x + k * 12.0
+			draw_line(Vector2(x, r.position.y), Vector2(minf(x + sz * 0.5, r.end.x), r.position.y + minf(sz, sz * 0.5 + (r.end.x - x))), Color(1.0, 0.7, 0.3, 0.35), 2.0)
+		_draw_bar(Rect2(r.position + Vector2(4, r.size.y + 4), Vector2(r.size.x - 8, 0)), 1.0 - e.build_left / maxf(0.01, e.build_total), Color(1.0, 0.75, 0.3), 5.0)
 	draw_rect(r.grow(2), Color(1.0, 0.25, 0.2, 0.5), false, 2.0)
 	if e.hp < e.max_hp or e.size >= 2:
 		_draw_bar(Rect2(r.position + Vector2(4, -8), Vector2(r.size.x - 8, 0)), float(e.hp) / e.max_hp, COLOR_ENEMY_BAR, 6.0)
+
+
+## Bâtiments de la Ruche (dessin organique en attendant les sprites définitifs).
+func _draw_hive_structure(e: Enemy, def: Dictionary, p: Vector2, sz: float) -> void:
+	var pulse := 0.5 + 0.5 * sin(_anim * 2.5 + e.id)
+	var shell := Color(0.32, 0.12, 0.38)
+	var flesh := Color(0.55, 0.2, 0.5)
+	var glow := Color(0.55, 1.0, 0.35, 0.55 + 0.35 * pulse)
+	draw_circle(p + Vector2(5, 8), sz * 0.46, Color(0, 0, 0, 0.3))
+	match str(def.look):
+		"hive":
+			for i in 7:
+				var a := i * TAU / 7.0 + 0.3
+				draw_circle(p + Vector2.from_angle(a) * sz * 0.28, sz * 0.2, shell)
+			draw_circle(p, sz * 0.34, flesh)
+			draw_circle(p, sz * 0.16 + 3.0 * pulse, glow)
+			for i in 5:
+				var a := i * TAU / 5.0 + _anim * 0.3
+				draw_line(p + Vector2.from_angle(a) * sz * 0.2, p + Vector2.from_angle(a) * sz * 0.46, Color(0.2, 0.06, 0.24), 5.0)
+		"nest", "den":
+			draw_circle(p, sz * 0.42, shell)
+			draw_circle(p, sz * 0.3, flesh)
+			var holes := 3 if def.look == "nest" else 2
+			for i in holes:
+				var a := i * TAU / holes + 0.6
+				var hp := p + Vector2.from_angle(a) * sz * 0.18
+				draw_circle(hp, sz * (0.09 if def.look == "nest" else 0.14), Color(0.08, 0.02, 0.1))
+				draw_circle(hp, sz * 0.05, glow)
+		"spine", "acid":
+			draw_circle(p, sz * 0.36, shell)
+			draw_set_transform(p, e.aim_angle)
+			if def.look == "spine":
+				draw_colored_polygon(PackedVector2Array([Vector2(sz * 0.55, 0), Vector2(-sz * 0.1, -sz * 0.14), Vector2(-sz * 0.1, sz * 0.14)]), flesh)
+			else:
+				draw_circle(Vector2(sz * 0.18, 0), sz * 0.2, Color(0.35, 0.6, 0.2))
+				draw_circle(Vector2(sz * 0.3, 0), sz * 0.08, glow)
+			draw_set_transform(Vector2.ZERO)
+			draw_circle(p, sz * 0.12, glow)
 
 
 func _draw_unit(u: Unit) -> void:
@@ -701,10 +762,21 @@ func _draw_enemy(e: Enemy) -> void:
 				draw_arc(p, size * 0.46, TAU * k / 12.0, TAU * (k + 0.5) / 12.0, 4, Color(fc, 0.9), 2.5)
 		else:
 			draw_arc(p, size * 0.46, 0, TAU, 28, Color(fc, 0.9), 2.5)
+	elif look.has("dirs"):
+		# Sprite par direction (armée humaine d'un bot) : pas d'ombre tournée.
+		draw_circle(p, size * 0.3, Color(0.9, 0.1, 0.1, 0.3))
 	elif not e.flying:
 		draw_circle(p, size * 0.42, Color(0.9, 0.1, 0.1, 0.28))
 		draw_set_transform(p + Vector2(6, 10), e.facing.angle() + look.get("rot", 0.0))
 		draw_texture_rect(look.tex, Rect2(-size / 2, -size / 2, size, size), false, Color(0, 0, 0, 0.3))
+	if look.has("dirs"):
+		var dirs: Array = look.dirs
+		var ang := (_target_pos_of(e) - e.pos).angle() if e.target_kind != Enemy.Target.NONE else e.facing.angle()
+		var idx := posmod(roundi(ang / (TAU / dirs.size())), dirs.size())
+		draw_texture_rect(dirs[idx], Rect2(p.x - size / 2, p.y - size * 0.6, size, size), false, look.tint)
+		if e.hp < e.max_hp:
+			_draw_bar(Rect2(p - Vector2(20, size * 0.62), Vector2(40, 0)), float(e.hp) / e.max_hp, COLOR_ENEMY_BAR)
+		return
 	draw_set_transform(p, e.facing.angle() + look.get("rot", 0.0))
 	draw_texture_rect(look.tex, Rect2(-size / 2, -size / 2, size, size), false, look.tint)
 	if look.has("turret"):

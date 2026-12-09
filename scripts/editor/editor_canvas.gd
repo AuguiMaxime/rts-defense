@@ -321,6 +321,11 @@ func draw_entity(e: Dictionary, alpha := 1.0, tint := Color.WHITE) -> void:
 		draw_circle(fcen, rr, Color(fc, 0.18 * alpha))
 		draw_arc(fcen, rr, 0, TAU, 28, Color(fc, 0.9 * alpha), 3.0)
 	match str(e.kind):
+		"bot_start":
+			var r := Rect2(c * T, Vector2(3, 3) * T)
+			draw_texture_rect(Sprites.W_BASE, r, false, Color(1.0, 0.45, 0.55, alpha))
+			draw_rect(r, Color(1.0, 0.3, 0.45, alpha), false, 3.0)
+			draw_string(font, r.position + Vector2(0, -6), "BOT %d" % int(e.get("team", 1)), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 16, Color(1.0, 0.6, 0.7, alpha))
 		"structure":
 			var def: Dictionary = Balance.ENEMY_STRUCTURES.get(e.type, {})
 			var sz := float(def.get("size", 1)) * T

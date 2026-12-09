@@ -105,6 +105,7 @@ static func palette() -> Array:
 			allies.append(["ally_unit:" + k, str(Content.UNITS[k].name)])
 	cats.append(["Alliés · unités", allies])
 	cats.append(["Mission", [["vip:commander", "VIP à escorter"], ["escortee:", "Départ convoi allié"], ["waypoint:", "Point de passage"]]])
+	cats.append(["Escarmouche", [["bot_start:1", "Départ du bot 1 (QG 3×3)"], ["bot_start:2", "Départ du bot 2 (2v2)"]]])
 	var zones := []
 	for r in EditorDoc.ZONE_ROLES:
 		zones.append(["zone:" + r, EditorDoc.ZONE_ROLES[r]])
@@ -164,6 +165,8 @@ static func icon_for(tool_id: String) -> Texture2D:
 			return Sprites.PRODUCER_LOOK.get(t, [Sprites.W_HOUSE])[0]
 		"deco":
 			return UnitsView.deco_texture(t)
+		"bot_start":
+			return Sprites.W_BASE
 	return null
 
 

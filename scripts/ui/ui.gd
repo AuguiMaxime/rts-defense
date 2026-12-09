@@ -26,6 +26,7 @@ const SCREENS := {
 	"multi": "res://scenes/multiplayer.tscn",
 	"missions": "res://scenes/missions.tscn",
 	"editor": "res://scenes/map_editor.tscn",
+	"skirmish": "res://scenes/skirmish.tscn",
 }
 
 var font_title: FontVariation
@@ -39,6 +40,8 @@ var current_level := 1
 var survival := false
 ## Carte de l'éditeur à jouer (MapData) ; null = campagne.
 var custom_map: MapData = null
+## Escarmouche en cours : {map (chemin), faction, faction2, level, two_bots} ; vide = autre mode.
+var skirmish := {}
 ## Carte ouverte dans l'éditeur (pour y revenir après un test).
 var editor_map: MapData = null
 ## Session de l'éditeur gardée pendant un test (historique, outils, caméra).
@@ -121,11 +124,21 @@ func play_level(id: int, survival_mode := false) -> void:
 	current_level = id
 	survival = survival_mode
 	custom_map = null
+	skirmish = {}
 	goto("game")
 
 
 func play_custom(m: MapData) -> void:
 	custom_map = m
+	survival = false
+	skirmish = {}
+	goto("game")
+
+
+## Escarmouche contre un ou deux bots : opts = {map, faction, faction2, level, two_bots}.
+func play_skirmish(opts: Dictionary) -> void:
+	skirmish = opts.duplicate()
+	custom_map = null
 	survival = false
 	goto("game")
 

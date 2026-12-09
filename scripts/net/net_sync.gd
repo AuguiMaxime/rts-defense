@@ -5,7 +5,10 @@ extends RefCounted
 
 const ENEMY_TYPES: Array[String] = ["normal", "fast", "armored", "flying", "boss",
 		"swarmer", "spitter", "brute", "shell", "siege", "mothership", "train", "truck", "boat",
-		"e_tower_gun", "e_tower_cannon", "e_tower_missile", "e_tower_laser", "e_siege_tank", "e_bunker", "e_barracks", "e_hq", "e_generator"]
+		"e_tower_gun", "e_tower_cannon", "e_tower_missile", "e_tower_laser", "e_siege_tank", "e_bunker", "e_barracks", "e_hq", "e_generator",
+		# Escarmouche (ajouts en fin de liste : les indices précédents ne bougent pas)
+		"drone", "h_worker", "h_soldier", "h_grenadier", "h_buggy", "h_tank", "h_aa",
+		"b_hq", "b_barracks", "b_factory", "b_tower", "b_cannon", "r_hive", "r_nest", "r_den", "r_spine", "r_acid"]
 
 static func _prod(p: Producer) -> Array:
 	if p == null:
@@ -32,7 +35,8 @@ static func snapshot(w: GameWorld) -> Dictionary:
 	for e in w.enemies:
 		if e.hp > 0:
 			enemies.append([e.id, ENEMY_TYPES.find(e.type), e.pos.x, e.pos.y, e.facing.x, e.facing.y, e.hp, e.max_hp,
-					e.visual_offset.x, e.visual_offset.y, e.slow_timer, e.stun_timer, e.faction])
+					e.visual_offset.x, e.visual_offset.y, e.slow_timer, e.stun_timer, e.faction, e.build_left, e.build_total, e.aim_angle,
+					e.target_kind != Enemy.Target.NONE])
 	var sites := []
 	for s in w.sites:
 		sites.append([s.id, s.kind, s.cell.x, s.cell.y, s.built, s.work_done, s.work_needed,
@@ -188,6 +192,10 @@ static func apply(w: GameWorld, snap: Dictionary) -> void:
 		e.stun_timer = a[11]
 		if a.size() > 12:
 			e.faction = a[12]
+		if a.size() > 16:
+			e.build_left = a[13]
+			e.build_total = a[14]
+			e.aim_angle = a[15]
 		enemies.append(e)
 	w.enemies = enemies
 

@@ -178,6 +178,9 @@ func _mission_type() -> void:
 		"destroy_base":
 			if not kinds.has("structure:e_hq"):
 				_warn("Pose une BASE ENNEMIE (onglet Objets)", m)
+		"skirmish":
+			if not kinds.has("bot_start"):
+				_warn("Pose le DÉPART DU BOT 1 (onglet Objets, catégorie Escarmouche)", m)
 		"escort":
 			if not kinds.has("vip") or not kinds.has("zone:goal"):
 				_warn("Il faut un VIP et une ZONE D'ARRIVÉE", m)

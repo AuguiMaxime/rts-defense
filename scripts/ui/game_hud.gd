@@ -470,7 +470,7 @@ func show_end(won: bool) -> void:
 	menu.pressed.connect(func() -> void:
 		if game.coop:
 			Net.leave()
-		Ui.goto("editor" if game.level.id == 0 else ("menu" if game.coop else "levels")))
+		Ui.goto("editor" if game.level.id == 0 else ("menu" if game.coop else ("skirmish" if game.level.id == -1 else "levels"))))
 	buttons.add_child(menu)
 	var again := Ui.button("SALON" if game.coop else "REJOUER", false, Vector2(170, 62))
 	again.pressed.connect(func() -> void: game.restart())
@@ -481,7 +481,7 @@ func show_end(won: bool) -> void:
 		nxt.pressed.connect(func() -> void: Ui.play_level(next_id))
 		buttons.add_child(nxt)
 	v.add_child(buttons)
-	if won and not Net.is_client():
+	if won and not Net.is_client() and game.level.id != -1:
 		var inf := Ui.button("CONTINUER EN MODE INFINI", false, Vector2(0, 54))
 		inf.add_theme_font_size_override("font_size", 16)
 		inf.pressed.connect(func() -> void:
