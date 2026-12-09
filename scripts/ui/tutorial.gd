@@ -13,9 +13,12 @@ var _t := 0.0
 const STEPS := [
 	{"title": "SÉLECTIONNE TES OUVRIERS", "text": "Glisse un doigt autour des petits robots près de la base pour les sélectionner."},
 	{"title": "RÉCOLTE DU MÉTAL", "text": "Touche un gisement bleu : tes ouvriers font les allers-retours tout seuls."},
-	{"title": "CONSTRUIS UNE DÉFENSE", "text": "Avec un ouvrier sélectionné, touche MITRAILLEUSE en bas à droite, puis une case libre entre la base et les ennemis."},
-	{"title": "FORME DES UNITÉS", "text": "Touche la base, puis OUVRIER (les soldats se forment à la caserne). Touche ensuite un minerai : les nouveaux ouvriers iront y récolter tout seuls."},
-	{"title": "PRÊT AU COMBAT", "text": "Les ennemis sortent des cercles rouges. Construis une caserne ou une usine pour une armée, et touche un bâtiment pour l'améliorer ou le vendre. Attention : rien ne se répare, chaque dégât compte !"},
+	{"title": "CONSTRUIS UNE DÉFENSE", "text": "Avec un ouvrier sélectionné, touche TOURELLES puis MITRAILLEUSE, puis une case libre entre la base et les ennemis."},
+	{"title": "FORME DES OUVRIERS", "text": "Touche la base, puis OUVRIER. Plus d'ouvriers = plus de métal. Les nouveaux vont récolter tout seuls."},
+	{"title": "CONSTRUIS UNE CASERNE", "text": "Sélectionne un ouvrier, touche BÂTIMENTS puis CASERNE (150 métal) et pose-la près de la base."},
+	{"title": "FORME UN SOLDAT", "text": "Quand la caserne est construite, touche-la puis SOLDAT. Les soldats ne sortent que de la caserne."},
+	{"title": "PASSE À L'ATTAQUE", "text": "Touche ARMÉE en bas à gauche, puis ATTAQUER et une destination : tes unités y vont en attaquant tout ce qu'elles croisent."},
+	{"title": "PRÊT AU COMBAT", "text": "Les ennemis sortent des cercles rouges. Touche un bâtiment pour l'améliorer ou le vendre. Attention : rien ne se répare, chaque dégât compte !"},
 ]
 
 
@@ -89,17 +92,44 @@ func _process(delta: float) -> void:
 				_show(2)
 		2:
 			_marker(_workers_center() if game.selected.is_empty() else Vector2.INF)
-			_pulse_card("gun")
+			_pulse_card("" if game.selected.is_empty() else ("towers" if game.build_menu == "" else "gun"))
 			if not w.sites.is_empty():
 				_show(3)
 		3:
 			_marker(Vector2.INF if game.sel_base else w.base_center())
 			_pulse_card("worker" if game.sel_base else "")
-			if w.train_queue > 0 or w.workers.size() > Balance.START_WORKERS or not w.units.is_empty():
+			if w.train_queue > 0 or w.workers.size() > Balance.START_WORKERS:
 				_pulse_card("")
 				_show(4)
 		4:
+			_marker(_workers_center() if game.selected.is_empty() else Vector2.INF)
+			_pulse_card("" if game.selected.is_empty() else ("buildings" if game.build_menu == "" else "barracks"))
+			if _barracks() != null or not w.units.is_empty():
+				_pulse_card("")
+				_show(5)
+		5:
+			var bk := _barracks()
+			var focused: bool = bk != null and game.sel_sites.has(bk)
+			_marker(Vector2.INF if bk == null or focused else Vector2(bk.cell) + Vector2.ONE)
+			_pulse_card("soldier" if focused and bk.built else "")
+			if not w.units.is_empty() or (bk != null and bk.producer != null and not bk.producer.queue.is_empty()):
+				_pulse_card("")
+				_show(6)
+		6:
 			_marker(Vector2.INF)
+			_pulse_card("amove" if not game.sel_units.is_empty() else "")
+			if w.units.any(func(x: Unit) -> bool: return x.order == Unit.Order.AMOVE or x.order == Unit.Order.ATTACK):
+				_pulse_card("")
+				_show(7)
+		7:
+			_marker(Vector2.INF)
+
+
+func _barracks() -> BuildSite:
+	for x: BuildSite in game.world.sites:
+		if x.kind == "barracks":
+			return x
+	return null
 
 
 func finish() -> void:
