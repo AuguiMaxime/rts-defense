@@ -56,6 +56,8 @@ var retreating := false
 var faction := "enemy"
 var wave_no := 0 # numéro de la vague qui l'a fait apparaître (0 = posé ou produit)
 var visual_offset := Vector2.ZERO # petit décalage pour ne pas tous se superposer à l'écran
+var tags: Array = [] # attributs (light, armored, bio, mech, massive, structure)
+var bonus := {} # dégâts bonus contre certains attributs
 ## Escarmouche : appartient au bot n° bot_id (-1 = ennemi classique).
 var bot_id := -1
 var build_left := 0.0 # structure en construction : secondes de travail restantes (0 = terminée)
@@ -87,6 +89,8 @@ static func create(type_name: String, at: Vector2, hp_scale: float) -> Enemy:
 	e.armor = d.armor
 	e.flying = d.flying
 	e.neutral = Balance.OBJECTIVE_ENTITIES.has(type_name)
+	e.tags = Balance.tags_of(type_name)
+	e.bonus = d.get("bonus", {})
 	if Balance.ENEMY_STRUCTURES.has(type_name):
 		e.mode = "static"
 		e.size = int(d.size)

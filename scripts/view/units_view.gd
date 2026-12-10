@@ -746,7 +746,7 @@ func _draw_enemy(e: Enemy) -> void:
 	if e.neutral:
 		_draw_neutral(e)
 		return
-	var look: Dictionary = Sprites.ENEMY_LOOK[e.type]
+	var look: Dictionary = Sprites.ENEMY_LOOK.get(e.type, Sprites.ENEMY_LOOK.get(Sprites.LOOK_ALIAS.get(e.type, "normal"), {}))
 	var p := (e.pos + e.visual_offset) * TILE
 	var size: float = look.size
 	if e.is_boss():

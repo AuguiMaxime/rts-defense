@@ -56,6 +56,21 @@ const ENEMIES := {
 	"h_buggy": {"hp": 90, "speed": 2.8, "damage": 6, "range": 3.0, "cooldown": 0.4, "armor": 1, "flying": false},
 	"h_tank": {"hp": 260, "speed": 1.2, "damage": 30, "range": 5.0, "cooldown": 2.0, "armor": 4, "flying": false},
 	"h_aa": {"hp": 160, "speed": 1.3, "damage": 14, "range": 5.5, "cooldown": 1.0, "armor": 2, "flying": false},
+	"h_sniper": {"hp": 45, "speed": 2.0, "damage": 30, "range": 6.5, "cooldown": 1.8, "armor": 0, "flying": false},
+	"h_thor": {"hp": 532, "speed": 1.8, "damage": 69, "range": 4.9, "cooldown": 0.91, "armor": 1, "flying": false},
+	# Les h_* ci-dessus sont recopiés depuis Content.UNITS à la création (même armée que le joueur).
+	# La Ruche des bots d'escarmouche : unités façon Zerg de StarCraft II, même mise à l'échelle que
+	# les unités du joueur (PV × 1,33, dégâts × 1,15, portée et vitesse × 0,7).
+	"z_ling": {"hp": 47, "speed": 2.9, "damage": 6, "range": 0.6, "cooldown": 0.5, "armor": 0, "flying": false, "tags": ["light", "bio"]},
+	"z_roach": {"hp": 193, "speed": 2.2, "damage": 18, "range": 2.8, "cooldown": 1.43, "armor": 1, "flying": false, "tags": ["armored", "bio"]},
+	"z_hydra": {"hp": 120, "speed": 2.2, "damage": 14, "range": 3.5, "cooldown": 0.59, "armor": 0, "flying": false, "tags": ["light", "bio"]},
+	"z_lurker": {"hp": 253, "speed": 2.9, "damage": 23, "range": 5.6, "cooldown": 1.43, "armor": 1, "flying": false,
+			"tags": ["armored", "bio"], "bonus": {"armored": 12}},
+	"z_muta": {"hp": 160, "speed": 3.9, "damage": 10, "range": 2.1, "cooldown": 1.09, "armor": 0, "flying": true, "tags": ["light", "bio"]},
+	"z_ultra": {"hp": 665, "speed": 2.9, "damage": 40, "range": 0.8, "cooldown": 0.61, "armor": 4, "flying": false,
+			"tags": ["armored", "bio", "massive"]},
+	"z_brood": {"hp": 300, "speed": 1.6, "damage": 46, "range": 7.0, "cooldown": 1.79, "armor": 1, "flying": true,
+			"tags": ["armored", "bio", "massive"]},
 }
 ## Structures et unités ennemies posées dans l'éditeur de missions.
 ## size = côté en cases (bloque le passage) ; spawn = type d'ennemi produit toutes les spawn_every secondes.
@@ -81,6 +96,33 @@ const ENEMY_STRUCTURES := {
 	"r_spine": {"name": "Épine", "hp": 320, "speed": 0.0, "damage": 14, "range": 4.5, "cooldown": 0.9, "armor": 2, "flying": false, "size": 1, "look": "spine"},
 	"r_acid": {"name": "Cracheur d'acide", "hp": 380, "speed": 0.0, "damage": 28, "range": 5.5, "cooldown": 1.8, "armor": 2, "flying": false, "size": 1, "look": "acid"},
 }
+## Attributs façon StarCraft II : light (léger), armored (blindé), bio, mech, massive, structure.
+## Les dégâts bonus (« bonus » : {attribut: +dégâts}) s'appliquent aux cibles qui portent l'attribut.
+const TAGS := {
+	"normal": ["light", "bio"], "fast": ["light", "bio"], "swarmer": ["light", "bio"], "spitter": ["light", "bio"],
+	"armored": ["armored", "bio"], "flying": ["light", "bio"], "brute": ["armored", "bio", "massive"],
+	"shell": ["armored", "bio"], "siege": ["armored", "bio"], "boss": ["armored", "bio", "massive"],
+	"mothership": ["armored", "bio", "massive"], "drone": ["light", "bio"], "h_worker": ["light", "bio", "mech"],
+}
+const STRUCTURE_TAGS := ["armored", "structure"]
+const WORKER_TAGS := ["light", "bio", "mech"]
+
+
+static func tags_of(type_name: String) -> Array:
+	if ENEMY_STRUCTURES.has(type_name) or OBJECTIVE_ENTITIES.has(type_name):
+		return STRUCTURE_TAGS
+	var d: Dictionary = ENEMIES.get(type_name, {})
+	return d.get("tags", TAGS.get(type_name, ["light", "bio"]))
+
+
+## Dégâts bonus d'une attaque contre une cible portant ces attributs.
+static func bonus_vs(bonus: Dictionary, tags: Array) -> int:
+	var b := 0
+	for t in tags:
+		b += int(bonus.get(t, 0))
+	return b
+
+
 ## Structures qui comptent comme « base ennemie » (objectif « détruire toutes les bases »).
 const BASE_TYPES: Array[String] = ["e_hq", "b_hq", "r_hive"]
 ## Objectifs bonus (neutres : ne combattent pas, suivent la voie ferrée / la route / l'eau).

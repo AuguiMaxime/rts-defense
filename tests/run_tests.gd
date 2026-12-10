@@ -641,7 +641,7 @@ func _test_abilities() -> void:
 	_check(gre.max_hp == int(gre.stats().hp) and gre.hp <= gre.max_hp, "bastion terminé, PV ramenés au max")
 	var tank := _add_unit(world, "tank", Vector2(1.5, 1.5))
 	world.use_ability([tank], "siege")
-	_check(tank.sieged and tank.eff().range == Content.SIEGE_RANGE, "char en mode siège : portée 9")
+	_check(tank.sieged and tank.eff().range >= 9.0 and tank.eff().damage > int(tank.stats().damage), "char en mode siège : portée 9 et gros obus")
 	var p0 := tank.pos
 	world.command_units_move([tank], Vector2i(4, 0))
 	_run(world, 2.0)
@@ -1201,7 +1201,8 @@ func _test_object_sheet() -> void:
 	_check(att.pos.distance_to(Vector2(20.5, 8.5)) < d0 - 1.5, "attaque une cible : l'ennemi fonce sur la tourelle désignée")
 	var ret: Enemy = w2.find_by_eid(7)
 	ret.pos = Vector2(18.5, 6.5)
-	ret.hp = ret.max_hp / 3
+	ret.max_hp = 400
+	ret.hp = 150
 	_run(w2, 0.5)
 	_check(ret.retreating, "repli sous 50 % de PV")
 	# Générateur, bouclier, porte, terminal, prisonniers, objet

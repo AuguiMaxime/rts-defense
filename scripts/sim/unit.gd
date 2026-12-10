@@ -75,9 +75,16 @@ func eff() -> Dictionary:
 		return st
 	var e := st.duplicate()
 	if sieged:
-		e.range = Content.SIEGE_RANGE
-		e.damage = roundi(e.damage * 1.4)
-		e.splash = 1.0
+		var sg: Dictionary = st.get("siege", {})
+		if sg.is_empty():
+			e.range = Content.SIEGE_RANGE
+			e.damage = roundi(e.damage * 1.4)
+			e.splash = 1.0
+		else:
+			# Mode siège façon Siege Tank : ses propres dégâts, bonus, portée et cadence.
+			for k in sg:
+				e[k] = sg[k]
+			e.damage = roundi(float(sg.damage) * float(st.damage) / float(Content.UNITS[type].damage))
 		e.speed = 0.0
 	if buff_time > 0.0:
 		match st.get("ability", ""):

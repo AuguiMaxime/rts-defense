@@ -379,12 +379,28 @@ static func unit_tip(t: String) -> Dictionary:
 	parts.append("Pop %d" % int(d.pop))
 	parts.append("%d s" % int(d.time))
 	var tg: String = {"both": "Cible : sol et air", "ground": "Cible : sol", "air": "Cible : air"}.get(str(d.get("targets", "")), "")
+	var extra := tag_text(d.get("tags", []), d.get("bonus", {}))
+	if extra != "":
+		tg = (tg + " · " if tg != "" else "") + extra
 	var stats := " · ".join(parts) + ("\n" + tg if tg != "" else "")
 	var desc := str(d.desc)
 	var ab := str(d.get("ability", ""))
 	if ab != "" and Content.ABILITIES.has(ab):
 		desc += "\nPouvoir — %s : %s." % [Content.ABILITIES[ab].name, Content.ABILITIES[ab].desc]
 	return {"title": str(d.name).to_upper(), "cost": _cost(int(d.metal), int(d.essence)), "stats": stats, "desc": desc}
+
+
+const TAG_NAMES := {"light": "léger", "armored": "blindé", "bio": "biologique", "mech": "mécanique", "massive": "massif", "structure": "bâtiment"}
+
+
+## « Léger, biologique · +12 contre blindés » (attributs et dégâts bonus façon StarCraft).
+static func tag_text(tags: Array, bonus: Dictionary) -> String:
+	var out: Array[String] = []
+	if not tags.is_empty():
+		out.append(", ".join(tags.map(func(t: String) -> String: return str(TAG_NAMES.get(t, t)))))
+	for t in bonus:
+		out.append("+%d contre %ss" % [int(bonus[t]), str(TAG_NAMES.get(t, t))])
+	return " · ".join(out)
 
 
 ## Fiche d'une tourelle ou d'un bâtiment pour l'infobulle.
@@ -398,6 +414,9 @@ static func build_tip(kind: String) -> Dictionary:
 			parts.append("Zone %s" % _num(float(b.splash)))
 		var tg: String = {"both": "sol et air", "ground": "sol", "air": "air"}.get(str(b.get("targets", "")), "")
 		stats = " · ".join(parts) + ("\nCible : " + tg if tg != "" else "")
+		var bt := tag_text([], b.get("bonus", {}))
+		if bt != "":
+			stats += " · " + bt
 	else:
 		var parts2: Array[String] = ["PV %d" % int(b.get("hp", 0))]
 		if b.has("size"):

@@ -13,12 +13,12 @@ const TOWERS := {
 	"gun": {
 		"name": "Mitrailleuse", "desc": "Tir rapide, touche le sol et l'air.",
 		"metal": 75, "essence": 0, "range": 4.0, "damage": 12, "delay": 0.5,
-		"targets": "both", "splash": 0.0, "hp": 200, "unlock": "default",
+		"targets": "both", "splash": 0.0, "hp": 200, "unlock": "default", "bonus": {"light": 3},
 	},
 	"cannon": {
 		"name": "Canon lourd", "desc": "Gros dégâts de zone, perce l'armure. Sol uniquement.",
 		"metal": 100, "essence": 20, "range": 4.5, "damage": 45, "delay": 1.6,
-		"targets": "ground", "splash": 0.9, "hp": 260, "unlock": "default",
+		"targets": "ground", "splash": 0.9, "hp": 260, "unlock": "default", "bonus": {"armored": 15},
 	},
 	"missile": {
 		"name": "Anti-air", "desc": "Missiles longue portée contre les volants.",
@@ -38,7 +38,7 @@ const TOWERS := {
 	"sniper_tower": {
 		"name": "Tour sniper", "desc": "Portée immense, un tir dévastateur toutes les 3 s.",
 		"metal": 110, "essence": 30, "range": 9.0, "damage": 95, "delay": 2.8,
-		"targets": "both", "splash": 0.0, "hp": 160, "unlock": "default",
+		"targets": "both", "splash": 0.0, "hp": 160, "unlock": "default", "bonus": {"armored": 25},
 	},
 	"tesla": {
 		"name": "Tour électrique", "desc": "Arc électrique qui rebondit sur 4 ennemis proches.",
@@ -123,45 +123,49 @@ const BASE_PRODUCES: Array[String] = ["worker"] # les soldats sortent uniquement
 ## ability : pouvoir activable (id dans ABILITIES) ; passive : effet permanent.
 const UNITS := {
 	"worker": {"name": "Ouvrier", "desc": "Récolte et construit.", "metal": 50, "essence": 0, "time": 4.0, "pop": 1},
+	# Statistiques inspirées de StarCraft II (Legacy of the Void), ramenées à l'échelle du jeu :
+	# PV × 1,33 · dégâts × 1,15 · cadence identique · portée et vitesse × 0,7 · coût minerais → métal,
+	# gaz → essence · temps × 0,28. tags = attributs ; bonus = dégâts en plus contre un attribut.
 	"soldier": {
-		"name": "Soldat", "desc": "Infanterie polyvalente, sol et air.", "metal": 50, "essence": 0, "time": 5.0, "pop": 1,
-		"hp": 60, "speed": 2.2, "damage": 7, "range": 3.5, "delay": 0.6, "armor": 0, "targets": "both", "splash": 0.0,
-		"ability": "stim",
+		"name": "Soldat", "desc": "Infanterie polyvalente (Marine), sol et air. Efficace en nombre.", "metal": 50, "essence": 0, "time": 5.0, "pop": 1,
+		"hp": 60, "speed": 2.2, "damage": 7, "range": 3.5, "delay": 0.61, "armor": 0, "targets": "both", "splash": 0.0,
+		"ability": "stim", "tags": ["light", "bio"],
 	},
 	"warrior": {
 		"name": "Guerrier", "desc": "Fantassin de corps à corps, solide et pas cher. Sol uniquement.", "metal": 50, "essence": 0, "time": 5.0, "pop": 1,
 		"hp": 100, "speed": 2.4, "damage": 10, "range": 0.9, "delay": 0.7, "armor": 1, "targets": "ground", "splash": 0.0,
-		"ability": "charge", "melee": true,
+		"ability": "charge", "melee": true, "tags": ["light", "bio"],
 	},
 	"grenadier": {
-		"name": "Grenadier", "desc": "Colosse de corps à corps, frappe de zone. Sol uniquement.", "metal": 80, "essence": 25, "time": 7.0, "pop": 1,
-		"hp": 150, "speed": 1.9, "damage": 20, "range": 1.0, "delay": 1.1, "armor": 2, "targets": "ground", "splash": 0.7,
-		"ability": "bastion", "melee": true,
+		"name": "Grenadier", "desc": "Lance-grenades lourd (Marauder) : double dégâts contre les blindés. Sol uniquement.", "metal": 100, "essence": 25, "time": 6.0, "pop": 2,
+		"hp": 166, "speed": 2.2, "damage": 12, "range": 4.2, "delay": 1.07, "armor": 1, "targets": "ground", "splash": 0.0,
+		"ability": "bastion", "tags": ["armored", "bio"], "bonus": {"armored": 12},
 	},
 	"sniper": {
-		"name": "Sniper", "desc": "Très longue portée, gros dégâts. Passif : son premier tir sur une cible est critique (x3).", "metal": 90, "essence": 40, "time": 8.0, "pop": 1,
-		"hp": 45, "speed": 2.0, "damage": 42, "range": 6.5, "delay": 1.8, "armor": 0, "targets": "both", "splash": 0.0,
-		"passive": "first_crit",
+		"name": "Sniper", "desc": "Très longue portée, gros dégâts contre les unités légères. Passif : son premier tir sur une cible est critique (x3).", "metal": 90, "essence": 40, "time": 8.0, "pop": 1,
+		"hp": 45, "speed": 2.0, "damage": 30, "range": 6.5, "delay": 1.8, "armor": 0, "targets": "both", "splash": 0.0,
+		"passive": "first_crit", "tags": ["light", "bio"], "bonus": {"light": 15},
 	},
 	"medic": {
 		"name": "Médic", "desc": "Soigne en continu les unités proches (10 PV/s).", "metal": 60, "essence": 20, "time": 6.0, "pop": 1,
 		"hp": 55, "speed": 2.2, "damage": 0, "range": 3.0, "delay": 1.0, "armor": 0, "targets": "none", "splash": 0.0,
-		"heal": 10.0, "ability": "nanoheal",
+		"heal": 10.0, "ability": "nanoheal", "tags": ["light", "bio"],
 	},
 	"buggy": {
-		"name": "Buggy", "desc": "Véhicule léger très rapide, mitrailleuse double. Idéal pour intercepter, harceler et renforcer vite. Sol et air.", "metal": 90, "essence": 20, "time": 7.0, "pop": 2,
-		"hp": 120, "speed": 3.6, "damage": 8, "range": 3.5, "delay": 0.4, "armor": 1, "targets": "both", "splash": 0.0,
-		"ability": "nitro",
+		"name": "Buggy", "desc": "Véhicule très rapide (Hellion) : lance-flammes qui grille les unités légères en groupe. Sol uniquement.", "metal": 100, "essence": 0, "time": 6.0, "pop": 2,
+		"hp": 120, "speed": 4.2, "damage": 9, "range": 3.5, "delay": 1.79, "armor": 0, "targets": "ground", "splash": 0.8,
+		"ability": "nitro", "tags": ["light", "mech"], "bonus": {"light": 7},
 	},
 	"tank": {
-		"name": "Char", "desc": "Blindé, canon lourd à dégâts de zone. Mode siège : immobile, portée énorme. Sol uniquement.", "metal": 150, "essence": 75, "time": 12.0, "pop": 3,
-		"hp": 280, "speed": 1.5, "damage": 32, "range": 4.5, "delay": 1.4, "armor": 4, "targets": "ground", "splash": 0.8,
-		"ability": "siege",
+		"name": "Char", "desc": "Blindé (Siege Tank), efficace contre les blindés. Mode siège : immobile, portée 9 et obus dévastateurs. Sol uniquement.", "metal": 150, "essence": 125, "time": 9.0, "pop": 3,
+		"hp": 233, "speed": 2.2, "damage": 17, "range": 4.9, "delay": 0.74, "armor": 1, "targets": "ground", "splash": 0.0,
+		"ability": "siege", "tags": ["armored", "mech"], "bonus": {"armored": 12},
+		"siege": {"damage": 46, "bonus": {"armored": 35}, "range": 9.1, "delay": 2.14, "splash": 1.0},
 	},
 	"aa_mech": {
-		"name": "Mécha AA", "desc": "Marcheur anti-aérien, rafales de missiles.", "metal": 120, "essence": 60, "time": 10.0, "pop": 2,
-		"hp": 190, "speed": 1.8, "damage": 16, "range": 5.5, "delay": 0.5, "armor": 2, "targets": "air", "splash": 0.0,
-		"ability": "salvo",
+		"name": "Mécha AA", "desc": "Marcheur anti-aérien (Cyclone), rafales de missiles rapides.", "metal": 150, "essence": 100, "time": 9.0, "pop": 3,
+		"hp": 160, "speed": 3.3, "damage": 21, "range": 4.2, "delay": 0.71, "armor": 1, "targets": "air", "splash": 0.0,
+		"ability": "salvo", "tags": ["armored", "mech"],
 	},
 	"commander": {
 		"name": "Commandant", "desc": "Unité à escorter. Sa perte fait échouer la mission.", "metal": 0, "essence": 0, "time": 1.0, "pop": 0,
@@ -172,9 +176,10 @@ const UNITS := {
 		"hp": 600, "speed": 0.9, "damage": 0, "range": 0.0, "delay": 1.0, "armor": 3, "targets": "none", "splash": 0.0,
 	},
 	"heavy_tank": {
-		"name": "Mastodonte", "desc": "Char lourd : énorme blindage, obus dévastateurs. Mode siège. Sol uniquement.", "metal": 250, "essence": 125, "time": 16.0, "pop": 4,
-		"hp": 480, "speed": 1.2, "damage": 55, "range": 5.0, "delay": 2.0, "armor": 6, "targets": "ground", "splash": 1.0,
-		"ability": "siege",
+		"name": "Mastodonte", "desc": "Colosse mécanique (Thor) : énorme résistance, double canon dévastateur. Mode siège. Sol uniquement.", "metal": 300, "essence": 200, "time": 12.0, "pop": 4,
+		"hp": 532, "speed": 1.8, "damage": 69, "range": 4.9, "delay": 0.91, "armor": 1, "targets": "ground", "splash": 0.0,
+		"ability": "siege", "tags": ["armored", "mech", "massive"],
+		"siege": {"damage": 90, "bonus": {"armored": 20}, "range": 8.0, "delay": 2.0, "splash": 1.0},
 	},
 }
 

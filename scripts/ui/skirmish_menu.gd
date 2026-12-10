@@ -179,13 +179,13 @@ func _refresh() -> void:
 		_count_btns[i].button_pressed = i + 1 == _bots
 	var lv: Dictionary = BotAI.LEVELS[_level]
 	var desc := {
-		"easy": "Le bot se développe lentement et attaque tard avec de petits groupes. Idéal pour découvrir le mode.",
-		"medium": "Un adversaire équilibré : il défend sa base et lance des attaques de plus en plus grosses.",
-		"hard": "Économie rapide, base bien défendue, premières attaques vers 4 minutes.",
-		"titan": "Le bot récolte beaucoup plus vite que toi et attaque très tôt avec des armées énormes. Bonne chance.",
+		"easy": "Facile : il se développe lentement, pose quelques défenses et lance de petites attaques sans trop réfléchir.",
+		"medium": "Moyen : il observe ton armée quand il la croise, adapte un peu ses unités, n'attaque que s'il pense gagner et se replie quand le combat tourne mal.",
+		"hard": "Difficile : il voit toute ton armée, forme les unités qui la contrent, vise tes ouvriers et tes bâtiments isolés, concentre le feu et évite les combats perdus d'avance.",
+		"titan": "Titanesque : le cerveau du niveau difficile avec une économie bien plus rapide et des armées énormes. Bonne chance.",
 	}
-	var fac := {"ruche": "La Ruche : des nuées d'aliens bon marché, des nids et des épines défensives.",
-			"human": "Humains : la même armée que toi (soldats, grenadiers, buggys, chars), casernes et tourelles.",
+	var fac := {"ruche": "La Ruche : des aliens façon Zerg (nuées rapides, cafards blindés, hydres, rôdeurs, mutas, ultras).",
+			"human": "Humains : la même armée que toi (soldats, grenadiers, snipers, buggys, chars, mastodontes), casernes et tourelles.",
 			"random": "Armée tirée au sort au début de la partie."}
 	var sty := {"normal": "Équilibré : il se développe puis attaque par grosses vagues.",
 			"offensive": "Offensif : beaucoup de casernes, des raids sur tes ouvriers dès 1 min 30 et une première attaque très tôt.",

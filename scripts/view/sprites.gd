@@ -68,6 +68,9 @@ const UNIT_LOOK := {
 }
 
 ## Apparence de chaque type d'ennemi : texture, taille en pixels, teinte.
+## Unités de la Ruche des bots : même apparence que les aliens des vagues.
+const LOOK_ALIAS := {"z_ling": "fast", "z_roach": "armored", "z_hydra": "spitter", "z_lurker": "siege", "z_muta": "flying",
+		"z_ultra": "brute", "z_brood": "mothership"}
 const ENEMY_LOOK := {
 	"normal": {"tex": preload("res://assets/gen/e_normal_hull.png"), "size": 62, "tint": Color(1, 1, 1), "rot": PI / 2.0,
 			"turret": preload("res://assets/gen/e_normal_turret.png"), "turret_size": 44},
@@ -93,6 +96,11 @@ const ENEMY_LOOK := {
 	"h_tank": {"tex": preload("res://assets/gen/tank_hull.png"), "size": 76, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0,
 			"turret": preload("res://assets/gen/tank_turret.png"), "turret_size": 88},
 	"h_aa": {"tex": preload("res://assets/gen/mech_turret.png"), "size": 70, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0},
+	"h_sniper": {"tex": preload("res://assets/gen/px_sniper_s.png"), "size": 74, "tint": Color(1.25, 0.6, 0.55),
+			"dirs": [preload("res://assets/gen/px_sniper_e.png"), preload("res://assets/gen/px_sniper_s.png"),
+					preload("res://assets/gen/px_sniper_w.png"), preload("res://assets/gen/px_sniper_n.png")]},
+	"h_thor": {"tex": preload("res://assets/gen/htank_hull.png"), "size": 92, "tint": Color(1.25, 0.6, 0.55), "rot": PI / 2.0,
+			"turret": preload("res://assets/gen/htank_turret.png"), "turret_size": 96},
 }
 
 ## Les unités du pack regardent vers la droite, les tourelles vers le haut.

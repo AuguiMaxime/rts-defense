@@ -9,6 +9,7 @@ enum State { PLAYING, WON, LOST }
 const BASE_ID := -1
 
 ## Escarmouche : bots adverses et réglages (faction, level, faction2, two_bots).
+var _cur_bonus := {} # dégâts bonus du tir en cours (voir _fire)
 var bots: Array[BotAI] = []
 var skirmish := {}
 var grid: GameGrid
@@ -799,7 +800,14 @@ func _find_target(center: Vector2, st: Dictionary, r: float = -1.0, fac := "p1")
 
 
 ## Tir d'une tourelle ou d'une unité : dégâts (de zone si splash) + événement visuel.
+## Les dégâts bonus du tireur (st.bonus) sont ajoutés selon les attributs de chaque cible touchée.
 func _fire(kind: String, from: Vector2, target: Enemy, st: Dictionary, mult := 1.0) -> void:
+	_cur_bonus = st.get("bonus", {})
+	_fire_inner(kind, from, target, st, mult)
+	_cur_bonus = {}
+
+
+func _fire_inner(kind: String, from: Vector2, target: Enemy, st: Dictionary, mult := 1.0) -> void:
 	var dmg := roundi(st.damage * damage_mult * mult)
 	match st.get("effect", ""):
 		"cone":
@@ -1156,6 +1164,8 @@ func _damage_enemy(e: Enemy, amount: int) -> void:
 		if e.shielded:
 			_emit({"type": "shield_hit", "pos": e.pos})
 		return
+	if not _cur_bonus.is_empty():
+		amount += roundi(Balance.bonus_vs(_cur_bonus, e.tags) * damage_mult)
 	e.hp -= maxi(1, amount - e.armor)
 	if factions.provocable:
 		factions.provoke(e.faction, _shooter)
@@ -1453,6 +1463,8 @@ func _pick_target(e: Enemy, reach := -1.0) -> void:
 			e.target_ref = s
 	if factions.infight:
 		_pick_foe(e, best_d)
+	if e.bot_id >= 0 and e.bot_id < bots.size() and int(bots[e.bot_id].lv.brain) >= 2:
+		BotBrain.smart_target(self, e) # bot difficile : concentre le feu sur la cible la plus rentable
 
 
 ## Factions du camp ennemi qui se battent entre elles : l'ennemi hostile le plus proche.
@@ -1500,25 +1512,26 @@ func _enemy_attack(e: Enemy) -> void:
 	var to := base_center()
 	match e.target_kind:
 		Enemy.Target.BASE:
-			base_hp -= 0 if cheat_invincible else e.damage
+			base_hp -= 0 if cheat_invincible else e.damage + Balance.bonus_vs(e.bonus, Balance.STRUCTURE_TAGS)
 			_emit({"type": "base_hit"})
 		Enemy.Target.WORKER:
 			var w: Worker = e.target_ref
-			w.hp -= e.damage
+			w.hp -= e.damage + Balance.bonus_vs(e.bonus, Balance.WORKER_TAGS)
 			to = w.pos
 		Enemy.Target.UNIT:
 			var u: Unit = e.target_ref
 			if not u.invulnerable and not cheat_invincible:
-				u.hp -= maxi(1, e.damage - int(u.eff().armor))
+				var ust := u.eff()
+				u.hp -= maxi(1, e.damage + Balance.bonus_vs(e.bonus, ust.get("tags", [])) - int(ust.armor))
 			to = u.pos
 		Enemy.Target.SITE:
 			var s: BuildSite = e.target_ref
 			if not s.invulnerable and not cheat_invincible:
-				s.hp -= e.damage
+				s.hp -= e.damage + Balance.bonus_vs(e.bonus, Balance.STRUCTURE_TAGS)
 			to = s.center()
 		Enemy.Target.FOE:
 			var x: Enemy = e.target_ref
-			x.hp -= maxi(1, e.damage - x.armor)
+			x.hp -= maxi(1, e.damage + Balance.bonus_vs(e.bonus, x.tags) - x.armor)
 			to = x.pos
 	_emit({"type": "hit", "from": e.pos, "to": to, "ranged": e.attack_range > 1.5})
 

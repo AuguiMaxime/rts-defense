@@ -15,21 +15,22 @@ const FACTIONS := {
 	"human": {
 		"name": "Humains", "hq": "b_hq", "worker": "h_worker",
 		"roles": {"barracks": "b_barracks", "factory": "b_factory", "tower": "b_tower", "cannon": "b_cannon"},
-		"produces": {"b_barracks": ["h_soldier", "h_soldier", "h_grenadier"], "b_factory": ["h_buggy", "h_tank", "h_aa", "h_tank"]},
+		"produces": {"b_barracks": ["h_soldier", "h_grenadier", "h_sniper"], "b_factory": ["h_buggy", "h_tank", "h_thor"]},
 	},
 	"ruche": {
 		"name": "La Ruche", "hq": "r_hive", "worker": "drone",
 		"roles": {"barracks": "r_nest", "factory": "r_den", "tower": "r_spine", "cannon": "r_acid"},
-		"produces": {"r_nest": ["normal", "fast", "spitter", "normal"], "r_den": ["armored", "brute", "flying", "shell", "siege"]},
+		"produces": {"r_nest": ["z_ling", "z_roach", "z_hydra"], "r_den": ["z_lurker", "z_muta", "z_ultra", "z_brood"]},
 	},
 }
 ## Coût en métal et temps de production / construction (secondes).
 const COST := {
 	"h_worker": [50, 6.0], "drone": [50, 6.0],
-	"h_soldier": [50, 5.0], "h_grenadier": [100, 8.0], "h_buggy": [75, 6.0], "h_tank": [175, 12.0], "h_aa": [125, 10.0],
-	# La Ruche : unités plus fragiles une à une, mais moins chères et plus rapides à former (nuée).
-	"normal": [25, 3.0], "fast": [20, 2.5], "spitter": [40, 4.5], "armored": [75, 7.0], "brute": [90, 8.0],
-	"shell": [80, 7.0], "flying": [60, 6.0], "siege": [120, 10.0],
+	# Coûts de StarCraft II (minerais + gaz, le bot n'a que du métal), temps × 0,28.
+	"h_soldier": [50, 5.0], "h_grenadier": [125, 6.0], "h_sniper": [130, 8.0], "h_buggy": [100, 6.0], "h_tank": [275, 9.0],
+	"h_aa": [250, 9.0], "h_thor": [500, 12.0],
+	"z_ling": [25, 3.0], "z_roach": [100, 5.3], "z_hydra": [150, 6.7], "z_lurker": [300, 5.0], "z_muta": [200, 6.7],
+	"z_ultra": [475, 11.0], "z_brood": [550, 9.0],
 	"barracks": [150, 18.0], "factory": [250, 25.0], "tower": [100, 12.0], "cannon": [150, 16.0],
 }
 ## Ordre de construction (rôles), rejoué en boucle après la fin avec des tourelles en plus.
@@ -45,16 +46,26 @@ const STYLES := {
 			"after": ["tower", "cannon", "cannon"], "first_attack": 1.5, "attack": 1.4, "build_cap": 4, "garrison": 0.4, "harass": false},
 }
 const STYLE_ORDER := ["normal", "offensive", "defensive"]
+## brain : niveau de réflexion (voir BotBrain). engage : rapport de forces minimum pour attaquer
+## (0 = attaque sans réfléchir). retreat : repli si la force locale tombe sous ce rapport.
+## raid_* : petites attaques régulières (taille, intervalle, début).
 const LEVELS := {
-	"easy": {"name": "Facile", "think": 3.0, "income": 0.6, "workers": 7, "first_attack": 420.0, "attack": 5, "growth": 2,
-			"army_cap": 12, "build_cap": 3, "build_speed": 0.6, "start": 0, "hp": 0.9},
-	"medium": {"name": "Moyen", "think": 2.0, "income": 0.85, "workers": 10, "first_attack": 300.0, "attack": 7, "growth": 3,
-			"army_cap": 22, "build_cap": 6, "build_speed": 0.8, "start": 50, "hp": 1.0},
+	"easy": {"name": "Facile", "think": 3.0, "income": 0.6, "workers": 7, "first_attack": 480.0, "attack": 6, "growth": 2,
+			"army_cap": 12, "build_cap": 4, "build_speed": 0.6, "start": 0, "hp": 0.9,
+			"brain": 0, "engage": 0.0, "retreat": 0.0, "raid_size": 3, "raid_every": 110.0, "raid_from": 240.0},
+	"medium": {"name": "Moyen", "think": 2.0, "income": 1.1, "workers": 13, "first_attack": 270.0, "attack": 8, "growth": 3,
+			"army_cap": 30, "build_cap": 7, "build_speed": 0.95, "start": 100, "hp": 1.0,
+			"brain": 1, "engage": 0.9, "retreat": 0.45, "raid_size": 4, "raid_every": 100.0, "raid_from": 200.0},
 	"hard": {"name": "Difficile", "think": 1.2, "income": 1.1, "workers": 14, "first_attack": 220.0, "attack": 9, "growth": 4,
-			"army_cap": 34, "build_cap": 9, "build_speed": 1.0, "start": 150, "hp": 1.1},
+			"army_cap": 34, "build_cap": 9, "build_speed": 1.0, "start": 150, "hp": 1.1,
+			"brain": 2, "engage": 1.15, "retreat": 0.65, "raid_size": 5, "raid_every": 80.0, "raid_from": 150.0},
 	"titan": {"name": "Titanesque", "think": 0.8, "income": 1.5, "workers": 18, "first_attack": 160.0, "attack": 11, "growth": 5,
-			"army_cap": 55, "build_cap": 13, "build_speed": 1.35, "start": 300, "hp": 1.2},
+			"army_cap": 55, "build_cap": 13, "build_speed": 1.35, "start": 300, "hp": 1.2,
+			"brain": 2, "engage": 1.05, "retreat": 0.6, "raid_size": 6, "raid_every": 70.0, "raid_from": 120.0},
 }
+## Unités humaines du bot : statistiques recopiées de l'armée du joueur (miroir parfait).
+const HUMAN_MIRROR := {"h_soldier": "soldier", "h_grenadier": "grenadier", "h_sniper": "sniper", "h_buggy": "buggy",
+		"h_tank": "tank", "h_aa": "aa_mech", "h_thor": "heavy_tank"}
 const LEVEL_ORDER := ["easy", "medium", "hard", "titan"]
 
 var id := 0
@@ -64,6 +75,11 @@ var lv: Dictionary
 var style := "normal"
 var st: Dictionary
 var _harass_t := 0.0
+var _raid_t := 0.0
+var intel: BotBrain.Intel = null
+var _attack_group: Array[Enemy] = []
+var _threat_dirs: Array[Vector2] = []
+var _extra_need := 0
 var fd: Dictionary
 var metal := 0
 var hq: Enemy = null
@@ -153,52 +169,174 @@ func _decide(w: GameWorld) -> void:
 		for s in structures:
 			if s.build_left > 0.0 or not fd.produces.has(s.type) or not s.prod_queue.is_empty():
 				continue
-			var opts: Array = fd.produces[s.type]
-			var t: String = opts[(stats.units + s.id) % opts.size()]
+			var t := _choose_unit(fd.produces[s.type], s)
 			if metal - reserve >= int(COST[t][0]):
 				metal -= int(COST[t][0])
 				s.prod_queue.append(t)
 				s.prod_t = float(COST[t][1])
-	# 4. Défense : des intrus près de la base attirent toute l'armée qui n'attaque pas.
+	# 4. Perception (moyen et plus).
+	if int(lv.brain) >= 1:
+		intel = BotBrain.observe(w, self, int(lv.brain) >= 2)
+	# 5. Défense : des intrus près de la base attirent l'armée qui n'attaque pas ; si la menace est
+	#    sérieuse, un bot réfléchi rappelle aussi les troupes parties à l'attaque.
 	var threat := _threat(w)
 	if threat != Vector2.INF:
+		_note_threat(threat)
+		var serious := int(lv.brain) >= 1 and BotBrain.local_enemy_strength(w, threat, 7.0) > BotBrain.group_strength(army) * 0.6
 		for u in army:
-			if u.mode != "attack_zone" or not _attacking:
+			if u.mode != "attack_zone" or not _attacking or serious:
 				_send(u, threat)
+		if serious:
+			_attacking = false
+			_attack_group.clear()
 		return
-	# 5. Attaque : quand l'armée est assez grosse (et qu'il est l'heure).
-	var need := int(lv.attack) + _attacks * int(lv.growth)
 	var idle := army.filter(func(u: Enemy) -> bool: return u.mode == "guard" and u.pos.distance_to(hq.pos) < 16.0)
-	if _attacking and (time - _attack_t > 90.0 or army.filter(func(u: Enemy) -> bool: return u.mode == "attack_zone").size() < 2):
-		_attacking = false # l'attaque précédente est finie : les survivants continuent seuls
-		for u in army:
-			if u.mode == "attack_zone":
-				u.mode = "aggressive"
-				u.guard_pos = u.goal_pos
-	if not _attacking and time >= float(lv.first_attack) and idle.size() >= mini(need, int(lv.army_cap) - 2):
-		_attacking = true
-		_attack_t = time
-		_attacks += 1
-		stats.attacks += 1
-		var goal := _attack_goal(w)
-		# Style défensif : une partie de l'armée reste garder la base.
+	# 6. Attaque en cours : repli si le combat est perdu d'avance, fin d'attaque sinon.
+	if _attacking:
+		_attack_group = _attack_group.filter(func(u: Enemy) -> bool: return u.hp > 0)
+		var still := _attack_group.filter(func(u: Enemy) -> bool: return u.mode == "attack_zone")
+		var c := BotBrain.centroid(_attack_group)
+		var engaged := c != Vector2.INF and time - _attack_t > 8.0 and c.distance_to(_attack_group[0].goal_pos) < 10.0
+		if float(lv.retreat) > 0.0 and engaged:
+			var mine := BotBrain.group_strength(_attack_group)
+			var theirs := BotBrain.local_enemy_strength(w, c, 7.0)
+			if theirs > 0.0 and mine < theirs * float(lv.retreat):
+				_retreat(w)
+				return
+		if time - _attack_t > 100.0 or still.size() < 2:
+			_attacking = false # l'attaque est finie : les survivants continuent seuls
+			for u in _attack_group:
+				if u.mode == "attack_zone":
+					u.mode = "aggressive"
+					u.guard_pos = u.goal_pos
+			_attack_group.clear()
+		return
+	# 7. Grosse attaque quand l'armée est prête… et (si le bot réfléchit) qu'il pense gagner.
+	var need := int(lv.attack) + _attacks * int(lv.growth) + _extra_need
+	var ready := time >= float(lv.first_attack) and idle.size() >= mini(need, int(lv.army_cap) - 2)
+	if ready:
 		var keep := int(idle.size() * float(st.garrison))
-		for i in range(keep, idle.size()):
-			_send(idle[i], goal)
-		w._emit({"type": "bot_attack", "bot": id, "pos": goal, "size": idle.size() - keep})
-	elif not _attacking and bool(st.harass) and time >= 90.0 and time - _harass_t >= 70.0 and idle.size() >= 4:
-		# Style offensif : petits raids réguliers sur les ouvriers du joueur en attendant la grosse attaque.
-		_harass_t = time
-		var target := _harass_goal(w)
-		for i in mini(3, idle.size()):
-			_send(idle[i], target)
-		w._emit({"type": "bot_attack", "bot": id, "pos": target, "size": mini(3, idle.size())})
-	elif not _attacking:
-		# En attendant, l'armée se regroupe devant la base.
-		var rally := _rally(w)
-		for u in idle:
-			if u.guard_pos.distance_to(rally) > 3.0:
-				u.guard_pos = rally + Vector2(randf_range(-1.5, 1.5), randf_range(-1.5, 1.5))
+		var group := idle.slice(keep)
+		var own := BotBrain.group_strength(group)
+		var goal := BotBrain.pick_target(w, self, own, int(lv.brain) >= 2) if int(lv.brain) >= 1 else _attack_goal(w)
+		var capped := army.size() >= int(lv.army_cap) - 2
+		if float(lv.engage) <= 0.0 or capped or own >= _defense_at(w, goal) * float(lv.engage):
+			_launch(w, group, _edge_goal(w, goal))
+			return
+	# 8. Petites attaques régulières (facile : sur la base ; plus malin : sur les ouvriers).
+	var raids := int(lv.brain) == 0 or bool(st.harass) or int(lv.brain) >= 2
+	if raids and time >= float(lv.raid_from) and time - _raid_t >= float(lv.raid_every) and idle.size() >= int(lv.raid_size) + 1:
+		_raid_t = time
+		var squad := _raid_squad(idle)
+		var target := _attack_goal(w) if int(lv.brain) == 0 else _harass_goal(w)
+		if int(lv.brain) >= 1 and BotBrain.local_enemy_strength(w, target, 6.0) > BotBrain.group_strength(squad) * 1.2:
+			return # raid suicidaire : on attend
+		for u in squad:
+			_send(u, target)
+		w._emit({"type": "bot_attack", "bot": id, "pos": target, "size": squad.size()})
+		return
+	# En attendant, l'armée se regroupe devant la base.
+	var rally := _rally(w)
+	for u in idle:
+		if u.guard_pos.distance_to(rally) > 3.0:
+			u.guard_pos = rally + Vector2(randf_range(-1.5, 1.5), randf_range(-1.5, 1.5))
+
+
+## Lance une grosse attaque avec ce groupe.
+func _launch(w: GameWorld, group: Array, goal: Vector2) -> void:
+	_attacking = true
+	_attack_t = time
+	_attacks += 1
+	stats.attacks += 1
+	_attack_group.assign(group)
+	for u in group:
+		_send(u, goal)
+	w._emit({"type": "bot_attack", "bot": id, "pos": goal, "size": group.size()})
+
+
+## Repli : tout le groupe rentre ; la prochaine attaque attendra une armée plus grosse.
+func _retreat(w: GameWorld) -> void:
+	var rally := _rally(w)
+	for u in _attack_group:
+		if u.hp > 0:
+			u.mode = "guard"
+			u.guard_pos = rally + Vector2(randf_range(-1.5, 1.5), randf_range(-1.5, 1.5))
+			u.home = u.guard_pos
+			u.path.clear()
+			u.repath_timer = 0.0
+	_attacking = false
+	_attack_group.clear()
+	_extra_need += 3
+	stats.retreats = int(stats.get("retreats", 0)) + 1
+	w._emit({"type": "bot_retreat", "bot": id, "pos": rally})
+
+
+## Défense du joueur autour d'une cible (tourelles proches + unités qui peuvent venir aider).
+func _defense_at(w: GameWorld, goal: Vector2) -> float:
+	return BotBrain.local_enemy_strength(w, goal, 9.0)
+
+
+## Raid : les unités les plus rapides (ou les premières venues si le bot ne réfléchit pas).
+func _raid_squad(idle: Array) -> Array:
+	var pool := idle.duplicate()
+	if int(lv.brain) >= 1:
+		pool.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.speed > b.speed)
+	return pool.slice(0, int(lv.raid_size))
+
+
+## Une case libre à côté du point visé (le centre d'un bâtiment est bloqué).
+func _edge_goal(w: GameWorld, p: Vector2) -> Vector2:
+	var c := Vector2i(p.floor())
+	if w.pathfinder.is_free(c):
+		return p
+	for r in range(1, 5):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var cc := c + Vector2i(dx, dy)
+				if cc.x >= 0 and cc.y >= 0 and cc.x < w.grid.width and cc.y < w.grid.height and w.pathfinder.is_free(cc):
+					return Vector2(cc) + Vector2(0.5, 0.5)
+	return p
+
+
+## Production : facile = au hasard ; moyen = tirage pondéré par l'efficacité contre le joueur ;
+## difficile = la meilleure option (avec un peu de variété).
+func _choose_unit(opts: Array, s: Enemy) -> String:
+	if int(lv.brain) == 0 or intel == null:
+		return opts[(stats.units + s.id + randi() % 2) % opts.size()]
+	var scores: Array[float] = []
+	var total := 0.0
+	var have := {}
+	for u in army:
+		have[u.type] = have.get(u.type, 0) + 1
+	for t in opts:
+		var sc := BotBrain.counter_score(t, intel)
+		# Rentabilité (force par métal dépensé) et variété : on évite l'armée d'un seul type.
+		var d: Dictionary = Balance.ENEMIES.get(t, {})
+		sc *= 0.6 + sqrt(float(d.get("hp", 50)) * float(d.get("damage", 5)) / maxf(0.2, float(d.get("cooldown", 1.0)))) / float(COST[t][0]) * 0.8
+		sc /= 1.0 + float(have.get(t, 0)) / maxf(1.0, float(army.size())) * 2.5
+		# Les unités très chères attendent que l'économie suive.
+		if int(COST[t][0]) > 300 and metal < int(COST[t][0]) and time < 300.0:
+			sc *= 0.3
+		scores.append(sc)
+		total += sc * sc
+	if int(lv.brain) >= 2 and randf() > 0.15:
+		var bi := 0
+		for i in scores.size():
+			if scores[i] > scores[bi]:
+				bi = i
+		return opts[bi]
+	var roll := randf() * total
+	for i in scores.size():
+		roll -= scores[i] * scores[i]
+		if roll <= 0.0:
+			return opts[i]
+	return opts[opts.size() - 1]
+
+
+func _note_threat(p: Vector2) -> void:
+	_threat_dirs.append((p - hq.pos).normalized())
+	if _threat_dirs.size() > 6:
+		_threat_dirs.remove_at(0)
 
 
 func _next_role() -> String:
@@ -283,6 +421,13 @@ func _start_building(w: GameWorld, role: String) -> bool:
 ## Case libre autour du QG (les tourelles vers le joueur), avec un couloir libre autour.
 func _find_spot(w: GameWorld, size: int, front: bool) -> Vector2i:
 	var toward := (w.base_center() - hq.pos).normalized()
+	if int(lv.brain) >= 1 and not _threat_dirs.is_empty():
+		# Les défenses vont du côté d'où le joueur est déjà venu.
+		var acc := Vector2.ZERO
+		for d in _threat_dirs:
+			acc += d
+		if acc.length() > 0.1:
+			toward = (toward + acc.normalized() * 2.0).normalized()
 	var best := Vector2i(-1, -1)
 	var best_score := -INF
 	for r in range(4, 11):
@@ -367,12 +512,26 @@ func _tick_structure(w: GameWorld, s: Enemy, delta: float) -> void:
 	if spots.is_empty():
 		return
 	var u := w.spawn_enemy(t, spots[randi() % spots.size()], float(lv.hp))
+	if HUMAN_MIRROR.has(t):
+		_mirror_stats(u, Content.UNITS[HUMAN_MIRROR[t]])
 	u.bot_id = id
 	u.mode = "guard"
 	u.guard_pos = _rally(w) + Vector2(randf_range(-1.5, 1.5), randf_range(-1.5, 1.5))
 	u.home = u.guard_pos
 	army.append(u)
 	stats.units += 1
+
+
+func _mirror_stats(u: Enemy, d: Dictionary) -> void:
+	u.max_hp = roundi(float(d.hp) * float(lv.hp))
+	u.hp = u.max_hp
+	u.speed = float(d.speed)
+	u.damage = int(d.damage)
+	u.attack_range = float(d.range)
+	u.cooldown = float(d.delay)
+	u.armor = int(d.armor)
+	u.tags = d.get("tags", ["light", "bio"])
+	u.bonus = d.get("bonus", {})
 
 
 # --- Ouvriers ----------------------------------------------------------------------------------

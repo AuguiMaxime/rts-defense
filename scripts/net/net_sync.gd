@@ -8,7 +8,8 @@ const ENEMY_TYPES: Array[String] = ["normal", "fast", "armored", "flying", "boss
 		"e_tower_gun", "e_tower_cannon", "e_tower_missile", "e_tower_laser", "e_siege_tank", "e_bunker", "e_barracks", "e_hq", "e_generator",
 		# Escarmouche (ajouts en fin de liste : les indices précédents ne bougent pas)
 		"drone", "h_worker", "h_soldier", "h_grenadier", "h_buggy", "h_tank", "h_aa",
-		"b_hq", "b_barracks", "b_factory", "b_tower", "b_cannon", "r_hive", "r_nest", "r_den", "r_spine", "r_acid"]
+		"b_hq", "b_barracks", "b_factory", "b_tower", "b_cannon", "r_hive", "r_nest", "r_den", "r_spine", "r_acid",
+		"h_sniper", "h_thor", "z_ling", "z_roach", "z_hydra", "z_lurker", "z_muta", "z_ultra", "z_brood"]
 
 static func _prod(p: Producer) -> Array:
 	if p == null:
